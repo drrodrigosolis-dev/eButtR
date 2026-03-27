@@ -10,6 +10,29 @@
     .card { border: 1px solid #dbe6cf; border-left: 6px solid #7bb20c; border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
     h1 { margin-top: 0; }
     ul { margin-top: 0.4rem; }
+    .picker-wrap { display: grid; gap: 0.6rem; max-width: 680px; }
+    .picker-label { font-weight: 600; }
+    .picker-input {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #bfd08f;
+      border-radius: 6px;
+      padding: 0.55rem 0.7rem;
+      font-size: 1rem;
+    }
+    .picker-actions { display: flex; gap: 0.55rem; align-items: center; flex-wrap: wrap; }
+    .btn {
+      background: #7bb20c;
+      color: #fff;
+      border: 0;
+      border-radius: 6px;
+      padding: 0.55rem 0.9rem;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .meta { color: #5d6d56; font-size: 0.92rem; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
@@ -23,10 +46,155 @@
   </div>
   <div class="card">
     <h2>User Reports</h2>
-    <ul>
-      <li><a href="users/index_2025.csv">User Report Index (CSV)</a></li>
-      <li>User pages are in <code>users/</code> and listed in the index file.</li>
-    </ul>
+    <div class="picker-wrap">
+      <label class="picker-label" for="user-report-search">Search and Select a User Report</label>
+      <input
+        id="user-report-search"
+        class="picker-input"
+        list="user-report-list"
+        placeholder="Start typing observer name (for example: johnhaas)"
+        autocomplete="off"
+      />
+      <datalist id="user-report-list"></datalist>
+      <div class="picker-actions">
+        <button id="open-report-btn" class="btn" type="button" disabled>Open Report</button>
+        <a id="direct-report-link" class="hidden" href="#" target="_self" rel="noopener">Open in current tab</a>
+      </div>
+      <div id="report-meta" class="meta">Loading user report list...</div>
+      <div class="meta">
+        If loading fails, use the
+        <a href="users/index_2025.csv">user index CSV</a>.
+      </div>
+    </div>
   </div>
+  <script>
+    (function() {
+      var CSV_PATH = "users/index_2025.csv";
+      var searchInput = document.getElementById("user-report-search");
+      var dataList = document.getElementById("user-report-list");
+      var openBtn = document.getElementById("open-report-btn");
+      var meta = document.getElementById("report-meta");
+      var directLink = document.getElementById("direct-report-link");
+      var records = [];
+      var labelToFile = new Map();
+
+      function parseCsvLine(line) {
+        var out = [];
+        var cur = "";
+        var inQuotes = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          if (ch === "\"") {
+            if (inQuotes && line[i + 1] === "\"") {
+              cur += "\"";
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === "," && !inQuotes) {
+            out.push(cur);
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur);
+        return out;
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function buildLabel(observer, file) {
+        var cleanObserver = (observer || "").trim();
+        var cleanFile = (file || "").trim();
+        if (!cleanObserver) {
+          cleanObserver = cleanFile.replace(/^users\//, "").replace(/_2025\.html$/i, "");
+        }
+        return cleanObserver + " \u2014 " + cleanFile.replace(/^users\//, "");
+      }
+
+      function normalizeFilePath(file) {
+        var out = String(file || "").trim();
+        out = out.replace(/^\.?\/*/, "");
+        out = out.replace(/^output\//i, "");
+        if (!/^users\//i.test(out)) {
+          out = "users/" + out.replace(/^.*\//, "");
+        }
+        return out;
+      }
+
+      function updateSelection() {
+        var chosen = (searchInput.value || "").trim();
+        var file = labelToFile.get(chosen);
+        if (file) {
+          openBtn.disabled = false;
+          directLink.href = file;
+          directLink.classList.remove("hidden");
+        } else {
+          openBtn.disabled = true;
+          directLink.href = "#";
+          directLink.classList.add("hidden");
+        }
+      }
+
+      function renderOptions() {
+        var optionsHtml = records
+          .map(function(rec) { return "<option value=\"" + escapeHtml(rec.label) + "\"></option>"; })
+          .join("");
+        dataList.innerHTML = optionsHtml;
+        meta.textContent = records.length + " user reports available.";
+      }
+
+      function loadCsv() {
+        fetch(CSV_PATH, { cache: "no-cache" })
+          .then(function(resp) {
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            return resp.text();
+          })
+          .then(function(text) {
+            var lines = text.split(/\r?\n/).filter(function(line) { return line.trim().length > 0; });
+            if (lines.length <= 1) throw new Error("Empty index");
+            records = [];
+            labelToFile.clear();
+            for (var i = 1; i < lines.length; i++) {
+              var cols = parseCsvLine(lines[i]);
+              var observer = cols[0] || "";
+              var file = normalizeFilePath(cols[2] || "");
+              var status = (cols[3] || "").toLowerCase();
+              if (!file || status !== "success" || !/\.html$/i.test(file)) continue;
+              var label = buildLabel(observer, file);
+              records.push({ label: label, file: file });
+              labelToFile.set(label, file);
+            }
+            records.sort(function(a, b) { return a.label.localeCompare(b.label); });
+            renderOptions();
+            updateSelection();
+          })
+          .catch(function(err) {
+            meta.textContent = "Could not load user report list (" + err.message + ").";
+            openBtn.disabled = true;
+          });
+      }
+
+      openBtn.addEventListener("click", function() {
+        var chosen = (searchInput.value || "").trim();
+        var file = labelToFile.get(chosen);
+        if (file) {
+          window.location.href = file;
+        }
+      });
+
+      searchInput.addEventListener("input", updateSelection);
+      searchInput.addEventListener("change", updateSelection);
+      loadCsv();
+    })();
+  </script>
 </body>
 </html>
