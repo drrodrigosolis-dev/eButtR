@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>eButterfly User Report</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="user_report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="user_report_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="user_report_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="user_report_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="user_report_files/libs/quarto-html/popper.min.js"></script>
+<script src="user_report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="user_report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="user_report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="user_report_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="user_report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="user_report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="user_report_files/libs/bootstrap/bootstrap-82a8e0681529fff444bbc39736ff6b3a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="user_report_files/libs/strftime-0.9.2/strftime-min.js"></script>
+<link href="user_report_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="user_report_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="user_report_files/libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="user_report_files/libs/datatables-binding-0.34.0/datatables.js"></script>
+<script src="user_report_files/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<link href="user_report_files/libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="user_report_files/libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="user_report_files/libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+<link href="user_report_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="user_report_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<script src="user_report_files/libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="user_report_files/libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="user_report_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="user_report_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<script src="user_report_files/libs/ionrangeslider-javascript-2.3.1/js/ion.rangeSlider.min.js"></script>
+<link href="user_report_files/libs/ionrangeslider-css-2.3.1/css/ion.rangeSlider.css" rel="stylesheet">
+<link href="user_report_files/libs/selectize-0.12.4/css/selectize.bootstrap3.css" rel="stylesheet">
+<script src="user_report_files/libs/selectize-0.12.4/js/selectize.min.js"></script>
+<link href="user_report_files/libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-1.3.1/leaflet.js"></script>
+<link href="user_report_files/libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+<script src="user_report_files/libs/proj4-2.6.2/proj4.min.js"></script>
+<script src="user_report_files/libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script>
+<link href="user_report_files/libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-binding-2.2.3/leaflet.js"></script>
+<link href="user_report_files/libs/leaflet-easybutton-1.3.1/easy-button.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-easybutton-1.3.1/easy-button.js"></script>
+<script src="user_report_files/libs/leaflet-easybutton-1.3.1/EasyButton-binding.js"></script>
+<link href="user_report_files/libs/leaflet-locationfilter2-0.1.1/locationfilter.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-locationfilter2-0.1.1/locationfilter.js"></script>
+<script src="user_report_files/libs/leaflet-locationfilter2-0.1.1/locationfilter-bindings.js"></script>
+<link href="user_report_files/libs/ionicons-2.0.1/ionicons.min.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-providers-3.0.0/leaflet-providers.js"></script>
+<script src="user_report_files/libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script>
+<link href="user_report_files/libs/leaflet-markercluster-1.0.5/MarkerCluster.css" rel="stylesheet">
+<link href="user_report_files/libs/leaflet-markercluster-1.0.5/MarkerCluster.Default.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-markercluster-1.0.5/leaflet.markercluster.js"></script>
+<script src="user_report_files/libs/leaflet-markercluster-1.0.5/leaflet.markercluster.freezable.js"></script>
+<script src="user_report_files/libs/leaflet-markercluster-1.0.5/leaflet.markercluster.layersupport.js"></script>
+
+
+<link rel="stylesheet" href="report_theme.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+</div>
+<main class="content column-page-left" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">eButterfly User Report</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="cell-output-display">
+<script>(function() {
+      var body = document.body;
+      var debounce = function(fn, wait) {
+        var timeoutId = null;
+        return function() {
+          var args = arguments;
+          var ctx = this;
+          clearTimeout(timeoutId);
+          timeoutId = setTimeout(function() { fn.apply(ctx, args); }, wait || 120);
+        };
+      };
+      var squareUpPlots = function() {
+        if (!window.Plotly || typeof window.Plotly.relayout !== 'function') {
+          return;
+        }
+        var plots = document.querySelectorAll('.js-plotly-plot');
+        plots.forEach(function(plot) {
+          var container = plot.closest('.plotly.html-widget') || plot;
+          var width = container.clientWidth || plot.clientWidth;
+          if (!width || width < 240) {
+            return;
+          }
+          var isGeo = !!(plot.layout && plot.layout.geo);
+          var target = Math.round(width * (isGeo ? 0.98 : 0.96));
+          var minHeight = isGeo ? 820 : 760;
+          var maxHeight = isGeo ? 2200 : 1700;
+          target = Math.max(minHeight, Math.min(maxHeight, target));
+          container.style.height = target + 'px';
+          container.style.minHeight = target + 'px';
+          plot.style.height = target + 'px';
+          var current = plot.layout && plot.layout.height ? Number(plot.layout.height) : NaN;
+          if (!isFinite(current) || Math.abs(current - target) > 16) {
+            window.Plotly.relayout(plot, {height: target});
+          }
+          if (window.Plotly.Plots && typeof window.Plotly.Plots.resize === 'function') {
+            window.Plotly.Plots.resize(plot);
+          }
+        });
+      };
+      var scheduleSquareUpPlots = debounce(squareUpPlots, 150);
+      var tagVisualCells = function() {
+        var cells = document.querySelectorAll('main.content section.level2 > .cell, main.content section.level2 > .cell-output-display');
+        cells.forEach(function(cell) {
+          cell.classList.remove('eb-cell-half', 'eb-cell-full');
+          var hasPlot = !!cell.querySelector('.plotly.html-widget, .leaflet.html-widget');
+          var hasFull = !!cell.querySelector('.dataTables_wrapper, table.dataTable, .table-widget-panel');
+          var section = cell.closest('section.level2');
+          var sectionPlotCount = section ? section.querySelectorAll('.plotly.html-widget, .leaflet.html-widget').length : 0;
+          if (hasFull && !hasPlot) {
+            cell.classList.add('eb-cell-full');
+          } else if (hasPlot && sectionPlotCount <= 1) {
+            cell.classList.add('eb-cell-full');
+          } else if (hasPlot) {
+            cell.classList.add('eb-cell-half');
+          }
+        });
+      };
+      var selectizeFromControl = function(control) {
+        if (!control) {
+          return null;
+        }
+        if (control.selectize) {
+          return control.selectize;
+        }
+        var select = control.querySelector('select');
+        if (select && select.selectize) {
+          return select.selectize;
+        }
+        var prev = control.previousElementSibling;
+        if (
+          prev &&
+          prev.tagName &&
+          prev.tagName.toLowerCase() === 'select' &&
+          prev.selectize
+        ) {
+          return prev.selectize;
+        }
+        var input = control.querySelector('.selectize-input input');
+        if (input && input.id) {
+          var maybeSelectId = input.id.replace(/-selectized$/, '');
+          if (maybeSelectId !== input.id) {
+            var selectById = document.getElementById(maybeSelectId);
+            if (selectById && selectById.selectize) {
+              return selectById.selectize;
+            }
+          }
+        }
+        var scope = control.closest('.crosstalk-input') || control.parentElement;
+        if (scope) {
+          var scopedSelect = scope.querySelector('select.selectized') || scope.querySelector('select');
+          if (scopedSelect && scopedSelect.selectize) {
+            return scopedSelect.selectize;
+          }
+        }
+        return null;
+      };
+      var syncSelectizeState = function() {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (selectize && selectize.isOpen) {
+            ctrl.classList.add('dropdown-active');
+          } else {
+            ctrl.classList.remove('dropdown-active');
+          }
+        });
+      };
+      var closeOtherSelectize = function(activeSelectize) {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (selectize && selectize !== activeSelectize) {
+            selectize.close();
+          }
+        });
+      };
+      var toggleSelectizeState = function(selectize) {
+        if (!selectize) {
+          return;
+        }
+        if (selectize.isOpen) {
+          selectize.close();
+          if (typeof selectize.blur === 'function') {
+            selectize.blur();
+          }
+        } else {
+          closeOtherSelectize(selectize);
+          selectize.focus();
+          selectize.open();
+        }
+        syncSelectizeState();
+      };
+      var ensureSelectizeToggleButton = function(ctrl, selectize) {
+        if (!ctrl || !selectize) {
+          return;
+        }
+        var inputWrap = ctrl.querySelector('.selectize-input');
+        if (!inputWrap) {
+          return;
+        }
+        var button = inputWrap.querySelector('.eb-selectize-toggle');
+        if (!button) {
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'eb-selectize-toggle';
+          button.setAttribute('aria-label', 'Toggle options');
+          button.innerHTML = '▾';
+          inputWrap.appendChild(button);
+        }
+        if (!button.__ebToggleBound) {
+          var handler = function(ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (typeof ev.stopImmediatePropagation === 'function') {
+              ev.stopImmediatePropagation();
+            }
+            toggleSelectizeState(selectize);
+          };
+          button.addEventListener('click', handler, false);
+          button.__ebToggleBound = true;
+        }
+      };
+      var configureSelectizeControls = function() {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (!selectize || selectize.__ebConfigured) {
+            return;
+          }
+          if (selectize.settings) {
+            selectize.settings.closeAfterSelect = true;
+            selectize.settings.openOnFocus = true;
+          }
+          ensureSelectizeToggleButton(ctrl, selectize);
+          selectize.on('dropdown_open', function() {
+            closeOtherSelectize(selectize);
+            syncSelectizeState();
+          });
+          selectize.on('dropdown_close', syncSelectizeState);
+          selectize.on('item_add', function() {
+            window.setTimeout(function() {
+              selectize.close();
+              syncSelectizeState();
+            }, 0);
+          });
+          selectize.on('change', function() {
+            window.setTimeout(function() {
+              selectize.close();
+              syncSelectizeState();
+            }, 0);
+          });
+          selectize.on('blur', function() {
+            window.setTimeout(function() {
+              selectize.close();
+              syncSelectizeState();
+            }, 0);
+          });
+          selectize.__ebConfigured = true;
+        });
+        tagVisualCells();
+      };
+      var closeAllSelectize = function() {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (selectize) {
+            selectize.close();
+            if (typeof selectize.blur === 'function') {
+              selectize.blur();
+            }
+          }
+        });
+        syncSelectizeState();
+      };
+      document.addEventListener('keydown', function(ev) {
+        if (ev.key === 'Escape') {
+          closeAllSelectize();
+        }
+      });
+      document.addEventListener('click', function(ev) {
+        if (!ev.target.closest('.selectize-control') && !ev.target.closest('.selectize-dropdown')) {
+          closeAllSelectize();
+        }
+      }, true);
+      document.addEventListener('click', syncSelectizeState, true);
+      document.addEventListener('change', function(ev) {
+        if (ev.target && ev.target.closest('.selectize-control, .selectize-dropdown, .crosstalk-input')) {
+          window.setTimeout(function() {
+            closeAllSelectize();
+          }, 0);
+        }
+      }, true);
+      var selectizeObserver = new MutationObserver(function() {
+        configureSelectizeControls();
+        syncSelectizeState();
+      });
+      if (document.body) {
+        selectizeObserver.observe(document.body, { childList: true, subtree: true });
+      }
+      body.classList.add('eb-booting');
+      configureSelectizeControls();
+      tagVisualCells();
+      window.addEventListener('resize', scheduleSquareUpPlots);
+      window.setTimeout(squareUpPlots, 240);
+      window.setTimeout(syncSelectizeState, 320);
+      window.setTimeout(configureSelectizeControls, 450);
+      window.setTimeout(tagVisualCells, 520);
+      window.setTimeout(function() {
+        closeAllSelectize();
+      }, 900);
+      window.setTimeout(function() {
+        body.classList.remove('eb-booting');
+        body.classList.add('eb-ready');
+      }, 980);
+    })();</script>
+</div>
+</div>
+<section id="observer" class="level2">
+<h2 class="anchored" data-anchor-id="observer">Observer</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="hero-card">
+<div class="hero-title">philthedrill</div>
+<div class="hero-subtitle">Personal performance summary for 2025</div>
+</div>
+</div>
+</div>
+</section>
+<section id="interactive-controls" class="level2">
+<h2 class="anchored" data-anchor-id="interactive-controls">Interactive Controls</h2>
+<ul>
+<li>Click legend labels to show/hide series.</li>
+<li>Drag to zoom and double-click to reset.</li>
+<li>Use <code>Linear Y</code> / <code>Log Y</code> buttons above each chart.</li>
+<li>Use the modebar draw tools to annotate and explore.</li>
+<li>Use the filter panels to customize maps and leaderboard tables.</li>
+</ul>
+</section>
+<section id="year-snapshot-2025" class="level2">
+<h2 class="anchored" data-anchor-id="year-snapshot-2025">Year Snapshot (2025)</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This summary combines your core activity counts for the target year with your standing against other observers, so you can quickly see how your effort and diversity compare with the wider community.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="table-widget-panel">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-7d271be68fce6500253e" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-7d271be68fce6500253e">{"x":{"crosstalkOptions":{"key":"row_000001","group":"user_tbl_NA_052069"},"filter":"none","vertical":false,"caption":"<caption>Performance Summary<\/caption>","data":[["philthedrill"],["1"],["1"],["1"],["1"],["1"],[580],[570],["0.0%"],["0.0%"],["0.0%"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n      <th>Species<\/th>\n      <th>Individuals<\/th>\n      <th>Photos<\/th>\n      <th>Records Rank<\/th>\n      <th>Species Rank<\/th>\n      <th>Records Percentile<\/th>\n      <th>Species Percentile<\/th>\n      <th>Checklists Percentile<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":5,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"className":"dt-right","targets":[6,7]},{"name":"Observer","targets":0},{"name":"Records","targets":1},{"name":"Checklists","targets":2},{"name":"Species","targets":3},{"name":"Individuals","targets":4},{"name":"Photos","targets":5},{"name":"Records Rank","targets":6},{"name":"Species Rank","targets":7},{"name":"Records Percentile","targets":8},{"name":"Species Percentile","targets":9},{"name":"Checklists Percentile","targets":10}],"order":[],"orderClasses":false,"lengthMenu":[5,10,25,50,100]},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="personal-trend-all-years" class="level2">
+<h2 class="anchored" data-anchor-id="personal-trend-all-years">Personal Trend (All Years)</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This chart tracks your yearly record volume across the full eButterfly period so you can see long-term growth, major jumps, and quieter years in context.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-e934bbcf90d76a98d1ee" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-e934bbcf90d76a98d1ee">{"x":{"visdat":{"14ca12013716e":["function () ","plotlyVisDat"]},"cur_data":"14ca12013716e","attrs":{"14ca12013716e":{"x":{},"y":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter","mode":"lines","line":{"color":"#5f8d09","width":2.2000000000000002},"marker":{"color":"#5f8d09","size":7},"hovertemplate":"%{x|%Y}<br>Records: %{y:,}<extra><\/extra>","inherit":true}},"layout":{"height":820,"margin":{"b":72,"l":60,"t":166,"r":60},"title":"Yearly Records","xaxis":{"domain":[0,1],"automargin":true,"title":"Year","type":"date","tickformat":"%Y","dtick":"M12","rangeslider":{"visible":true}},"yaxis":{"domain":[0,1],"automargin":true,"title":"Records","separatethousands":true},"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}],"legend":{"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"data":[{"x":["2025-01-01"],"y":[1],"type":"scatter","mode":"lines+markers","line":{"color":"#5f8d09","width":2.2000000000000002},"marker":{"color":"#5f8d09","size":7,"line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":"%{x|%Y}<br>Records: %{y:,}<extra><\/extra>","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="monthly-activity" class="level2">
+<h2 class="anchored" data-anchor-id="monthly-activity">Monthly Activity</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This plot compares your butterfly activity through the target year against the broader community baseline, showing when your flight season peaked earlier, later, or more intensely than the wider eButterfly network.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-494c9094c785b800cd3e" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-494c9094c785b800cd3e">{"x":{"visdat":{"14ca12f1a058c":["function () ","plotlyVisDat"]},"cur_data":"14ca12f1a058c","attrs":{"14ca12f1a058c":{"x":"Apr","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":1,"type":"bar","name":"philthedrill records","marker":{"color":"#7bb20c"},"hovertemplate":"%{x}<br>philthedrill records: %{y:,}<extra><\/extra>","inherit":true},"14ca12f1a058c.1":{"x":"Apr","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":1742.5714285714287,"type":"scatter","mode":"lines","name":"Community baseline","yaxis":"y2","line":{"color":"#24493b","width":2},"marker":{"color":"#24493b","size":7},"hovertemplate":"%{x}<br>Community baseline: %{y:,}<extra><\/extra>","inherit":true}},"layout":{"height":780,"margin":{"b":72,"l":60,"t":166,"r":60},"title":"Monthly Records vs Community Baseline","barmode":"group","yaxis":{"domain":[0,1],"automargin":true,"title":"philthedrill records","separatethousands":true},"yaxis2":{"title":"Baseline records","overlaying":"y","side":"right","separatethousands":true},"xaxis":{"domain":[0,1],"automargin":true,"categoryorder":"array","categoryarray":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"title":[],"type":"category"},"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear","yaxis2.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log","yaxis2.type":"log"}],"label":"Log Y"}]}],"legend":{"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"data":[{"x":["Apr"],"y":[1],"type":"bar","name":"philthedrill records","marker":{"color":"#7bb20c","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":"%{x}<br>philthedrill records: %{y:,}<extra><\/extra>","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["Apr"],"y":[1742.5714285714287],"type":"scatter","mode":"lines+markers","name":"Community baseline","yaxis":"y2","line":{"color":"#24493b","width":2},"marker":{"color":"#24493b","size":7,"line":{"color":"rgba(255,127,14,1)"}},"hovertemplate":"%{x}<br>Community baseline: %{y:,}<extra><\/extra>","error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This table breaks the same seasonal activity down into exact monthly totals so you can inspect the numbers behind the chart.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="table-widget-panel">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-7b33816b878a4c000ed4" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-7b33816b878a4c000ed4">{"x":{"crosstalkOptions":{"key":"row_000001","group":"user_tbl_NA_868648"},"filter":"none","vertical":false,"caption":"<caption>Monthly Breakdown<\/caption>","data":[["philthedrill"],["Apr"],["1"],["1"],["1"],["1,742.57"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Month<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n      <th>Species<\/th>\n      <th>Records Baseline<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":12,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Month","targets":1},{"name":"Records","targets":2},{"name":"Checklists","targets":3},{"name":"Species","targets":4},{"name":"Records Baseline","targets":5}],"order":[],"orderClasses":false,"lengthMenu":[10,12,25,50,100]},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="observation-map-explorer" class="level2">
+<h2 class="anchored" data-anchor-id="observation-map-explorer">Observation Map Explorer</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This explorer maps your georeferenced butterfly and skipper observations. Filter by date, geography, year, and species to see where your season unfolded, where particular taxa were encountered, and how your route shifted through the year.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="report-split">
+<div class="report-sidebar">
+<div class="filter-panel">
+<div class="form-group crosstalk-input crosstalk-input-slider js-range-slider" id="obs_map_date">
+<label class="control-label" for="obs_map_date">Date Range</label>
+<input data-skin="shiny" data-type="double" data-min="1745798400000" data-max="1745798400000" data-from="1745798400000" data-to="1745798400000" data-step="86400000" data-grid="true" data-grid-num="NaN" data-grid-snap="false" data-prettify-separator="," data-keyboard="true" data-keyboard-step="Inf" data-drag-interval="true" data-data-type="date" data-time-format="%F">
+<script type="application/json" data-for="obs_map_date">{
+  "values": ["2025-04-28"],
+  "keys": ["obs_000001"],
+  "group": ["user_obs_map"]
+}</script>
+</div>
+<div id="obs_map_year" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_year">Year</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_year">{
+  "items": {
+    "value": ["2025"],
+    "label": ["2025"]
+  },
+  "map": {
+    "2025": ["obs_000001"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+<div id="obs_map_country" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_country">Country</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_country">{
+  "items": {
+    "value": ["Philippines"],
+    "label": ["Philippines"]
+  },
+  "map": {
+    "Philippines": ["obs_000001"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+<div id="obs_map_admin" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_admin">Province / State</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_admin">{
+  "items": {
+    "value": ["Angeles"],
+    "label": ["Angeles"]
+  },
+  "map": {
+    "Angeles": ["obs_000001"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+<div id="obs_map_species" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_species">Species</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_species">{
+  "items": {
+    "value": ["Lesser Grass Blue (<em>Zizina otis<\/em>)"],
+    "label": ["Lesser Grass Blue (<em>Zizina otis<\/em>)"]
+  },
+  "map": {
+    "Lesser Grass Blue (<em>Zizina otis<\/em>)": ["obs_000001"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+</div>
+</div>
+<div class="report-main-panel">
+<div id="htmlwidget-bf601e298950c7b9bcf9" style="width:100%;height:940px;" class="leaflet html-widget"></div>
+<script type="application/json" data-for="htmlwidget-bf601e298950c7b9bcf9">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}},"worldCopyJump":true,"zoomControl":true},"calls":[{"method":"addSelect","args":["user_obs_map"]},{"method":"addProviderTiles","args":["CartoDB.Positron",null,"Light",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addProviderTiles","args":["OpenTopoMap",null,"Terrain",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addProviderTiles","args":["Esri.WorldImagery",null,"Satellite",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addCircleMarkers","args":[15.13412224155478,120.5644828669624,6,null,"Observations",{"interactive":true,"className":"","stroke":true,"color":"#5f8d09","weight":1,"opacity":0.5,"fill":true,"fillColor":"#7bb20c","fillOpacity":0.72},{"showCoverageOnHover":false,"zoomToBoundsOnClick":true,"spiderfyOnMaxZoom":true,"removeOutsideVisibleBounds":true,"spiderLegPolylineOptions":{"weight":1.5,"color":"#222","opacity":0.5},"freezeAtZoom":false,"disableClusteringAtZoom":12,"maxClusterRadius":45},null,"<strong>Date:<\/strong> 2025-04-28<br><strong>Species:<\/strong> Lesser Grass Blue (<em>Zizina otis<\/em>)<br><strong>Country:<\/strong> Philippines<br><strong>Province / State:<\/strong> Angeles<br><strong>Checklist:<\/strong> 145006",null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},{"ctKey":"obs_000001","ctGroup":"user_obs_map"}]},{"method":"addLayersControl","args":[["Light","Terrain","Satellite"],"Observations",{"collapsed":false,"autoZIndex":true,"position":"topright"}]},{"method":"addScaleBar","args":[{"maxWidth":100,"metric":true,"imperial":false,"updateWhenIdle":true,"position":"bottomleft"}]}],"limits":{"lat":[15.13412224155478,15.13412224155478],"lng":[120.5644828669624,120.5644828669624]}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="leaderboard-explorer" class="level2">
+<h2 class="anchored" data-anchor-id="leaderboard-explorer">Leaderboard Explorer</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This leaderboard compares your butterfly activity with other observers working in the same countries, provinces or states, and date windows. Your rows are marked with `(you)`, and the rank column renumbers automatically as the current filters change.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="report-split">
+<div class="report-sidebar">
+<div class="filter-panel">
+<div class="form-group crosstalk-input crosstalk-input-slider js-range-slider" id="leader_date">
+<label class="control-label" for="leader_date">Date Range</label>
+<input data-skin="shiny" data-type="double" data-min="1745798400000" data-max="1745798400000" data-from="1745798400000" data-to="1745798400000" data-step="86400000" data-grid="true" data-grid-num="NaN" data-grid-snap="false" data-prettify-separator="," data-keyboard="true" data-keyboard-step="Inf" data-drag-interval="true" data-data-type="date" data-time-format="%F">
+<script type="application/json" data-for="leader_date">{
+  "values": ["2025-04-28"],
+  "keys": ["lb_000001"],
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+<div id="leader_country" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="leader_country">Country</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="leader_country">{
+  "items": {
+    "value": ["Philippines"],
+    "label": ["Philippines"]
+  },
+  "map": {
+    "Philippines": ["lb_000001"]
+  },
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+</div>
+<div id="leader_admin" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="leader_admin">Province / State</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="leader_admin">{
+  "items": {
+    "value": ["Angeles"],
+    "label": ["Angeles"]
+  },
+  "map": {
+    "Angeles": ["lb_000001"]
+  },
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+</div>
+<div id="leader_observer" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="leader_observer">Observer</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="leader_observer">{
+  "items": {
+    "value": ["philthedrill (you)"],
+    "label": ["philthedrill (you)"]
+  },
+  "map": {
+    "philthedrill (you)": ["lb_000001"]
+  },
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+</div>
+</div>
+</div>
+<div class="report-main-panel">
+<div class="table-widget-panel">
+<div id="leader_footer_lb_NA_739559" class="rank-footer"></div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-b29bece54ecc225967a2" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-b29bece54ecc225967a2">{"x":{"crosstalkOptions":{"key":"lb_000001","group":"user_leaderboard"},"filter":"none","vertical":false,"caption":"<caption>Leaderboard rows (reactive to filters)<\/caption>","data":[["lb_000001"],["2025-04-28"],[2025],["Philippines"],["Angeles"],["philthedrill (you)"],[1],[1],[1]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Rank<\/th>\n      <th>Date Observed<\/th>\n      <th>Year<\/th>\n      <th>Country<\/th>\n      <th>Province / State<\/th>\n      <th>Observer<\/th>\n      <th>Records<\/th>\n      <th>Species<\/th>\n      <th>Checklists<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":15,"scrollX":true,"autoWidth":false,"dom":"tip","order":[[6,"desc"],[7,"desc"],[8,"desc"],[1,"desc"]],"columnDefs":[{"targets":6,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatCurrency(data, \"\", 0, 3, \",\", \".\", true, null);\n  }"},{"targets":7,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatCurrency(data, \"\", 0, 3, \",\", \".\", true, null);\n  }"},{"targets":8,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatCurrency(data, \"\", 0, 3, \",\", \".\", true, null);\n  }"},{"targets":0,"orderable":false,"className":"leader-rank"},{"className":"dt-right","targets":[2,6,7,8]},{"name":"Rank","targets":0},{"name":"Date Observed","targets":1},{"name":"Year","targets":2},{"name":"Country","targets":3},{"name":"Province / State","targets":4},{"name":"Observer","targets":5},{"name":"Records","targets":6},{"name":"Species","targets":7},{"name":"Checklists","targets":8}],"rowCallback":"function(row, data) { if (String(data[5]) === \"philthedrill (you)\") { $(row).addClass('leader-you'); } }","orderClasses":false,"lengthMenu":[10,15,25,50,100]},"callback":"function(table) {\nvar footerId = \"leader_footer_lb_NA_739559\";\nvar observerLabel = \"philthedrill (you)\";\nfunction refreshRanks() {\n  table.column(0, {search:'applied', order:'applied'}).nodes().each(function(cell, i) {\n    cell.innerHTML = i + 1;\n  });\n  var rows = table.rows({search:'applied', order:'applied'}).data();\n  var rank = null;\n  for (var i = 0; i < rows.length; i++) {\n    if (String(rows[i][5]) === observerLabel) { rank = i + 1; break; }\n  }\n  var msg = 'Ranked rows after filters: ' + rows.length;\n  if (rank !== null) {\n    msg += ' | Your rank: #' + rank;\n  } else {\n    msg += ' | Your rank: not in current filter';\n  }\n  $('#' + footerId).text(msg);\n}\ntable.on('draw.dt order.dt search.dt', refreshRanks);\nrefreshRanks();\n}","selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":["options.columnDefs.0.render","options.columnDefs.1.render","options.columnDefs.2.render","options.rowCallback","callback"],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="submission-source" class="level2">
+<h2 class="anchored" data-anchor-id="submission-source">Submission Source</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This section shows how your butterfly records reached eButterfly over time, separating web and mobile submissions so you can see how your field workflow changed across seasons and trips.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-986262b8da1e0055ca79" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-986262b8da1e0055ca79">{"x":{"visdat":{"14ca16b72029":["function () ","plotlyVisDat"]},"cur_data":"14ca16b72029","attrs":{"14ca16b72029":{"x":{},"y":{},"color":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter","mode":"lines","hovertemplate":"%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>","inherit":true}},"layout":{"height":820,"margin":{"b":72,"l":60,"t":166,"r":60},"title":"How You Submitted Records (Web vs Mobile)","xaxis":{"domain":[0,1],"automargin":true,"title":"Year","type":"date","tickformat":"%Y","dtick":"M12","rangeslider":{"visible":true}},"yaxis":{"domain":[0,1],"automargin":true,"title":"Records","separatethousands":true},"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}],"legend":{"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"data":[{"x":["2025-01-01"],"y":[1],"type":"scatter","mode":"lines","hovertemplate":"%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>","name":"Mobile","marker":{"color":"rgba(252,141,98,1)","line":{"color":"rgba(252,141,98,1)"}},"textfont":{"color":"rgba(252,141,98,1)"},"error_y":{"color":"rgba(252,141,98,1)"},"error_x":{"color":"rgba(252,141,98,1)"},"line":{"color":"rgba(252,141,98,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="table-widget-panel">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-1dd27911cf33f66102ad" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-1dd27911cf33f66102ad">{"x":{"crosstalkOptions":{"key":"row_000001","group":"user_tbl_NA_338433"},"filter":"none","vertical":false,"caption":"<caption>Submission Source Details<\/caption>","data":[[2025],["Mobile"],["1"],["1"],["1"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Year<\/th>\n      <th>Submit Source<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n      <th>Species<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":8,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"className":"dt-right","targets":0},{"name":"Year","targets":0},{"name":"Submit Source","targets":1},{"name":"Records","targets":2},{"name":"Checklists","targets":3},{"name":"Species","targets":4}],"order":[],"orderClasses":false,"lengthMenu":[8,10,25,50,100]},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="top-species" class="level2">
+<h2 class="anchored" data-anchor-id="top-species">Top Species</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This chart and table highlight the species you reported most often in the target year, making it easy to spot the dominant butterflies in your season.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-95cc370d9b4e528538f8" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-95cc370d9b4e528538f8">{"x":{"data":[{"orientation":"h","width":0.89999999999999991,"base":0,"x":[1],"y":["Lesser Grass Blue (<em>Zizina otis<\/em>)"],"text":"reorder(species_label, records): Lesser Grass Blue (<em>Zizina otis<\/em>)<br />records: 1","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(201,149,24,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":166,"r":60,"b":72,"l":60},"plot_bgcolor":"rgba(235,235,235,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Top Species","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":true,"range":[-0.050000000000000003,1.05],"tickmode":"auto","ticktext":["0.00","0.25","0.50","0.75","1.00"],"tickvals":[0,0.25,0.5,0.75,1],"categoryorder":"array","categoryarray":["0.00","0.25","0.50","0.75","1.00"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Records","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"category","autorange":true,"range":[0.40000000000000002,1.6000000000000001],"tickmode":"auto","ticktext":["Lesser Grass Blue (<em>Zizina otis<\/em>)"],"tickvals":[1],"categoryorder":"array","categoryarray":["Lesser Grass Blue (<em>Zizina otis<\/em>)"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","barmode":"relative","height":920,"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}]},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"source":"A","attrs":{"14ca1606888a2":{"x":{},"y":{},"type":"bar"}},"cur_data":"14ca1606888a2","visdat":{"14ca1606888a2":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="table-widget-panel">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-89c103d86b76ca3096f9" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-89c103d86b76ca3096f9">{"x":{"crosstalkOptions":{"key":"row_000001","group":"user_tbl_NA_337215"},"filter":"none","vertical":false,"caption":"<caption>Top Species List<\/caption>","data":[["philthedrill"],["1"],["Lesser Grass Blue (<em>Zizina otis<\/em>)"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Records<\/th>\n      <th>Species Display<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Records","targets":1},{"name":"Species Display","targets":2}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="top-places" class="level2">
+<h2 class="anchored" data-anchor-id="top-places">Top Places</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This section ranks the countries and provinces or states where you found butterflies most often in the target year, showing how concentrated or dispersed your butterflying effort was after geographic validation and override.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-f29275d00c0535f7771e" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-f29275d00c0535f7771e">{"x":{"data":[{"orientation":"h","width":0.89999999999999991,"base":0,"x":[1],"y":["Philippines / Angeles"],"text":"reorder(paste(Country, `Province/State`, sep = \" / \"), records): Philippines / Angeles<br />records: 1","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(123,178,12,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":166,"r":60,"b":72,"l":60},"plot_bgcolor":"rgba(235,235,235,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Top Locations","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":true,"range":[-0.050000000000000003,1.05],"tickmode":"auto","ticktext":["0.00","0.25","0.50","0.75","1.00"],"tickvals":[0,0.25,0.5,0.75,1],"categoryorder":"array","categoryarray":["0.00","0.25","0.50","0.75","1.00"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Records","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"category","autorange":true,"range":[0.40000000000000002,1.6000000000000001],"tickmode":"auto","ticktext":["Philippines / Angeles"],"tickvals":[1],"categoryorder":"array","categoryarray":["Philippines / Angeles"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","barmode":"relative","height":920,"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}]},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"source":"A","attrs":{"14ca111202b16":{"x":{},"y":{},"type":"bar"}},"cur_data":"14ca111202b16","visdat":{"14ca111202b16":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="table-widget-panel">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-e27488687f67713ac696" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-e27488687f67713ac696">{"x":{"crosstalkOptions":{"key":"row_000001","group":"user_tbl_NA_615221"},"filter":"none","vertical":false,"caption":"<caption>Location Mix<\/caption>","data":[["philthedrill"],["Philippines"],["Angeles"],["1"],["1"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Country<\/th>\n      <th>Province / State<\/th>\n      <th>Records<\/th>\n      <th>Species<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Country","targets":1},{"name":"Province / State","targets":2},{"name":"Records","targets":3},{"name":"Species","targets":4}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="protocol-mix" class="level2">
+<h2 class="anchored" data-anchor-id="protocol-mix">Protocol Mix</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This table summarizes the survey protocols behind your records, which helps interpret whether your season leaned more toward structured checklists, incidental observations, or other workflows.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="table-widget-panel">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-a5cf0a8e4dd1b7b46d62" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-a5cf0a8e4dd1b7b46d62">{"x":{"crosstalkOptions":{"key":"row_000001","group":"user_tbl_NA_752080"},"filter":"none","vertical":false,"caption":"<caption>Protocol Mix<\/caption>","data":[["philthedrill"],["Incidental Observation(s)"],["1"],["1"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Sampling Protocol<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Sampling Protocol","targets":1},{"name":"Records","targets":2},{"name":"Checklists","targets":3}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

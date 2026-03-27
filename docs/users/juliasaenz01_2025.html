@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>eButterfly User Report</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="user_report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="user_report_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="user_report_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="user_report_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="user_report_files/libs/quarto-html/popper.min.js"></script>
+<script src="user_report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="user_report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="user_report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="user_report_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="user_report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="user_report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="user_report_files/libs/bootstrap/bootstrap-82a8e0681529fff444bbc39736ff6b3a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="user_report_files/libs/strftime-0.9.2/strftime-min.js"></script>
+<link href="user_report_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="user_report_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="user_report_files/libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="user_report_files/libs/datatables-binding-0.34.0/datatables.js"></script>
+<script src="user_report_files/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<link href="user_report_files/libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="user_report_files/libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="user_report_files/libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+<link href="user_report_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="user_report_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<script src="user_report_files/libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="user_report_files/libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="user_report_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="user_report_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<link href="user_report_files/libs/selectize-0.12.4/css/selectize.bootstrap3.css" rel="stylesheet">
+<script src="user_report_files/libs/selectize-0.12.4/js/selectize.min.js"></script>
+<script src="user_report_files/libs/ionrangeslider-javascript-2.3.1/js/ion.rangeSlider.min.js"></script>
+<link href="user_report_files/libs/ionrangeslider-css-2.3.1/css/ion.rangeSlider.css" rel="stylesheet">
+<link href="user_report_files/libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-1.3.1/leaflet.js"></script>
+<link href="user_report_files/libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+<script src="user_report_files/libs/proj4-2.6.2/proj4.min.js"></script>
+<script src="user_report_files/libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script>
+<link href="user_report_files/libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-binding-2.2.3/leaflet.js"></script>
+<link href="user_report_files/libs/leaflet-easybutton-1.3.1/easy-button.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-easybutton-1.3.1/easy-button.js"></script>
+<script src="user_report_files/libs/leaflet-easybutton-1.3.1/EasyButton-binding.js"></script>
+<link href="user_report_files/libs/leaflet-locationfilter2-0.1.1/locationfilter.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-locationfilter2-0.1.1/locationfilter.js"></script>
+<script src="user_report_files/libs/leaflet-locationfilter2-0.1.1/locationfilter-bindings.js"></script>
+<link href="user_report_files/libs/ionicons-2.0.1/ionicons.min.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-providers-3.0.0/leaflet-providers.js"></script>
+<script src="user_report_files/libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script>
+<link href="user_report_files/libs/leaflet-markercluster-1.0.5/MarkerCluster.css" rel="stylesheet">
+<link href="user_report_files/libs/leaflet-markercluster-1.0.5/MarkerCluster.Default.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-markercluster-1.0.5/leaflet.markercluster.js"></script>
+<script src="user_report_files/libs/leaflet-markercluster-1.0.5/leaflet.markercluster.freezable.js"></script>
+<script src="user_report_files/libs/leaflet-markercluster-1.0.5/leaflet.markercluster.layersupport.js"></script>
+
+
+<link rel="stylesheet" href="report_theme.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+</div>
+<main class="content column-page-left" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">eButterfly User Report</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="cell-output-display">
+<script>(function() {
+      var body = document.body;
+      var debounce = function(fn, wait) {
+        var timeoutId = null;
+        return function() {
+          var args = arguments;
+          var ctx = this;
+          clearTimeout(timeoutId);
+          timeoutId = setTimeout(function() { fn.apply(ctx, args); }, wait || 120);
+        };
+      };
+      var squareUpPlots = function() {
+        if (!window.Plotly || typeof window.Plotly.relayout !== 'function') {
+          return;
+        }
+        var plots = document.querySelectorAll('.js-plotly-plot');
+        plots.forEach(function(plot) {
+          var container = plot.closest('.plotly.html-widget') || plot;
+          var width = container.clientWidth || plot.clientWidth;
+          if (!width || width < 240) {
+            return;
+          }
+          var isGeo = !!(plot.layout && plot.layout.geo);
+          var target = Math.round(width * (isGeo ? 0.98 : 0.96));
+          var minHeight = isGeo ? 820 : 760;
+          var maxHeight = isGeo ? 2200 : 1700;
+          target = Math.max(minHeight, Math.min(maxHeight, target));
+          container.style.height = target + 'px';
+          container.style.minHeight = target + 'px';
+          plot.style.height = target + 'px';
+          var current = plot.layout && plot.layout.height ? Number(plot.layout.height) : NaN;
+          if (!isFinite(current) || Math.abs(current - target) > 16) {
+            window.Plotly.relayout(plot, {height: target});
+          }
+          if (window.Plotly.Plots && typeof window.Plotly.Plots.resize === 'function') {
+            window.Plotly.Plots.resize(plot);
+          }
+        });
+      };
+      var scheduleSquareUpPlots = debounce(squareUpPlots, 150);
+      var tagVisualCells = function() {
+        var cells = document.querySelectorAll('main.content section.level2 > .cell, main.content section.level2 > .cell-output-display');
+        cells.forEach(function(cell) {
+          cell.classList.remove('eb-cell-half', 'eb-cell-full');
+          var hasPlot = !!cell.querySelector('.plotly.html-widget, .leaflet.html-widget');
+          var hasFull = !!cell.querySelector('.dataTables_wrapper, table.dataTable, .table-widget-panel');
+          var section = cell.closest('section.level2');
+          var sectionPlotCount = section ? section.querySelectorAll('.plotly.html-widget, .leaflet.html-widget').length : 0;
+          if (hasFull && !hasPlot) {
+            cell.classList.add('eb-cell-full');
+          } else if (hasPlot && sectionPlotCount <= 1) {
+            cell.classList.add('eb-cell-full');
+          } else if (hasPlot) {
+            cell.classList.add('eb-cell-half');
+          }
+        });
+      };
+      var selectizeFromControl = function(control) {
+        if (!control) {
+          return null;
+        }
+        if (control.selectize) {
+          return control.selectize;
+        }
+        var select = control.querySelector('select');
+        if (select && select.selectize) {
+          return select.selectize;
+        }
+        var prev = control.previousElementSibling;
+        if (
+          prev &&
+          prev.tagName &&
+          prev.tagName.toLowerCase() === 'select' &&
+          prev.selectize
+        ) {
+          return prev.selectize;
+        }
+        var input = control.querySelector('.selectize-input input');
+        if (input && input.id) {
+          var maybeSelectId = input.id.replace(/-selectized$/, '');
+          if (maybeSelectId !== input.id) {
+            var selectById = document.getElementById(maybeSelectId);
+            if (selectById && selectById.selectize) {
+              return selectById.selectize;
+            }
+          }
+        }
+        var scope = control.closest('.crosstalk-input') || control.parentElement;
+        if (scope) {
+          var scopedSelect = scope.querySelector('select.selectized') || scope.querySelector('select');
+          if (scopedSelect && scopedSelect.selectize) {
+            return scopedSelect.selectize;
+          }
+        }
+        return null;
+      };
+      var syncSelectizeState = function() {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (selectize && selectize.isOpen) {
+            ctrl.classList.add('dropdown-active');
+          } else {
+            ctrl.classList.remove('dropdown-active');
+          }
+        });
+      };
+      var closeOtherSelectize = function(activeSelectize) {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (selectize && selectize !== activeSelectize) {
+            selectize.close();
+          }
+        });
+      };
+      var toggleSelectizeState = function(selectize) {
+        if (!selectize) {
+          return;
+        }
+        if (selectize.isOpen) {
+          selectize.close();
+          if (typeof selectize.blur === 'function') {
+            selectize.blur();
+          }
+        } else {
+          closeOtherSelectize(selectize);
+          selectize.focus();
+          selectize.open();
+        }
+        syncSelectizeState();
+      };
+      var ensureSelectizeToggleButton = function(ctrl, selectize) {
+        if (!ctrl || !selectize) {
+          return;
+        }
+        var inputWrap = ctrl.querySelector('.selectize-input');
+        if (!inputWrap) {
+          return;
+        }
+        var button = inputWrap.querySelector('.eb-selectize-toggle');
+        if (!button) {
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'eb-selectize-toggle';
+          button.setAttribute('aria-label', 'Toggle options');
+          button.innerHTML = '▾';
+          inputWrap.appendChild(button);
+        }
+        if (!button.__ebToggleBound) {
+          var handler = function(ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (typeof ev.stopImmediatePropagation === 'function') {
+              ev.stopImmediatePropagation();
+            }
+            toggleSelectizeState(selectize);
+          };
+          button.addEventListener('click', handler, false);
+          button.__ebToggleBound = true;
+        }
+      };
+      var configureSelectizeControls = function() {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (!selectize || selectize.__ebConfigured) {
+            return;
+          }
+          if (selectize.settings) {
+            selectize.settings.closeAfterSelect = true;
+            selectize.settings.openOnFocus = true;
+          }
+          ensureSelectizeToggleButton(ctrl, selectize);
+          selectize.on('dropdown_open', function() {
+            closeOtherSelectize(selectize);
+            syncSelectizeState();
+          });
+          selectize.on('dropdown_close', syncSelectizeState);
+          selectize.on('item_add', function() {
+            window.setTimeout(function() {
+              selectize.close();
+              syncSelectizeState();
+            }, 0);
+          });
+          selectize.on('change', function() {
+            window.setTimeout(function() {
+              selectize.close();
+              syncSelectizeState();
+            }, 0);
+          });
+          selectize.on('blur', function() {
+            window.setTimeout(function() {
+              selectize.close();
+              syncSelectizeState();
+            }, 0);
+          });
+          selectize.__ebConfigured = true;
+        });
+        tagVisualCells();
+      };
+      var closeAllSelectize = function() {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (selectize) {
+            selectize.close();
+            if (typeof selectize.blur === 'function') {
+              selectize.blur();
+            }
+          }
+        });
+        syncSelectizeState();
+      };
+      document.addEventListener('keydown', function(ev) {
+        if (ev.key === 'Escape') {
+          closeAllSelectize();
+        }
+      });
+      document.addEventListener('click', function(ev) {
+        if (!ev.target.closest('.selectize-control') && !ev.target.closest('.selectize-dropdown')) {
+          closeAllSelectize();
+        }
+      }, true);
+      document.addEventListener('click', syncSelectizeState, true);
+      document.addEventListener('change', function(ev) {
+        if (ev.target && ev.target.closest('.selectize-control, .selectize-dropdown, .crosstalk-input')) {
+          window.setTimeout(function() {
+            closeAllSelectize();
+          }, 0);
+        }
+      }, true);
+      var selectizeObserver = new MutationObserver(function() {
+        configureSelectizeControls();
+        syncSelectizeState();
+      });
+      if (document.body) {
+        selectizeObserver.observe(document.body, { childList: true, subtree: true });
+      }
+      body.classList.add('eb-booting');
+      configureSelectizeControls();
+      tagVisualCells();
+      window.addEventListener('resize', scheduleSquareUpPlots);
+      window.setTimeout(squareUpPlots, 240);
+      window.setTimeout(syncSelectizeState, 320);
+      window.setTimeout(configureSelectizeControls, 450);
+      window.setTimeout(tagVisualCells, 520);
+      window.setTimeout(function() {
+        closeAllSelectize();
+      }, 900);
+      window.setTimeout(function() {
+        body.classList.remove('eb-booting');
+        body.classList.add('eb-ready');
+      }, 980);
+    })();</script>
+</div>
+</div>
+<section id="observer" class="level2">
+<h2 class="anchored" data-anchor-id="observer">Observer</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="hero-card">
+<div class="hero-title">juliasaenz01</div>
+<div class="hero-subtitle">Personal performance summary for 2025</div>
+</div>
+</div>
+</div>
+</section>
+<section id="interactive-controls" class="level2">
+<h2 class="anchored" data-anchor-id="interactive-controls">Interactive Controls</h2>
+<ul>
+<li>Click legend labels to show/hide series.</li>
+<li>Drag to zoom and double-click to reset.</li>
+<li>Use <code>Linear Y</code> / <code>Log Y</code> buttons above each chart.</li>
+<li>Use the modebar draw tools to annotate and explore.</li>
+<li>Use the filter panels to customize maps and leaderboard tables.</li>
+</ul>
+</section>
+<section id="year-snapshot-2025" class="level2">
+<h2 class="anchored" data-anchor-id="year-snapshot-2025">Year Snapshot (2025)</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This summary combines your core activity counts for the target year with your standing against other observers, so you can quickly see how your effort and diversity compare with the wider community.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="table-widget-panel">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-26a2d248a1bab925698b" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-26a2d248a1bab925698b">{"x":{"crosstalkOptions":{"key":"row_000001","group":"user_tbl_NA_468116"},"filter":"none","vertical":false,"caption":"<caption>Performance Summary<\/caption>","data":[["juliasaenz01"],["71"],["19"],["51"],["180"],["18"],[107],[62],["86.6%"],["92.1%"],["86.6%"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n      <th>Species<\/th>\n      <th>Individuals<\/th>\n      <th>Photos<\/th>\n      <th>Records Rank<\/th>\n      <th>Species Rank<\/th>\n      <th>Records Percentile<\/th>\n      <th>Species Percentile<\/th>\n      <th>Checklists Percentile<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":5,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"className":"dt-right","targets":[6,7]},{"name":"Observer","targets":0},{"name":"Records","targets":1},{"name":"Checklists","targets":2},{"name":"Species","targets":3},{"name":"Individuals","targets":4},{"name":"Photos","targets":5},{"name":"Records Rank","targets":6},{"name":"Species Rank","targets":7},{"name":"Records Percentile","targets":8},{"name":"Species Percentile","targets":9},{"name":"Checklists Percentile","targets":10}],"order":[],"orderClasses":false,"lengthMenu":[5,10,25,50,100]},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="personal-trend-all-years" class="level2">
+<h2 class="anchored" data-anchor-id="personal-trend-all-years">Personal Trend (All Years)</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This chart tracks your yearly record volume across the full eButterfly period so you can see long-term growth, major jumps, and quieter years in context.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-5a7fa85730d6c7f63dab" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-5a7fa85730d6c7f63dab">{"x":{"visdat":{"f2f12cec44d3":["function () ","plotlyVisDat"]},"cur_data":"f2f12cec44d3","attrs":{"f2f12cec44d3":{"x":{},"y":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter","mode":"lines","line":{"color":"#5f8d09","width":2.2000000000000002},"marker":{"color":"#5f8d09","size":7},"hovertemplate":"%{x|%Y}<br>Records: %{y:,}<extra><\/extra>","inherit":true}},"layout":{"height":820,"margin":{"b":72,"l":60,"t":166,"r":60},"title":"Yearly Records","xaxis":{"domain":[0,1],"automargin":true,"title":"Year","type":"date","tickformat":"%Y","dtick":"M12","rangeslider":{"visible":true}},"yaxis":{"domain":[0,1],"automargin":true,"title":"Records","separatethousands":true},"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}],"legend":{"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"data":[{"x":["2020-01-01","2021-01-01","2024-01-01","2025-01-01"],"y":[1,1,73,71],"type":"scatter","mode":"lines+markers","line":{"color":"#5f8d09","width":2.2000000000000002},"marker":{"color":"#5f8d09","size":7,"line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{x|%Y}<br>Records: %{y:,}<extra><\/extra>","%{x|%Y}<br>Records: %{y:,}<extra><\/extra>","%{x|%Y}<br>Records: %{y:,}<extra><\/extra>","%{x|%Y}<br>Records: %{y:,}<extra><\/extra>"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="monthly-activity" class="level2">
+<h2 class="anchored" data-anchor-id="monthly-activity">Monthly Activity</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This plot compares your butterfly activity through the target year against the broader community baseline, showing when your flight season peaked earlier, later, or more intensely than the wider eButterfly network.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-d1a79448c47fccf9593d" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-d1a79448c47fccf9593d">{"x":{"visdat":{"f2f157fbf90":["function () ","plotlyVisDat"]},"cur_data":"f2f157fbf90","attrs":{"f2f157fbf90":{"x":["Jan","Feb","Mar","Apr","Jun","Jul","Aug","Sep","Oct","Nov"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[30,9,9,4,2,1,6,1,4,5],"type":"bar","name":"juliasaenz01 records","marker":{"color":"#7bb20c"},"hovertemplate":"%{x}<br>juliasaenz01 records: %{y:,}<extra><\/extra>","inherit":true},"f2f157fbf90.1":{"x":["Jan","Feb","Mar","Apr","Jun","Jul","Aug","Sep","Oct","Nov"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[284.71428571428572,275.71428571428572,787,1742.5714285714287,7372.2857142857147,9933.2142857142862,7124.7857142857147,4145.2142857142853,2038.8571428571429,1025.8571428571429],"type":"scatter","mode":"lines","name":"Community baseline","yaxis":"y2","line":{"color":"#24493b","width":2},"marker":{"color":"#24493b","size":7},"hovertemplate":"%{x}<br>Community baseline: %{y:,}<extra><\/extra>","inherit":true}},"layout":{"height":780,"margin":{"b":72,"l":60,"t":166,"r":60},"title":"Monthly Records vs Community Baseline","barmode":"group","yaxis":{"domain":[0,1],"automargin":true,"title":"juliasaenz01 records","separatethousands":true},"yaxis2":{"title":"Baseline records","overlaying":"y","side":"right","separatethousands":true},"xaxis":{"domain":[0,1],"automargin":true,"categoryorder":"array","categoryarray":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"title":[],"type":"category"},"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear","yaxis2.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log","yaxis2.type":"log"}],"label":"Log Y"}]}],"legend":{"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"data":[{"x":["Jan","Feb","Mar","Apr","Jun","Jul","Aug","Sep","Oct","Nov"],"y":[30,9,9,4,2,1,6,1,4,5],"type":"bar","name":"juliasaenz01 records","marker":{"color":"#7bb20c","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{x}<br>juliasaenz01 records: %{y:,}<extra><\/extra>","%{x}<br>juliasaenz01 records: %{y:,}<extra><\/extra>","%{x}<br>juliasaenz01 records: %{y:,}<extra><\/extra>","%{x}<br>juliasaenz01 records: %{y:,}<extra><\/extra>","%{x}<br>juliasaenz01 records: %{y:,}<extra><\/extra>","%{x}<br>juliasaenz01 records: %{y:,}<extra><\/extra>","%{x}<br>juliasaenz01 records: %{y:,}<extra><\/extra>","%{x}<br>juliasaenz01 records: %{y:,}<extra><\/extra>","%{x}<br>juliasaenz01 records: %{y:,}<extra><\/extra>","%{x}<br>juliasaenz01 records: %{y:,}<extra><\/extra>"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["Jan","Feb","Mar","Apr","Jun","Jul","Aug","Sep","Oct","Nov"],"y":[284.71428571428572,275.71428571428572,787,1742.5714285714287,7372.2857142857147,9933.2142857142862,7124.7857142857147,4145.2142857142853,2038.8571428571429,1025.8571428571429],"type":"scatter","mode":"lines+markers","name":"Community baseline","yaxis":"y2","line":{"color":"#24493b","width":2},"marker":{"color":"#24493b","size":7,"line":{"color":"rgba(255,127,14,1)"}},"hovertemplate":["%{x}<br>Community baseline: %{y:,}<extra><\/extra>","%{x}<br>Community baseline: %{y:,}<extra><\/extra>","%{x}<br>Community baseline: %{y:,}<extra><\/extra>","%{x}<br>Community baseline: %{y:,}<extra><\/extra>","%{x}<br>Community baseline: %{y:,}<extra><\/extra>","%{x}<br>Community baseline: %{y:,}<extra><\/extra>","%{x}<br>Community baseline: %{y:,}<extra><\/extra>","%{x}<br>Community baseline: %{y:,}<extra><\/extra>","%{x}<br>Community baseline: %{y:,}<extra><\/extra>","%{x}<br>Community baseline: %{y:,}<extra><\/extra>"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This table breaks the same seasonal activity down into exact monthly totals so you can inspect the numbers behind the chart.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="table-widget-panel">
+<div class="table-filter-grid">
+<div id="user_tbl_NA_411299_Month" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_411299_Month">Month</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_411299_Month">{
+  "items": {
+    "value": ["Apr", "Aug", "Feb", "Jan", "Jul", "Jun", "Mar", "Nov", "Oct", "Sep"],
+    "label": ["Apr", "Aug", "Feb", "Jan", "Jul", "Jun", "Mar", "Nov", "Oct", "Sep"]
+  },
+  "map": {
+    "Apr": ["row_000004"],
+    "Aug": ["row_000007"],
+    "Feb": ["row_000002"],
+    "Jan": ["row_000001"],
+    "Jul": ["row_000006"],
+    "Jun": ["row_000005"],
+    "Mar": ["row_000003"],
+    "Nov": ["row_000010"],
+    "Oct": ["row_000009"],
+    "Sep": ["row_000008"]
+  },
+  "group": ["user_tbl_NA_411299"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_411299_Records" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_411299_Records">Records</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_411299_Records">{
+  "items": {
+    "value": ["1", "2", "30", "4", "5", "6", "9"],
+    "label": ["1", "2", "30", "4", "5", "6", "9"]
+  },
+  "map": {
+    "1": ["row_000006", "row_000008"],
+    "2": ["row_000005"],
+    "30": ["row_000001"],
+    "4": ["row_000004", "row_000009"],
+    "5": ["row_000010"],
+    "6": ["row_000007"],
+    "9": ["row_000002", "row_000003"]
+  },
+  "group": ["user_tbl_NA_411299"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_411299_Checklists" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_411299_Checklists">Checklists</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_411299_Checklists">{
+  "items": {
+    "value": ["1", "2", "3", "7"],
+    "label": ["1", "2", "3", "7"]
+  },
+  "map": {
+    "1": ["row_000004", "row_000005", "row_000006", "row_000007", "row_000008", "row_000009", "row_000010"],
+    "2": ["row_000002"],
+    "3": ["row_000003"],
+    "7": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_411299"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_411299_Species" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_411299_Species">Species</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_411299_Species">{
+  "items": {
+    "value": ["1", "2", "25", "4", "5", "6", "7", "9"],
+    "label": ["1", "2", "25", "4", "5", "6", "7", "9"]
+  },
+  "map": {
+    "1": ["row_000006", "row_000008"],
+    "2": ["row_000005"],
+    "25": ["row_000001"],
+    "4": ["row_000004", "row_000009"],
+    "5": ["row_000010"],
+    "6": ["row_000007"],
+    "7": ["row_000002"],
+    "9": ["row_000003"]
+  },
+  "group": ["user_tbl_NA_411299"]
+}</script>
+</div>
+</div>
+</div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-372742afe8ef03cb4266" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-372742afe8ef03cb4266">{"x":{"crosstalkOptions":{"key":["row_000001","row_000002","row_000003","row_000004","row_000005","row_000006","row_000007","row_000008","row_000009","row_000010"],"group":"user_tbl_NA_411299"},"filter":"none","vertical":false,"caption":"<caption>Monthly Breakdown<\/caption>","data":[["juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01"],["Jan","Feb","Mar","Apr","Jun","Jul","Aug","Sep","Oct","Nov"],["30","9","9","4","2","1","6","1","4","5"],["7","2","3","1","1","1","1","1","1","1"],["25","7","9","4","2","1","6","1","4","5"],["284.71","275.71","787.00","1,742.57","7,372.29","9,933.21","7,124.79","4,145.21","2,038.86","1,025.86"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Month<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n      <th>Species<\/th>\n      <th>Records Baseline<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":12,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Month","targets":1},{"name":"Records","targets":2},{"name":"Checklists","targets":3},{"name":"Species","targets":4},{"name":"Records Baseline","targets":5}],"order":[],"orderClasses":false,"lengthMenu":[10,12,25,50,100]},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="observation-map-explorer" class="level2">
+<h2 class="anchored" data-anchor-id="observation-map-explorer">Observation Map Explorer</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This explorer maps your georeferenced butterfly and skipper observations. Filter by date, geography, year, and species to see where your season unfolded, where particular taxa were encountered, and how your route shifted through the year.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="report-split">
+<div class="report-sidebar">
+<div class="filter-panel">
+<div class="form-group crosstalk-input crosstalk-input-slider js-range-slider" id="obs_map_date">
+<label class="control-label" for="obs_map_date">Date Range</label>
+<input data-skin="shiny" data-type="double" data-min="1592352000000" data-max="1763164800000" data-from="1592352000000" data-to="1763164800000" data-step="86400000" data-grid="true" data-grid-num="9.98484848484848" data-grid-snap="false" data-prettify-separator="," data-keyboard="true" data-keyboard-step="0.0505816894284269" data-drag-interval="true" data-data-type="date" data-time-format="%F">
+<script type="application/json" data-for="obs_map_date">{
+  "values": ["2020-06-17", "2021-03-28", "2024-04-05", "2024-04-07", "2024-05-01", "2024-05-01", "2024-05-01", "2024-05-26", "2024-05-28", "2024-05-28", "2024-06-01", "2024-06-10", "2024-06-10", "2024-06-10", "2024-06-10", "2024-06-10", "2024-06-22", "2024-06-23", "2024-06-23", "2024-06-23", "2024-06-25", "2024-07-03", "2024-07-06", "2024-07-06", "2024-07-06", "2024-07-06", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-18", "2024-08-22", "2024-09-09", "2024-09-09", "2024-09-09", "2024-09-09", "2024-09-09", "2024-09-09", "2024-09-09", "2024-09-09", "2024-09-09", "2024-09-09", "2024-09-09", "2024-09-10", "2024-09-20", "2024-09-26", "2024-09-26", "2024-09-26", "2024-09-28", "2024-09-28", "2024-10-21", "2024-10-21", "2024-10-21", "2024-10-21", "2024-10-27", "2024-11-05", "2024-11-07", "2024-11-07", "2024-11-07", "2024-11-07", "2024-11-07", "2024-11-07", "2024-11-07", "2024-11-07", "2024-12-02", "2024-12-02", "2025-01-11", "2025-01-11", "2025-01-20", "2025-01-20", "2025-01-20", "2025-01-20", "2025-01-20", "2025-01-20", "2025-01-20", "2025-01-22", "2025-01-22", "2025-01-22", "2025-01-24", "2025-01-27", "2025-01-27", "2025-01-27", "2025-01-27", "2025-01-27", "2025-01-27", "2025-01-27", "2025-01-27", "2025-01-27", "2025-01-27", "2025-01-27", "2025-01-27", "2025-01-27", "2025-01-29", "2025-01-29", "2025-01-29", "2025-01-29", "2025-02-03", "2025-02-03", "2025-02-03", "2025-02-03", "2025-02-03", "2025-02-03", "2025-02-03", "2025-02-03", "2025-02-03", "2025-03-01", "2025-03-01", "2025-03-01", "2025-03-18", "2025-03-26", "2025-03-26", "2025-03-26", "2025-03-26", "2025-03-26", "2025-04-02", "2025-04-02", "2025-04-02", "2025-04-02", "2025-06-09", "2025-06-09", "2025-07-12", "2025-08-05", "2025-08-05", "2025-08-05", "2025-08-05", "2025-08-05", "2025-08-05", "2025-09-26", "2025-10-03", "2025-10-03", "2025-10-03", "2025-10-03", "2025-11-15", "2025-11-15", "2025-11-15", "2025-11-15", "2025-11-15"],
+  "keys": ["obs_000001", "obs_000002", "obs_000003", "obs_000004", "obs_000005", "obs_000006", "obs_000007", "obs_000008", "obs_000009", "obs_000010", "obs_000011", "obs_000012", "obs_000013", "obs_000014", "obs_000015", "obs_000016", "obs_000017", "obs_000018", "obs_000019", "obs_000020", "obs_000021", "obs_000022", "obs_000023", "obs_000024", "obs_000025", "obs_000026", "obs_000027", "obs_000028", "obs_000029", "obs_000030", "obs_000031", "obs_000032", "obs_000033", "obs_000034", "obs_000035", "obs_000036", "obs_000037", "obs_000038", "obs_000039", "obs_000040", "obs_000041", "obs_000042", "obs_000043", "obs_000044", "obs_000045", "obs_000046", "obs_000047", "obs_000048", "obs_000049", "obs_000050", "obs_000051", "obs_000052", "obs_000053", "obs_000054", "obs_000055", "obs_000056", "obs_000057", "obs_000058", "obs_000059", "obs_000060", "obs_000061", "obs_000062", "obs_000063", "obs_000064", "obs_000065", "obs_000066", "obs_000067", "obs_000068", "obs_000069", "obs_000070", "obs_000071", "obs_000072", "obs_000073", "obs_000074", "obs_000075", "obs_000076", "obs_000077", "obs_000078", "obs_000079", "obs_000080", "obs_000081", "obs_000082", "obs_000083", "obs_000084", "obs_000085", "obs_000086", "obs_000087", "obs_000088", "obs_000089", "obs_000090", "obs_000091", "obs_000092", "obs_000093", "obs_000094", "obs_000095", "obs_000096", "obs_000097", "obs_000098", "obs_000099", "obs_000100", "obs_000101", "obs_000102", "obs_000103", "obs_000104", "obs_000105", "obs_000106", "obs_000107", "obs_000108", "obs_000109", "obs_000110", "obs_000111", "obs_000112", "obs_000113", "obs_000114", "obs_000115", "obs_000116", "obs_000117", "obs_000118", "obs_000119", "obs_000120", "obs_000121", "obs_000122", "obs_000123", "obs_000124", "obs_000125", "obs_000126", "obs_000127", "obs_000128", "obs_000129", "obs_000130", "obs_000131", "obs_000132", "obs_000133", "obs_000134", "obs_000135", "obs_000136", "obs_000137", "obs_000138", "obs_000139", "obs_000140", "obs_000141", "obs_000142", "obs_000143", "obs_000144", "obs_000145", "obs_000146"],
+  "group": ["user_obs_map"]
+}</script>
+</div>
+<div id="obs_map_year" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_year">Year</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_year">{
+  "items": {
+    "value": ["2020", "2021", "2024", "2025"],
+    "label": ["2020", "2021", "2024", "2025"]
+  },
+  "map": {
+    "2020": ["obs_000001"],
+    "2021": ["obs_000002"],
+    "2024": ["obs_000003", "obs_000004", "obs_000005", "obs_000006", "obs_000007", "obs_000008", "obs_000009", "obs_000010", "obs_000011", "obs_000012", "obs_000013", "obs_000014", "obs_000015", "obs_000016", "obs_000017", "obs_000018", "obs_000019", "obs_000020", "obs_000021", "obs_000022", "obs_000023", "obs_000024", "obs_000025", "obs_000026", "obs_000027", "obs_000028", "obs_000029", "obs_000030", "obs_000031", "obs_000032", "obs_000033", "obs_000034", "obs_000035", "obs_000036", "obs_000037", "obs_000038", "obs_000039", "obs_000040", "obs_000041", "obs_000042", "obs_000043", "obs_000044", "obs_000045", "obs_000046", "obs_000047", "obs_000048", "obs_000049", "obs_000050", "obs_000051", "obs_000052", "obs_000053", "obs_000054", "obs_000055", "obs_000056", "obs_000057", "obs_000058", "obs_000059", "obs_000060", "obs_000061", "obs_000062", "obs_000063", "obs_000064", "obs_000065", "obs_000066", "obs_000067", "obs_000068", "obs_000069", "obs_000070", "obs_000071", "obs_000072", "obs_000073", "obs_000074", "obs_000075"],
+    "2025": ["obs_000076", "obs_000077", "obs_000078", "obs_000079", "obs_000080", "obs_000081", "obs_000082", "obs_000083", "obs_000084", "obs_000085", "obs_000086", "obs_000087", "obs_000088", "obs_000089", "obs_000090", "obs_000091", "obs_000092", "obs_000093", "obs_000094", "obs_000095", "obs_000096", "obs_000097", "obs_000098", "obs_000099", "obs_000100", "obs_000101", "obs_000102", "obs_000103", "obs_000104", "obs_000105", "obs_000106", "obs_000107", "obs_000108", "obs_000109", "obs_000110", "obs_000111", "obs_000112", "obs_000113", "obs_000114", "obs_000115", "obs_000116", "obs_000117", "obs_000118", "obs_000119", "obs_000120", "obs_000121", "obs_000122", "obs_000123", "obs_000124", "obs_000125", "obs_000126", "obs_000127", "obs_000128", "obs_000129", "obs_000130", "obs_000131", "obs_000132", "obs_000133", "obs_000134", "obs_000135", "obs_000136", "obs_000137", "obs_000138", "obs_000139", "obs_000140", "obs_000141", "obs_000142", "obs_000143", "obs_000144", "obs_000145", "obs_000146"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+<div id="obs_map_country" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_country">Country</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_country">{
+  "items": {
+    "value": ["Colombia", "Mexico", "Peru"],
+    "label": ["Colombia", "Mexico", "Peru"]
+  },
+  "map": {
+    "Colombia": ["obs_000001", "obs_000002", "obs_000003", "obs_000004", "obs_000005", "obs_000006", "obs_000007", "obs_000008", "obs_000009", "obs_000010", "obs_000011", "obs_000012", "obs_000013", "obs_000014", "obs_000015", "obs_000016", "obs_000017", "obs_000018", "obs_000019", "obs_000020", "obs_000021", "obs_000022", "obs_000023", "obs_000024", "obs_000025", "obs_000026", "obs_000027", "obs_000028", "obs_000029", "obs_000030", "obs_000031", "obs_000032", "obs_000033", "obs_000034", "obs_000035", "obs_000036", "obs_000037", "obs_000038", "obs_000039", "obs_000040", "obs_000041", "obs_000042", "obs_000043", "obs_000044", "obs_000045", "obs_000046", "obs_000047", "obs_000048", "obs_000049", "obs_000050", "obs_000051", "obs_000052", "obs_000053", "obs_000055", "obs_000056", "obs_000057", "obs_000058", "obs_000059", "obs_000060", "obs_000061", "obs_000062", "obs_000063", "obs_000064", "obs_000065", "obs_000066", "obs_000067", "obs_000068", "obs_000069", "obs_000070", "obs_000071", "obs_000072", "obs_000073", "obs_000074", "obs_000075", "obs_000076", "obs_000077", "obs_000078", "obs_000079", "obs_000080", "obs_000081", "obs_000082", "obs_000083", "obs_000084", "obs_000085", "obs_000086", "obs_000087", "obs_000088", "obs_000089", "obs_000090", "obs_000091", "obs_000092", "obs_000093", "obs_000094", "obs_000095", "obs_000096", "obs_000097", "obs_000098", "obs_000099", "obs_000100", "obs_000101", "obs_000102", "obs_000103", "obs_000104", "obs_000105", "obs_000106", "obs_000107", "obs_000108", "obs_000109", "obs_000110", "obs_000111", "obs_000112", "obs_000113", "obs_000114", "obs_000115", "obs_000116", "obs_000117", "obs_000118", "obs_000119", "obs_000120", "obs_000121", "obs_000122", "obs_000123", "obs_000124", "obs_000125", "obs_000126", "obs_000127", "obs_000128", "obs_000129", "obs_000130", "obs_000131", "obs_000132", "obs_000133", "obs_000134", "obs_000135", "obs_000136", "obs_000138", "obs_000139", "obs_000140", "obs_000141", "obs_000142", "obs_000143", "obs_000144", "obs_000145", "obs_000146"],
+    "Mexico": ["obs_000137"],
+    "Peru": ["obs_000054"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+<div id="obs_map_admin" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_admin">Province / State</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_admin">{
+  "items": {
+    "value": ["Antioquia", "Bogota", "Jalisco", "Lima Province", "Nariño"],
+    "label": ["Antioquia", "Bogota", "Jalisco", "Lima Province", "Nariño"]
+  },
+  "map": {
+    "Antioquia": ["obs_000003", "obs_000004", "obs_000005", "obs_000006", "obs_000007", "obs_000008", "obs_000009", "obs_000010", "obs_000011", "obs_000012", "obs_000013", "obs_000014", "obs_000015", "obs_000016", "obs_000022", "obs_000023", "obs_000024", "obs_000025", "obs_000026", "obs_000027", "obs_000028", "obs_000029", "obs_000030", "obs_000031", "obs_000032", "obs_000033", "obs_000034", "obs_000035", "obs_000036", "obs_000037", "obs_000038", "obs_000039", "obs_000040", "obs_000041", "obs_000042", "obs_000043", "obs_000044", "obs_000045", "obs_000046", "obs_000047", "obs_000048", "obs_000049", "obs_000050", "obs_000051", "obs_000052", "obs_000053", "obs_000055", "obs_000056", "obs_000057", "obs_000058", "obs_000059", "obs_000060", "obs_000061", "obs_000062", "obs_000063", "obs_000064", "obs_000065", "obs_000066", "obs_000067", "obs_000068", "obs_000069", "obs_000070", "obs_000071", "obs_000072", "obs_000073", "obs_000074", "obs_000075", "obs_000076", "obs_000077", "obs_000078", "obs_000079", "obs_000080", "obs_000081", "obs_000082", "obs_000083", "obs_000084", "obs_000085", "obs_000086", "obs_000087", "obs_000088", "obs_000089", "obs_000090", "obs_000091", "obs_000092", "obs_000093", "obs_000094", "obs_000095", "obs_000096", "obs_000097", "obs_000098", "obs_000099", "obs_000100", "obs_000101", "obs_000102", "obs_000103", "obs_000104", "obs_000105", "obs_000106", "obs_000107", "obs_000108", "obs_000109", "obs_000110", "obs_000111", "obs_000112", "obs_000113", "obs_000114", "obs_000115", "obs_000116", "obs_000117", "obs_000118", "obs_000119", "obs_000120", "obs_000121", "obs_000122", "obs_000123", "obs_000124", "obs_000125", "obs_000126", "obs_000127", "obs_000128", "obs_000129", "obs_000130", "obs_000131", "obs_000132", "obs_000133", "obs_000134", "obs_000135", "obs_000136", "obs_000138", "obs_000139", "obs_000140", "obs_000141", "obs_000142", "obs_000143", "obs_000144", "obs_000145", "obs_000146"],
+    "Bogota": ["obs_000001", "obs_000002"],
+    "Jalisco": ["obs_000137"],
+    "Lima Province": ["obs_000054"],
+    "Nariño": ["obs_000017", "obs_000018", "obs_000019", "obs_000020", "obs_000021"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+<div id="obs_map_species" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_species">Species</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_species">{
+  "items": {
+    "value": ["<em>Altinote<\/em>", "<em>Heliconius<\/em>", "Actinote pellenea (<em>Actinote pellenea<\/em>)", "Adelpha corcyra (<em>Adelpha corcyra<\/em>)", "Adelpha saundersii (<em>Adelpha saundersii<\/em>)", "Alala sister (<em>Adelpha alala<\/em>)", "American Lady (<em>Vanessa virginiensis<\/em>)", "Andean Silverspot (<em>Dione glycera<\/em>)", "Anteas Actinote (<em>Actinote anteas<\/em>)", "Arawacus lincoides (<em>Arawacus lincoides<\/em>)", "bellona metalmark (<em>Necyria bellona<\/em>)", "Black Swallowtail (<em>Papilio polyxenes<\/em>)", "Black-bordered Crescent (<em>Tegosa anieta<\/em>)", "Black-veined Firetip (<em>Mysarbia sejanus<\/em>)", "Bluish Longtail (<em>Urbanus viterboana<\/em>)", "Boisduval's Leafwing (<em>Memphis moruus<\/em>)", "Bordered Patch (<em>Chlosyne lacinia<\/em>)", "Brazilian Lady (<em>Vanessa braziliensis<\/em>)", "Castilia castilla (<em>Castilia castilla<\/em>)", "Cloudless Sulphur (<em>Phoebis sennae<\/em>)", "Colombian Hairstreak (<em>Ocaria aholiba<\/em>)", "Colombus swordtail (<em>Eurytides columbus<\/em>)", "Common Bent-Skipper (<em>Ebrietas anacreon<\/em>)", "Common Morpho (<em>Morpho helenor<\/em>)", "Corades chelonis (<em>Corades chelonis<\/em>)", "Deep-green Hairstreak (<em>Theritas mavors<\/em>)", "Dismorphia arcadia (<em>Dismorphia arcadia<\/em>)", "Dorantes Longtail (<em>Urbanus dorantes<\/em>)", "Eresia polina (<em>Eresia polina<\/em>)", "Eufala Skipper (<em>Lerodea eufala<\/em>)", "Field Skipper (<em>Atalopedes campestris<\/em>)", "Graphita griphe (<em>Graphita griphe<\/em>)", "Hanno Blue (<em>Hemiargus hanno<\/em>)", "Harmonia Satyr (<em>Hermeuptychia harmonia<\/em>)", "Hecale Longwing (<em>Heliconius hecale<\/em>)", "Hermes Satyr (<em>Hermeuptychia hermes<\/em>)", "Hesperocharis marchalii (<em>Hesperocharis marchalii<\/em>)", "Hyalenna paradoxa (<em>Hyalenna paradoxa<\/em>)", "Hypanartia cinderella (<em>Hypanartia cinderella<\/em>)", "Janatella fellula (<em>Janatella fellula<\/em>)", "Lamplight Actinote (<em>Altinote ozomene<\/em>)", "Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)", "Leucophthalma Sister (<em>Adelpha leucophthalma<\/em>)", "Little Banner (<em>Nica flavilla<\/em>)", "Lymanopoda labda (<em>Lymanopoda labda<\/em>)", "Malachite (<em>Siproeta stelenes<\/em>)", "Mangrove Buckeye (<em>Junonia evarete<\/em>)", "Monarch (<em>Danaus plexippus<\/em>)", "Montane Longwing (<em>Heliconius clysonymus<\/em>)", "Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)", "Neglected Eighty-eight (<em>Diaethria neglecta<\/em>)", "Orange Mapwing (<em>Hypanartia lethe<\/em>)", "Orange-barred Sulphur (<em>Phoebis philea<\/em>)", "Orange-disked Actinote (<em>Altinote stratonice<\/em>)", "Painted Crescent (<em>Phyciodes picta<\/em>)", "Panyapedaliodes drymaea (<em>Panyapedaliodes drymaea<\/em>)", "Pavon Emperor (<em>Doxocopa pavon<\/em>)", "Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)", "Perisama bomplandii (<em>Perisama bomplandii<\/em>)", "Perisama humboldtii (<em>Perisama humboldtii<\/em>)", "Perisama yeba (<em>Perisama yeba<\/em>)", "Plain Purplewing (<em>Eunica sydonia<\/em>)", "Pompeius Skipper (<em>Pompeius pompeius<\/em>)", "Pronophila unifasciata (<em>Pronophila unifasciata<\/em>)", "Pteronymia veia (<em>Pteronymia veia<\/em>)", "Red Mapwing (<em>Hypanartia kefersteini<\/em>)", "Redundant Swarthy Skipper (<em>Corticea corticea<\/em>)", "Ryphea Leafwing (<em>Fountainea ryphea<\/em>)", "Salome Yellow (<em>Eurema salome<\/em>)", "Sister-spotted Banner (<em>Catonephele chromis<\/em>)", "Skippers", "Spot-banded Daggerwing (<em>Marpesia merops<\/em>)", "Starry Cracker (<em>Hamadryas laodamia<\/em>)", "Steroma bega (<em>Steroma bega<\/em>)", "Stub-tailed Morpho (<em>Morpho theseus<\/em>)", "Teleus Longtail (<em>Urbanus teleus<\/em>)", "Tropical Checkered-Skipper (<em>Pyrgus oileus<\/em>)", "Tropical Yellow (<em>Eurema xantochlora<\/em>)", "Two-barred Flasher (<em>Astraptes fulgerator<\/em>)", "Typhla Satyr (<em>Oressinoma typhla<\/em>)", "Violet-banded Skipper (<em>Nyctelius nyctelius<\/em>)", "Western Painted Lady (<em>Vanessa carye<\/em>)", "Whirlabout (<em>Polites vibex<\/em>)", "White Angled-Sulphur (<em>Anteos clorinde<\/em>)", "White Peacock (<em>Anartia jatrophae<\/em>)", "White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)", "White-patterned Skipper (<em>Chiomara asychis<\/em>)", "Widespread Panacea (<em>Panacea procilla<\/em>)"],
+    "label": ["<em>Altinote<\/em>", "<em>Heliconius<\/em>", "Actinote pellenea (<em>Actinote pellenea<\/em>)", "Adelpha corcyra (<em>Adelpha corcyra<\/em>)", "Adelpha saundersii (<em>Adelpha saundersii<\/em>)", "Alala sister (<em>Adelpha alala<\/em>)", "American Lady (<em>Vanessa virginiensis<\/em>)", "Andean Silverspot (<em>Dione glycera<\/em>)", "Anteas Actinote (<em>Actinote anteas<\/em>)", "Arawacus lincoides (<em>Arawacus lincoides<\/em>)", "bellona metalmark (<em>Necyria bellona<\/em>)", "Black Swallowtail (<em>Papilio polyxenes<\/em>)", "Black-bordered Crescent (<em>Tegosa anieta<\/em>)", "Black-veined Firetip (<em>Mysarbia sejanus<\/em>)", "Bluish Longtail (<em>Urbanus viterboana<\/em>)", "Boisduval's Leafwing (<em>Memphis moruus<\/em>)", "Bordered Patch (<em>Chlosyne lacinia<\/em>)", "Brazilian Lady (<em>Vanessa braziliensis<\/em>)", "Castilia castilla (<em>Castilia castilla<\/em>)", "Cloudless Sulphur (<em>Phoebis sennae<\/em>)", "Colombian Hairstreak (<em>Ocaria aholiba<\/em>)", "Colombus swordtail (<em>Eurytides columbus<\/em>)", "Common Bent-Skipper (<em>Ebrietas anacreon<\/em>)", "Common Morpho (<em>Morpho helenor<\/em>)", "Corades chelonis (<em>Corades chelonis<\/em>)", "Deep-green Hairstreak (<em>Theritas mavors<\/em>)", "Dismorphia arcadia (<em>Dismorphia arcadia<\/em>)", "Dorantes Longtail (<em>Urbanus dorantes<\/em>)", "Eresia polina (<em>Eresia polina<\/em>)", "Eufala Skipper (<em>Lerodea eufala<\/em>)", "Field Skipper (<em>Atalopedes campestris<\/em>)", "Graphita griphe (<em>Graphita griphe<\/em>)", "Hanno Blue (<em>Hemiargus hanno<\/em>)", "Harmonia Satyr (<em>Hermeuptychia harmonia<\/em>)", "Hecale Longwing (<em>Heliconius hecale<\/em>)", "Hermes Satyr (<em>Hermeuptychia hermes<\/em>)", "Hesperocharis marchalii (<em>Hesperocharis marchalii<\/em>)", "Hyalenna paradoxa (<em>Hyalenna paradoxa<\/em>)", "Hypanartia cinderella (<em>Hypanartia cinderella<\/em>)", "Janatella fellula (<em>Janatella fellula<\/em>)", "Lamplight Actinote (<em>Altinote ozomene<\/em>)", "Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)", "Leucophthalma Sister (<em>Adelpha leucophthalma<\/em>)", "Little Banner (<em>Nica flavilla<\/em>)", "Lymanopoda labda (<em>Lymanopoda labda<\/em>)", "Malachite (<em>Siproeta stelenes<\/em>)", "Mangrove Buckeye (<em>Junonia evarete<\/em>)", "Monarch (<em>Danaus plexippus<\/em>)", "Montane Longwing (<em>Heliconius clysonymus<\/em>)", "Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)", "Neglected Eighty-eight (<em>Diaethria neglecta<\/em>)", "Orange Mapwing (<em>Hypanartia lethe<\/em>)", "Orange-barred Sulphur (<em>Phoebis philea<\/em>)", "Orange-disked Actinote (<em>Altinote stratonice<\/em>)", "Painted Crescent (<em>Phyciodes picta<\/em>)", "Panyapedaliodes drymaea (<em>Panyapedaliodes drymaea<\/em>)", "Pavon Emperor (<em>Doxocopa pavon<\/em>)", "Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)", "Perisama bomplandii (<em>Perisama bomplandii<\/em>)", "Perisama humboldtii (<em>Perisama humboldtii<\/em>)", "Perisama yeba (<em>Perisama yeba<\/em>)", "Plain Purplewing (<em>Eunica sydonia<\/em>)", "Pompeius Skipper (<em>Pompeius pompeius<\/em>)", "Pronophila unifasciata (<em>Pronophila unifasciata<\/em>)", "Pteronymia veia (<em>Pteronymia veia<\/em>)", "Red Mapwing (<em>Hypanartia kefersteini<\/em>)", "Redundant Swarthy Skipper (<em>Corticea corticea<\/em>)", "Ryphea Leafwing (<em>Fountainea ryphea<\/em>)", "Salome Yellow (<em>Eurema salome<\/em>)", "Sister-spotted Banner (<em>Catonephele chromis<\/em>)", "Skippers", "Spot-banded Daggerwing (<em>Marpesia merops<\/em>)", "Starry Cracker (<em>Hamadryas laodamia<\/em>)", "Steroma bega (<em>Steroma bega<\/em>)", "Stub-tailed Morpho (<em>Morpho theseus<\/em>)", "Teleus Longtail (<em>Urbanus teleus<\/em>)", "Tropical Checkered-Skipper (<em>Pyrgus oileus<\/em>)", "Tropical Yellow (<em>Eurema xantochlora<\/em>)", "Two-barred Flasher (<em>Astraptes fulgerator<\/em>)", "Typhla Satyr (<em>Oressinoma typhla<\/em>)", "Violet-banded Skipper (<em>Nyctelius nyctelius<\/em>)", "Western Painted Lady (<em>Vanessa carye<\/em>)", "Whirlabout (<em>Polites vibex<\/em>)", "White Angled-Sulphur (<em>Anteos clorinde<\/em>)", "White Peacock (<em>Anartia jatrophae<\/em>)", "White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)", "White-patterned Skipper (<em>Chiomara asychis<\/em>)", "Widespread Panacea (<em>Panacea procilla<\/em>)"]
+  },
+  "map": {
+    "<em>Altinote<\/em>": ["obs_000085"],
+    "<em>Heliconius<\/em>": ["obs_000074"],
+    "Actinote pellenea (<em>Actinote pellenea<\/em>)": ["obs_000012", "obs_000013"],
+    "Adelpha corcyra (<em>Adelpha corcyra<\/em>)": ["obs_000027", "obs_000028", "obs_000078", "obs_000106"],
+    "Adelpha saundersii (<em>Adelpha saundersii<\/em>)": ["obs_000042", "obs_000043"],
+    "Alala sister (<em>Adelpha alala<\/em>)": ["obs_000130"],
+    "American Lady (<em>Vanessa virginiensis<\/em>)": ["obs_000138"],
+    "Andean Silverspot (<em>Dione glycera<\/em>)": ["obs_000018"],
+    "Anteas Actinote (<em>Actinote anteas<\/em>)": ["obs_000055", "obs_000058", "obs_000076"],
+    "Arawacus lincoides (<em>Arawacus lincoides<\/em>)": ["obs_000065"],
+    "bellona metalmark (<em>Necyria bellona<\/em>)": ["obs_000007", "obs_000084"],
+    "Black Swallowtail (<em>Papilio polyxenes<\/em>)": ["obs_000008"],
+    "Black-bordered Crescent (<em>Tegosa anieta<\/em>)": ["obs_000131"],
+    "Black-veined Firetip (<em>Mysarbia sejanus<\/em>)": ["obs_000066"],
+    "Bluish Longtail (<em>Urbanus viterboana<\/em>)": ["obs_000107"],
+    "Boisduval's Leafwing (<em>Memphis moruus<\/em>)": ["obs_000044"],
+    "Bordered Patch (<em>Chlosyne lacinia<\/em>)": ["obs_000011", "obs_000014", "obs_000056"],
+    "Brazilian Lady (<em>Vanessa braziliensis<\/em>)": ["obs_000004", "obs_000077", "obs_000119"],
+    "Castilia castilla (<em>Castilia castilla<\/em>)": ["obs_000079"],
+    "Cloudless Sulphur (<em>Phoebis sennae<\/em>)": ["obs_000142"],
+    "Colombian Hairstreak (<em>Ocaria aholiba<\/em>)": ["obs_000089"],
+    "Colombus swordtail (<em>Eurytides columbus<\/em>)": ["obs_000102"],
+    "Common Bent-Skipper (<em>Ebrietas anacreon<\/em>)": ["obs_000124"],
+    "Common Morpho (<em>Morpho helenor<\/em>)": ["obs_000009", "obs_000067", "obs_000125"],
+    "Corades chelonis (<em>Corades chelonis<\/em>)": ["obs_000060"],
+    "Deep-green Hairstreak (<em>Theritas mavors<\/em>)": ["obs_000053"],
+    "Dismorphia arcadia (<em>Dismorphia arcadia<\/em>)": ["obs_000061"],
+    "Dorantes Longtail (<em>Urbanus dorantes<\/em>)": ["obs_000041"],
+    "Eresia polina (<em>Eresia polina<\/em>)": ["obs_000045", "obs_000132"],
+    "Eufala Skipper (<em>Lerodea eufala<\/em>)": ["obs_000143"],
+    "Field Skipper (<em>Atalopedes campestris<\/em>)": ["obs_000022"],
+    "Graphita griphe (<em>Graphita griphe<\/em>)": ["obs_000005", "obs_000088"],
+    "Hanno Blue (<em>Hemiargus hanno<\/em>)": ["obs_000057", "obs_000064"],
+    "Harmonia Satyr (<em>Hermeuptychia harmonia<\/em>)": ["obs_000133"],
+    "Hecale Longwing (<em>Heliconius hecale<\/em>)": ["obs_000068"],
+    "Hermes Satyr (<em>Hermeuptychia hermes<\/em>)": ["obs_000144"],
+    "Hesperocharis marchalii (<em>Hesperocharis marchalii<\/em>)": ["obs_000103"],
+    "Hyalenna paradoxa (<em>Hyalenna paradoxa<\/em>)": ["obs_000080"],
+    "Hypanartia cinderella (<em>Hypanartia cinderella<\/em>)": ["obs_000090"],
+    "Janatella fellula (<em>Janatella fellula<\/em>)": ["obs_000091"],
+    "Lamplight Actinote (<em>Altinote ozomene<\/em>)": ["obs_000029", "obs_000030", "obs_000046", "obs_000075", "obs_000081", "obs_000082", "obs_000092", "obs_000108", "obs_000134"],
+    "Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)": ["obs_000086", "obs_000093"],
+    "Leucophthalma Sister (<em>Adelpha leucophthalma<\/em>)": ["obs_000002"],
+    "Little Banner (<em>Nica flavilla<\/em>)": ["obs_000069"],
+    "Lymanopoda labda (<em>Lymanopoda labda<\/em>)": ["obs_000109", "obs_000110"],
+    "Malachite (<em>Siproeta stelenes<\/em>)": ["obs_000010"],
+    "Mangrove Buckeye (<em>Junonia evarete<\/em>)": ["obs_000047"],
+    "Monarch (<em>Danaus plexippus<\/em>)": ["obs_000120", "obs_000128", "obs_000139"],
+    "Montane Longwing (<em>Heliconius clysonymus<\/em>)": ["obs_000087", "obs_000094", "obs_000115"],
+    "Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)": ["obs_000048", "obs_000083", "obs_000095", "obs_000116"],
+    "Neglected Eighty-eight (<em>Diaethria neglecta<\/em>)": ["obs_000096"],
+    "Orange Mapwing (<em>Hypanartia lethe<\/em>)": ["obs_000023"],
+    "Orange-barred Sulphur (<em>Phoebis philea<\/em>)": ["obs_000003", "obs_000062", "obs_000121", "obs_000140"],
+    "Orange-disked Actinote (<em>Altinote stratonice<\/em>)": ["obs_000118", "obs_000135"],
+    "Painted Crescent (<em>Phyciodes picta<\/em>)": ["obs_000137"],
+    "Panyapedaliodes drymaea (<em>Panyapedaliodes drymaea<\/em>)": ["obs_000019", "obs_000020", "obs_000021"],
+    "Pavon Emperor (<em>Doxocopa pavon<\/em>)": ["obs_000070"],
+    "Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)": ["obs_000097", "obs_000111", "obs_000112"],
+    "Perisama bomplandii (<em>Perisama bomplandii<\/em>)": ["obs_000031", "obs_000032", "obs_000049"],
+    "Perisama humboldtii (<em>Perisama humboldtii<\/em>)": ["obs_000104"],
+    "Perisama yeba (<em>Perisama yeba<\/em>)": ["obs_000050", "obs_000098"],
+    "Plain Purplewing (<em>Eunica sydonia<\/em>)": ["obs_000145"],
+    "Pompeius Skipper (<em>Pompeius pompeius<\/em>)": ["obs_000122"],
+    "Pronophila unifasciata (<em>Pronophila unifasciata<\/em>)": ["obs_000033", "obs_000034", "obs_000099"],
+    "Pteronymia veia (<em>Pteronymia veia<\/em>)": ["obs_000001"],
+    "Red Mapwing (<em>Hypanartia kefersteini<\/em>)": ["obs_000035", "obs_000036"],
+    "Redundant Swarthy Skipper (<em>Corticea corticea<\/em>)": ["obs_000054"],
+    "Ryphea Leafwing (<em>Fountainea ryphea<\/em>)": ["obs_000100", "obs_000136"],
+    "Salome Yellow (<em>Eurema salome<\/em>)": ["obs_000024"],
+    "Sister-spotted Banner (<em>Catonephele chromis<\/em>)": ["obs_000037", "obs_000038", "obs_000039"],
+    "Skippers": ["obs_000113"],
+    "Spot-banded Daggerwing (<em>Marpesia merops<\/em>)": ["obs_000126"],
+    "Starry Cracker (<em>Hamadryas laodamia<\/em>)": ["obs_000071"],
+    "Steroma bega (<em>Steroma bega<\/em>)": ["obs_000040", "obs_000105"],
+    "Stub-tailed Morpho (<em>Morpho theseus<\/em>)": ["obs_000127"],
+    "Teleus Longtail (<em>Urbanus teleus<\/em>)": ["obs_000123"],
+    "Tropical Checkered-Skipper (<em>Pyrgus oileus<\/em>)": ["obs_000015", "obs_000129"],
+    "Tropical Yellow (<em>Eurema xantochlora<\/em>)": ["obs_000141"],
+    "Two-barred Flasher (<em>Astraptes fulgerator<\/em>)": ["obs_000072"],
+    "Typhla Satyr (<em>Oressinoma typhla<\/em>)": ["obs_000006", "obs_000117"],
+    "Violet-banded Skipper (<em>Nyctelius nyctelius<\/em>)": ["obs_000059"],
+    "Western Painted Lady (<em>Vanessa carye<\/em>)": ["obs_000017"],
+    "Whirlabout (<em>Polites vibex<\/em>)": ["obs_000016"],
+    "White Angled-Sulphur (<em>Anteos clorinde<\/em>)": ["obs_000025", "obs_000026"],
+    "White Peacock (<em>Anartia jatrophae<\/em>)": ["obs_000146"],
+    "White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)": ["obs_000051", "obs_000063", "obs_000101", "obs_000114"],
+    "White-patterned Skipper (<em>Chiomara asychis<\/em>)": ["obs_000052"],
+    "Widespread Panacea (<em>Panacea procilla<\/em>)": ["obs_000073"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+</div>
+</div>
+<div class="report-main-panel">
+<div id="htmlwidget-e3ec6549b80d03be9281" style="width:100%;height:940px;" class="leaflet html-widget"></div>
+<script type="application/json" data-for="htmlwidget-e3ec6549b80d03be9281">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}},"worldCopyJump":true,"zoomControl":true},"calls":[{"method":"addSelect","args":["user_obs_map"]},{"method":"addProviderTiles","args":["CartoDB.Positron",null,"Light",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addProviderTiles","args":["OpenTopoMap",null,"Terrain",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addProviderTiles","args":["Esri.WorldImagery",null,"Satellite",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addCircleMarkers","args":[[4.6987533569336,4.6987075805664,6.0733833312988,6.0733003616333,6.0733890533447,6.0733904838562,6.0734324455261,6.2095947265625,6.2702178955078,6.270320892334,6.0888352394104,6.0888938903809,6.0733451843262,6.0733451843262,6.0888938903809,6.0888938903809,1.2163887023926,1.126636505127,1.1321401596069,1.126636505127,1.1266212463379,6.073356628418,6.0728034973145,6.0727977752686,6.073127746582,6.0728454589844,6.0914030075073,6.0912218093872,6.0914030075073,6.0912218093872,6.0914030075073,6.0912218093872,6.0914030075073,6.0912218093872,6.0914030075073,6.0912218093872,6.0956721305847,6.0914030075073,6.0912218093872,6.0914030075073,6.1275863647461,6.1157302856445,6.0734033584595,6.1157302856445,6.1157302856445,6.1157302856445,6.1157302856445,6.1157302856445,6.1157302856445,6.1157302856445,6.1157302856445,6.1157302856445,6.0733757019043,-12.082168579102,6.0889511108398,6.0889511108398,6.0889511108398,6.0729675292969,6.0732536315918,6.1184391975403,6.1184391975403,6.1184391975403,6.1184391975403,6.0732917785645,5.8619918823242,5.9957389831543,5.9957389831543,5.9957389831543,5.9957389831543,5.9957389831543,5.9957389831543,5.9957389831543,5.9957389831543,6.1209182739258,6.1209182739258,6.0889358520508,6.0889358520508,6.1111698150635,6.1111698150635,6.1111698150635,6.1208457946777,6.1111698150635,6.1208457946777,6.1111698150635,6.1059217453003,6.1059217453003,6.1059217453003,6.1233825683594,6.1156921386719,6.1156921386719,6.1156921386719,6.1156921386719,6.1156921386719,6.1156921386719,6.1156921386719,6.1156921386719,6.1156921386719,6.1156921386719,6.1156921386719,6.1156921386719,6.1156921386719,6.0692472457886,6.0692472457886,6.0692472457886,6.0692472457886,6.1145644187927,6.1145644187927,6.1145644187927,6.1145644187927,6.1141948699951,6.1145644187927,6.1141948699951,6.1141948699951,6.1145644187927,6.1224980354309,6.1224980354309,6.1224980354309,6.0734133720398,6.0729742050171,6.0729742050171,6.0729742050171,6.0729742050171,6.0729742050171,5.9845962524414,5.9845962524414,5.9845962524414,5.9845962524414,6.0728516578674,6.0728516578674,5.9659309387207,6.0766191482544,6.0766191482544,6.0766191482544,6.0766191482544,6.0766191482544,6.0766191482544,20.564979553223,6.0732893943787,6.0732893943787,6.0732893943787,6.0732893943787,5.8999924659729,5.8999924659729,5.8999924659729,5.8999924659729,5.8999924659729],[-74.146484375,-74.146202087402,-75.466667175293,-75.466667175293,-75.466682434082,-75.466674804688,-75.46665191650401,-75.569221496582,-75.56565093994099,-75.564933776855,-75.486785888672,-75.487548828125,-75.466674804688,-75.466674804688,-75.487548828125,-75.487548828125,-77.281257629395,-77.13254547119099,-77.138916015625,-77.13254547119099,-77.132888793945,-75.46662902832,-75.467651367188,-75.46810913085901,-75.46719360351599,-75.46816253662099,-75.552055358887,-75.55199432373,-75.552055358887,-75.55199432373,-75.552055358887,-75.55199432373,-75.552055358887,-75.55199432373,-75.552055358887,-75.55199432373,-75.54807281494099,-75.552055358887,-75.55199432373,-75.552055358887,-75.39933013916,-75.53734588623,-75.466667175293,-75.53734588623,-75.53734588623,-75.53734588623,-75.53734588623,-75.53734588623,-75.53734588623,-75.53734588623,-75.53734588623,-75.53734588623,-75.466667175293,-76.94651794433599,-75.486846923828,-75.486846923828,-75.486846923828,-75.466911315918,-75.46670532226599,-75.54180908203099,-75.54180908203099,-75.54180908203099,-75.54180908203099,-75.46817779541,-74.87067413330099,-74.947509765625,-74.947509765625,-74.947509765625,-74.947509765625,-74.947509765625,-74.947509765625,-74.947509765625,-74.947509765625,-75.54327392578099,-75.54327392578099,-75.48666381835901,-75.48666381835901,-75.53337097168,-75.53337097168,-75.53337097168,-75.540031433105,-75.53337097168,-75.540031433105,-75.53337097168,-75.54638671875,-75.54638671875,-75.54638671875,-75.416999816895,-75.53736114502,-75.53736114502,-75.53736114502,-75.53736114502,-75.53736114502,-75.53736114502,-75.53736114502,-75.53736114502,-75.53736114502,-75.53736114502,-75.53736114502,-75.53736114502,-75.53736114502,-75.531547546387,-75.531547546387,-75.531547546387,-75.531547546387,-75.537384033203,-75.537384033203,-75.537384033203,-75.537384033203,-75.53830718994099,-75.537384033203,-75.53830718994099,-75.53830718994099,-75.537384033203,-75.51071929931599,-75.51071929931599,-75.51071929931599,-75.466598510742,-75.467010498047,-75.467010498047,-75.467010498047,-75.467010498047,-75.467010498047,-74.95294952392599,-74.95294952392599,-74.95294952392599,-74.95294952392599,-75.46686553955099,-75.46686553955099,-75.520782470703,-75.473037719727,-75.473037719727,-75.473037719727,-75.473037719727,-75.473037719727,-75.473037719727,-103.45833587646,-75.466659545898,-75.466659545898,-75.466659545898,-75.466659545898,-74.754341125488,-74.754341125488,-74.754341125488,-74.754341125488,-74.754341125488],6,null,"Observations",{"interactive":true,"className":"","stroke":true,"color":"#5f8d09","weight":1,"opacity":0.5,"fill":true,"fillColor":"#7bb20c","fillOpacity":0.72},{"showCoverageOnHover":false,"zoomToBoundsOnClick":true,"spiderfyOnMaxZoom":true,"removeOutsideVisibleBounds":true,"spiderLegPolylineOptions":{"weight":1.5,"color":"#222","opacity":0.5},"freezeAtZoom":false,"disableClusteringAtZoom":12,"maxClusterRadius":45},null,["<strong>Date:<\/strong> 2020-06-17<br><strong>Species:<\/strong> Pteronymia veia (<em>Pteronymia veia<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Bogota<br><strong>Checklist:<\/strong> 134688","<strong>Date:<\/strong> 2021-03-28<br><strong>Species:<\/strong> Leucophthalma Sister (<em>Adelpha leucophthalma<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Bogota<br><strong>Checklist:<\/strong> 134691","<strong>Date:<\/strong> 2024-04-05<br><strong>Species:<\/strong> Orange-barred Sulphur (<em>Phoebis philea<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 131869","<strong>Date:<\/strong> 2024-04-07<br><strong>Species:<\/strong> Brazilian Lady (<em>Vanessa braziliensis<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 131894","<strong>Date:<\/strong> 2024-05-01<br><strong>Species:<\/strong> Graphita griphe (<em>Graphita griphe<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 132557","<strong>Date:<\/strong> 2024-05-01<br><strong>Species:<\/strong> Typhla Satyr (<em>Oressinoma typhla<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 132554","<strong>Date:<\/strong> 2024-05-01<br><strong>Species:<\/strong> bellona metalmark (<em>Necyria bellona<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 132553","<strong>Date:<\/strong> 2024-05-26<br><strong>Species:<\/strong> Black Swallowtail (<em>Papilio polyxenes<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 133621","<strong>Date:<\/strong> 2024-05-28<br><strong>Species:<\/strong> Common Morpho (<em>Morpho helenor<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 133682","<strong>Date:<\/strong> 2024-05-28<br><strong>Species:<\/strong> Malachite (<em>Siproeta stelenes<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 133683","<strong>Date:<\/strong> 2024-06-01<br><strong>Species:<\/strong> Bordered Patch (<em>Chlosyne lacinia<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 133882","<strong>Date:<\/strong> 2024-06-10<br><strong>Species:<\/strong> Actinote pellenea (<em>Actinote pellenea<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 134302","<strong>Date:<\/strong> 2024-06-10<br><strong>Species:<\/strong> Actinote pellenea (<em>Actinote pellenea<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 134312","<strong>Date:<\/strong> 2024-06-10<br><strong>Species:<\/strong> Bordered Patch (<em>Chlosyne lacinia<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 134312","<strong>Date:<\/strong> 2024-06-10<br><strong>Species:<\/strong> Tropical Checkered-Skipper (<em>Pyrgus oileus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 134302","<strong>Date:<\/strong> 2024-06-10<br><strong>Species:<\/strong> Whirlabout (<em>Polites vibex<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 134302","<strong>Date:<\/strong> 2024-06-22<br><strong>Species:<\/strong> Western Painted Lady (<em>Vanessa carye<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Nariño<br><strong>Checklist:<\/strong> 134908","<strong>Date:<\/strong> 2024-06-23<br><strong>Species:<\/strong> Andean Silverspot (<em>Dione glycera<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Nariño<br><strong>Checklist:<\/strong> 135024","<strong>Date:<\/strong> 2024-06-23<br><strong>Species:<\/strong> Panyapedaliodes drymaea (<em>Panyapedaliodes drymaea<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Nariño<br><strong>Checklist:<\/strong> 134992","<strong>Date:<\/strong> 2024-06-23<br><strong>Species:<\/strong> Panyapedaliodes drymaea (<em>Panyapedaliodes drymaea<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Nariño<br><strong>Checklist:<\/strong> 135024","<strong>Date:<\/strong> 2024-06-25<br><strong>Species:<\/strong> Panyapedaliodes drymaea (<em>Panyapedaliodes drymaea<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Nariño<br><strong>Checklist:<\/strong> 135087","<strong>Date:<\/strong> 2024-07-03<br><strong>Species:<\/strong> Field Skipper (<em>Atalopedes campestris<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 135521","<strong>Date:<\/strong> 2024-07-06<br><strong>Species:<\/strong> Orange Mapwing (<em>Hypanartia lethe<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 135714","<strong>Date:<\/strong> 2024-07-06<br><strong>Species:<\/strong> Salome Yellow (<em>Eurema salome<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 137753","<strong>Date:<\/strong> 2024-07-06<br><strong>Species:<\/strong> White Angled-Sulphur (<em>Anteos clorinde<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 135711","<strong>Date:<\/strong> 2024-07-06<br><strong>Species:<\/strong> White Angled-Sulphur (<em>Anteos clorinde<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 137752","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Adelpha corcyra (<em>Adelpha corcyra<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 139540","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Adelpha corcyra (<em>Adelpha corcyra<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140776","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Lamplight Actinote (<em>Altinote ozomene<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 139540","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Lamplight Actinote (<em>Altinote ozomene<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140776","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Perisama bomplandii (<em>Perisama bomplandii<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 139540","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Perisama bomplandii (<em>Perisama bomplandii<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140776","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Pronophila unifasciata (<em>Pronophila unifasciata<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 139540","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Pronophila unifasciata (<em>Pronophila unifasciata<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140776","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Red Mapwing (<em>Hypanartia kefersteini<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 139540","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Red Mapwing (<em>Hypanartia kefersteini<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140776","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Sister-spotted Banner (<em>Catonephele chromis<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 139527","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Sister-spotted Banner (<em>Catonephele chromis<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 139540","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Sister-spotted Banner (<em>Catonephele chromis<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140776","<strong>Date:<\/strong> 2024-08-18<br><strong>Species:<\/strong> Steroma bega (<em>Steroma bega<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 139540","<strong>Date:<\/strong> 2024-08-22<br><strong>Species:<\/strong> Dorantes Longtail (<em>Urbanus dorantes<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 139669","<strong>Date:<\/strong> 2024-09-09<br><strong>Species:<\/strong> Adelpha saundersii (<em>Adelpha saundersii<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140741","<strong>Date:<\/strong> 2024-09-09<br><strong>Species:<\/strong> Adelpha saundersii (<em>Adelpha saundersii<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140772","<strong>Date:<\/strong> 2024-09-09<br><strong>Species:<\/strong> Boisduval's Leafwing (<em>Memphis moruus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140741","<strong>Date:<\/strong> 2024-09-09<br><strong>Species:<\/strong> Eresia polina (<em>Eresia polina<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140741","<strong>Date:<\/strong> 2024-09-09<br><strong>Species:<\/strong> Lamplight Actinote (<em>Altinote ozomene<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140741","<strong>Date:<\/strong> 2024-09-09<br><strong>Species:<\/strong> Mangrove Buckeye (<em>Junonia evarete<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140741","<strong>Date:<\/strong> 2024-09-09<br><strong>Species:<\/strong> Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140741","<strong>Date:<\/strong> 2024-09-09<br><strong>Species:<\/strong> Perisama bomplandii (<em>Perisama bomplandii<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140741","<strong>Date:<\/strong> 2024-09-09<br><strong>Species:<\/strong> Perisama yeba (<em>Perisama yeba<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140741","<strong>Date:<\/strong> 2024-09-09<br><strong>Species:<\/strong> White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140741","<strong>Date:<\/strong> 2024-09-09<br><strong>Species:<\/strong> White-patterned Skipper (<em>Chiomara asychis<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140741","<strong>Date:<\/strong> 2024-09-10<br><strong>Species:<\/strong> Deep-green Hairstreak (<em>Theritas mavors<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 140774","<strong>Date:<\/strong> 2024-09-20<br><strong>Species:<\/strong> Redundant Swarthy Skipper (<em>Corticea corticea<\/em>)<br><strong>Country:<\/strong> Peru<br><strong>Province / State:<\/strong> Lima Province<br><strong>Checklist:<\/strong> 141230","<strong>Date:<\/strong> 2024-09-26<br><strong>Species:<\/strong> Anteas Actinote (<em>Actinote anteas<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 141466","<strong>Date:<\/strong> 2024-09-26<br><strong>Species:<\/strong> Bordered Patch (<em>Chlosyne lacinia<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 141466","<strong>Date:<\/strong> 2024-09-26<br><strong>Species:<\/strong> Hanno Blue (<em>Hemiargus hanno<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 141466","<strong>Date:<\/strong> 2024-09-28<br><strong>Species:<\/strong> Anteas Actinote (<em>Actinote anteas<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 141504","<strong>Date:<\/strong> 2024-09-28<br><strong>Species:<\/strong> Violet-banded Skipper (<em>Nyctelius nyctelius<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 141505","<strong>Date:<\/strong> 2024-10-21<br><strong>Species:<\/strong> Corades chelonis (<em>Corades chelonis<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142368","<strong>Date:<\/strong> 2024-10-21<br><strong>Species:<\/strong> Dismorphia arcadia (<em>Dismorphia arcadia<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142368","<strong>Date:<\/strong> 2024-10-21<br><strong>Species:<\/strong> Orange-barred Sulphur (<em>Phoebis philea<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142368","<strong>Date:<\/strong> 2024-10-21<br><strong>Species:<\/strong> White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142368","<strong>Date:<\/strong> 2024-10-27<br><strong>Species:<\/strong> Hanno Blue (<em>Hemiargus hanno<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142515","<strong>Date:<\/strong> 2024-11-05<br><strong>Species:<\/strong> Arawacus lincoides (<em>Arawacus lincoides<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142780","<strong>Date:<\/strong> 2024-11-07<br><strong>Species:<\/strong> Black-veined Firetip (<em>Mysarbia sejanus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142821","<strong>Date:<\/strong> 2024-11-07<br><strong>Species:<\/strong> Common Morpho (<em>Morpho helenor<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142821","<strong>Date:<\/strong> 2024-11-07<br><strong>Species:<\/strong> Hecale Longwing (<em>Heliconius hecale<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142821","<strong>Date:<\/strong> 2024-11-07<br><strong>Species:<\/strong> Little Banner (<em>Nica flavilla<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142821","<strong>Date:<\/strong> 2024-11-07<br><strong>Species:<\/strong> Pavon Emperor (<em>Doxocopa pavon<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142821","<strong>Date:<\/strong> 2024-11-07<br><strong>Species:<\/strong> Starry Cracker (<em>Hamadryas laodamia<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142821","<strong>Date:<\/strong> 2024-11-07<br><strong>Species:<\/strong> Two-barred Flasher (<em>Astraptes fulgerator<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142821","<strong>Date:<\/strong> 2024-11-07<br><strong>Species:<\/strong> Widespread Panacea (<em>Panacea procilla<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 142821","<strong>Date:<\/strong> 2024-12-02<br><strong>Species:<\/strong> <em>Heliconius<\/em><br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143136","<strong>Date:<\/strong> 2024-12-02<br><strong>Species:<\/strong> Lamplight Actinote (<em>Altinote ozomene<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143136","<strong>Date:<\/strong> 2025-01-11<br><strong>Species:<\/strong> Anteas Actinote (<em>Actinote anteas<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143557","<strong>Date:<\/strong> 2025-01-11<br><strong>Species:<\/strong> Brazilian Lady (<em>Vanessa braziliensis<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143557","<strong>Date:<\/strong> 2025-01-20<br><strong>Species:<\/strong> Adelpha corcyra (<em>Adelpha corcyra<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143617","<strong>Date:<\/strong> 2025-01-20<br><strong>Species:<\/strong> Castilia castilla (<em>Castilia castilla<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143617","<strong>Date:<\/strong> 2025-01-20<br><strong>Species:<\/strong> Hyalenna paradoxa (<em>Hyalenna paradoxa<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143617","<strong>Date:<\/strong> 2025-01-20<br><strong>Species:<\/strong> Lamplight Actinote (<em>Altinote ozomene<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143613","<strong>Date:<\/strong> 2025-01-20<br><strong>Species:<\/strong> Lamplight Actinote (<em>Altinote ozomene<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143617","<strong>Date:<\/strong> 2025-01-20<br><strong>Species:<\/strong> Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143613","<strong>Date:<\/strong> 2025-01-20<br><strong>Species:<\/strong> bellona metalmark (<em>Necyria bellona<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143617","<strong>Date:<\/strong> 2025-01-22<br><strong>Species:<\/strong> <em>Altinote<\/em><br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143616","<strong>Date:<\/strong> 2025-01-22<br><strong>Species:<\/strong> Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143616","<strong>Date:<\/strong> 2025-01-22<br><strong>Species:<\/strong> Montane Longwing (<em>Heliconius clysonymus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143616","<strong>Date:<\/strong> 2025-01-24<br><strong>Species:<\/strong> Graphita griphe (<em>Graphita griphe<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143625","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Colombian Hairstreak (<em>Ocaria aholiba<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Hypanartia cinderella (<em>Hypanartia cinderella<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Janatella fellula (<em>Janatella fellula<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Lamplight Actinote (<em>Altinote ozomene<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Montane Longwing (<em>Heliconius clysonymus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Neglected Eighty-eight (<em>Diaethria neglecta<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Perisama yeba (<em>Perisama yeba<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Pronophila unifasciata (<em>Pronophila unifasciata<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> Ryphea Leafwing (<em>Fountainea ryphea<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-27<br><strong>Species:<\/strong> White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143644","<strong>Date:<\/strong> 2025-01-29<br><strong>Species:<\/strong> Colombus swordtail (<em>Eurytides columbus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143663","<strong>Date:<\/strong> 2025-01-29<br><strong>Species:<\/strong> Hesperocharis marchalii (<em>Hesperocharis marchalii<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143663","<strong>Date:<\/strong> 2025-01-29<br><strong>Species:<\/strong> Perisama humboldtii (<em>Perisama humboldtii<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143663","<strong>Date:<\/strong> 2025-01-29<br><strong>Species:<\/strong> Steroma bega (<em>Steroma bega<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143663","<strong>Date:<\/strong> 2025-02-03<br><strong>Species:<\/strong> Adelpha corcyra (<em>Adelpha corcyra<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143672","<strong>Date:<\/strong> 2025-02-03<br><strong>Species:<\/strong> Bluish Longtail (<em>Urbanus viterboana<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143672","<strong>Date:<\/strong> 2025-02-03<br><strong>Species:<\/strong> Lamplight Actinote (<em>Altinote ozomene<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143672","<strong>Date:<\/strong> 2025-02-03<br><strong>Species:<\/strong> Lymanopoda labda (<em>Lymanopoda labda<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143672","<strong>Date:<\/strong> 2025-02-03<br><strong>Species:<\/strong> Lymanopoda labda (<em>Lymanopoda labda<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143678","<strong>Date:<\/strong> 2025-02-03<br><strong>Species:<\/strong> Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143672","<strong>Date:<\/strong> 2025-02-03<br><strong>Species:<\/strong> Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143678","<strong>Date:<\/strong> 2025-02-03<br><strong>Species:<\/strong> Skippers<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143678","<strong>Date:<\/strong> 2025-02-03<br><strong>Species:<\/strong> White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143672","<strong>Date:<\/strong> 2025-03-01<br><strong>Species:<\/strong> Montane Longwing (<em>Heliconius clysonymus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143835","<strong>Date:<\/strong> 2025-03-01<br><strong>Species:<\/strong> Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143835","<strong>Date:<\/strong> 2025-03-01<br><strong>Species:<\/strong> Typhla Satyr (<em>Oressinoma typhla<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 143835","<strong>Date:<\/strong> 2025-03-18<br><strong>Species:<\/strong> Orange-disked Actinote (<em>Altinote stratonice<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 144007","<strong>Date:<\/strong> 2025-03-26<br><strong>Species:<\/strong> Brazilian Lady (<em>Vanessa braziliensis<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 144110","<strong>Date:<\/strong> 2025-03-26<br><strong>Species:<\/strong> Monarch (<em>Danaus plexippus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 144110","<strong>Date:<\/strong> 2025-03-26<br><strong>Species:<\/strong> Orange-barred Sulphur (<em>Phoebis philea<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 144110","<strong>Date:<\/strong> 2025-03-26<br><strong>Species:<\/strong> Pompeius Skipper (<em>Pompeius pompeius<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 144110","<strong>Date:<\/strong> 2025-03-26<br><strong>Species:<\/strong> Teleus Longtail (<em>Urbanus teleus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 144110","<strong>Date:<\/strong> 2025-04-02<br><strong>Species:<\/strong> Common Bent-Skipper (<em>Ebrietas anacreon<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 144424","<strong>Date:<\/strong> 2025-04-02<br><strong>Species:<\/strong> Common Morpho (<em>Morpho helenor<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 144424","<strong>Date:<\/strong> 2025-04-02<br><strong>Species:<\/strong> Spot-banded Daggerwing (<em>Marpesia merops<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 144424","<strong>Date:<\/strong> 2025-04-02<br><strong>Species:<\/strong> Stub-tailed Morpho (<em>Morpho theseus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 144424","<strong>Date:<\/strong> 2025-06-09<br><strong>Species:<\/strong> Monarch (<em>Danaus plexippus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 146628","<strong>Date:<\/strong> 2025-06-09<br><strong>Species:<\/strong> Tropical Checkered-Skipper (<em>Pyrgus oileus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 146628","<strong>Date:<\/strong> 2025-07-12<br><strong>Species:<\/strong> Alala sister (<em>Adelpha alala<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 148375","<strong>Date:<\/strong> 2025-08-05<br><strong>Species:<\/strong> Black-bordered Crescent (<em>Tegosa anieta<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 149611","<strong>Date:<\/strong> 2025-08-05<br><strong>Species:<\/strong> Eresia polina (<em>Eresia polina<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 149611","<strong>Date:<\/strong> 2025-08-05<br><strong>Species:<\/strong> Harmonia Satyr (<em>Hermeuptychia harmonia<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 149611","<strong>Date:<\/strong> 2025-08-05<br><strong>Species:<\/strong> Lamplight Actinote (<em>Altinote ozomene<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 149611","<strong>Date:<\/strong> 2025-08-05<br><strong>Species:<\/strong> Orange-disked Actinote (<em>Altinote stratonice<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 149611","<strong>Date:<\/strong> 2025-08-05<br><strong>Species:<\/strong> Ryphea Leafwing (<em>Fountainea ryphea<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 149611","<strong>Date:<\/strong> 2025-09-26<br><strong>Species:<\/strong> Painted Crescent (<em>Phyciodes picta<\/em>)<br><strong>Country:<\/strong> Mexico<br><strong>Province / State:<\/strong> Jalisco<br><strong>Checklist:<\/strong> 151711","<strong>Date:<\/strong> 2025-10-03<br><strong>Species:<\/strong> American Lady (<em>Vanessa virginiensis<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 151890","<strong>Date:<\/strong> 2025-10-03<br><strong>Species:<\/strong> Monarch (<em>Danaus plexippus<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 151890","<strong>Date:<\/strong> 2025-10-03<br><strong>Species:<\/strong> Orange-barred Sulphur (<em>Phoebis philea<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 151890","<strong>Date:<\/strong> 2025-10-03<br><strong>Species:<\/strong> Tropical Yellow (<em>Eurema xantochlora<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 151890","<strong>Date:<\/strong> 2025-11-15<br><strong>Species:<\/strong> Cloudless Sulphur (<em>Phoebis sennae<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 152718","<strong>Date:<\/strong> 2025-11-15<br><strong>Species:<\/strong> Eufala Skipper (<em>Lerodea eufala<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 152718","<strong>Date:<\/strong> 2025-11-15<br><strong>Species:<\/strong> Hermes Satyr (<em>Hermeuptychia hermes<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 152718","<strong>Date:<\/strong> 2025-11-15<br><strong>Species:<\/strong> Plain Purplewing (<em>Eunica sydonia<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 152718","<strong>Date:<\/strong> 2025-11-15<br><strong>Species:<\/strong> White Peacock (<em>Anartia jatrophae<\/em>)<br><strong>Country:<\/strong> Colombia<br><strong>Province / State:<\/strong> Antioquia<br><strong>Checklist:<\/strong> 152718"],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},{"ctKey":["obs_000001","obs_000002","obs_000003","obs_000004","obs_000005","obs_000006","obs_000007","obs_000008","obs_000009","obs_000010","obs_000011","obs_000012","obs_000013","obs_000014","obs_000015","obs_000016","obs_000017","obs_000018","obs_000019","obs_000020","obs_000021","obs_000022","obs_000023","obs_000024","obs_000025","obs_000026","obs_000027","obs_000028","obs_000029","obs_000030","obs_000031","obs_000032","obs_000033","obs_000034","obs_000035","obs_000036","obs_000037","obs_000038","obs_000039","obs_000040","obs_000041","obs_000042","obs_000043","obs_000044","obs_000045","obs_000046","obs_000047","obs_000048","obs_000049","obs_000050","obs_000051","obs_000052","obs_000053","obs_000054","obs_000055","obs_000056","obs_000057","obs_000058","obs_000059","obs_000060","obs_000061","obs_000062","obs_000063","obs_000064","obs_000065","obs_000066","obs_000067","obs_000068","obs_000069","obs_000070","obs_000071","obs_000072","obs_000073","obs_000074","obs_000075","obs_000076","obs_000077","obs_000078","obs_000079","obs_000080","obs_000081","obs_000082","obs_000083","obs_000084","obs_000085","obs_000086","obs_000087","obs_000088","obs_000089","obs_000090","obs_000091","obs_000092","obs_000093","obs_000094","obs_000095","obs_000096","obs_000097","obs_000098","obs_000099","obs_000100","obs_000101","obs_000102","obs_000103","obs_000104","obs_000105","obs_000106","obs_000107","obs_000108","obs_000109","obs_000110","obs_000111","obs_000112","obs_000113","obs_000114","obs_000115","obs_000116","obs_000117","obs_000118","obs_000119","obs_000120","obs_000121","obs_000122","obs_000123","obs_000124","obs_000125","obs_000126","obs_000127","obs_000128","obs_000129","obs_000130","obs_000131","obs_000132","obs_000133","obs_000134","obs_000135","obs_000136","obs_000137","obs_000138","obs_000139","obs_000140","obs_000141","obs_000142","obs_000143","obs_000144","obs_000145","obs_000146"],"ctGroup":"user_obs_map"}]},{"method":"addLayersControl","args":[["Light","Terrain","Satellite"],"Observations",{"collapsed":false,"autoZIndex":true,"position":"topright"}]},{"method":"addScaleBar","args":[{"maxWidth":100,"metric":true,"imperial":false,"updateWhenIdle":true,"position":"bottomleft"}]}],"limits":{"lat":[-12.082168579102,20.564979553223],"lng":[-103.45833587646,-74.146202087402]}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="leaderboard-explorer" class="level2">
+<h2 class="anchored" data-anchor-id="leaderboard-explorer">Leaderboard Explorer</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This leaderboard compares your butterfly activity with other observers working in the same countries, provinces or states, and date windows. Your rows are marked with `(you)`, and the rank column renumbers automatically as the current filters change.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="report-split">
+<div class="report-sidebar">
+<div class="filter-panel">
+<div class="form-group crosstalk-input crosstalk-input-slider js-range-slider" id="leader_date">
+<label class="control-label" for="leader_date">Date Range</label>
+<input data-skin="shiny" data-type="double" data-min="1616889600000" data-max="1763164800000" data-from="1616889600000" data-to="1763164800000" data-step="86400000" data-grid="true" data-grid-num="9.95882352941176" data-grid-snap="false" data-prettify-separator="," data-keyboard="true" data-keyboard-step="0.0590667454223272" data-drag-interval="true" data-data-type="date" data-time-format="%F">
+<script type="application/json" data-for="leader_date">{
+  "values": ["2021-03-28", "2021-04-26", "2023-06-30", "2023-07-25", "2023-07-29", "2023-11-18", "2023-11-21", "2024-01-18", "2024-04-05", "2024-04-07", "2024-04-27", "2024-05-01", "2024-05-15", "2024-05-18", "2024-05-25", "2024-05-26", "2024-05-27", "2024-05-28", "2024-05-28", "2024-06-01", "2024-06-02", "2024-06-04", "2024-06-10", "2024-06-22", "2024-06-23", "2024-06-25", "2024-07-03", "2024-07-05", "2024-07-06", "2024-07-06", "2024-07-07", "2024-07-11", "2024-07-13", "2024-07-13", "2024-07-18", "2024-07-25", "2024-07-29", "2024-07-29", "2024-08-02", "2024-08-04", "2024-08-05", "2024-08-09", "2024-08-12", "2024-08-16", "2024-08-18", "2024-08-22", "2024-08-22", "2024-08-27", "2024-08-29", "2024-09-09", "2024-09-09", "2024-09-10", "2024-09-10", "2024-09-13", "2024-09-14", "2024-09-15", "2024-09-20", "2024-09-22", "2024-09-22", "2024-09-26", "2024-09-28", "2024-09-29", "2024-10-17", "2024-10-21", "2024-10-22", "2024-10-22", "2024-10-27", "2024-10-29", "2024-10-29", "2024-10-29", "2024-10-29", "2024-10-29", "2024-10-29", "2024-10-30", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-10-31", "2024-11-05", "2024-11-07", "2024-11-24", "2024-11-26", "2024-12-02", "2024-12-06", "2024-12-14", "2025-01-08", "2025-01-11", "2025-01-16", "2025-01-17", "2025-01-20", "2025-01-22", "2025-01-24", "2025-01-27", "2025-01-29", "2025-02-03", "2025-02-04", "2025-02-14", "2025-03-01", "2025-03-18", "2025-03-26", "2025-04-02", "2025-04-12", "2025-04-25", "2025-05-16", "2025-05-26", "2025-05-26", "2025-05-26", "2025-05-26", "2025-06-01", "2025-06-02", "2025-06-04", "2025-06-09", "2025-06-16", "2025-06-19", "2025-07-05", "2025-07-12", "2025-08-05", "2025-08-20", "2025-09-12", "2025-09-14", "2025-09-16", "2025-09-23", "2025-09-23", "2025-09-24", "2025-09-25", "2025-09-26", "2025-09-28", "2025-09-30", "2025-10-03", "2025-10-03", "2025-10-04", "2025-10-05", "2025-10-12", "2025-10-28", "2025-11-08", "2025-11-10", "2025-11-11", "2025-11-15"],
+  "keys": ["lb_000174", "lb_000173", "lb_000172", "lb_000171", "lb_000170", "lb_000169", "lb_000168", "lb_000167", "lb_000166", "lb_000165", "lb_000164", "lb_000163", "lb_000162", "lb_000161", "lb_000160", "lb_000159", "lb_000158", "lb_000156", "lb_000157", "lb_000155", "lb_000154", "lb_000153", "lb_000152", "lb_000151", "lb_000150", "lb_000149", "lb_000148", "lb_000147", "lb_000145", "lb_000146", "lb_000144", "lb_000143", "lb_000141", "lb_000142", "lb_000140", "lb_000139", "lb_000137", "lb_000138", "lb_000136", "lb_000135", "lb_000134", "lb_000133", "lb_000132", "lb_000131", "lb_000130", "lb_000128", "lb_000129", "lb_000127", "lb_000126", "lb_000124", "lb_000125", "lb_000122", "lb_000123", "lb_000121", "lb_000120", "lb_000119", "lb_000118", "lb_000116", "lb_000117", "lb_000115", "lb_000114", "lb_000113", "lb_000112", "lb_000111", "lb_000109", "lb_000110", "lb_000108", "lb_000102", "lb_000103", "lb_000104", "lb_000105", "lb_000106", "lb_000107", "lb_000101", "lb_000061", "lb_000062", "lb_000063", "lb_000064", "lb_000065", "lb_000066", "lb_000067", "lb_000068", "lb_000069", "lb_000070", "lb_000071", "lb_000072", "lb_000073", "lb_000074", "lb_000075", "lb_000076", "lb_000077", "lb_000078", "lb_000079", "lb_000080", "lb_000081", "lb_000082", "lb_000083", "lb_000084", "lb_000085", "lb_000086", "lb_000087", "lb_000088", "lb_000089", "lb_000090", "lb_000091", "lb_000092", "lb_000093", "lb_000094", "lb_000095", "lb_000096", "lb_000097", "lb_000098", "lb_000099", "lb_000100", "lb_000060", "lb_000059", "lb_000058", "lb_000057", "lb_000056", "lb_000055", "lb_000054", "lb_000053", "lb_000052", "lb_000051", "lb_000050", "lb_000049", "lb_000048", "lb_000047", "lb_000046", "lb_000045", "lb_000044", "lb_000043", "lb_000042", "lb_000041", "lb_000040", "lb_000039", "lb_000038", "lb_000037", "lb_000036", "lb_000035", "lb_000031", "lb_000032", "lb_000033", "lb_000034", "lb_000030", "lb_000029", "lb_000028", "lb_000027", "lb_000026", "lb_000025", "lb_000024", "lb_000023", "lb_000022", "lb_000021", "lb_000020", "lb_000019", "lb_000018", "lb_000016", "lb_000017", "lb_000015", "lb_000014", "lb_000013", "lb_000012", "lb_000011", "lb_000009", "lb_000010", "lb_000008", "lb_000007", "lb_000006", "lb_000005", "lb_000004", "lb_000003", "lb_000002", "lb_000001"],
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+<div id="leader_country" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="leader_country">Country</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="leader_country">{
+  "items": {
+    "value": ["Colombia", "Mexico", "Peru"],
+    "label": ["Colombia", "Mexico", "Peru"]
+  },
+  "map": {
+    "Colombia": ["lb_000001", "lb_000002", "lb_000003", "lb_000004", "lb_000005", "lb_000006", "lb_000007", "lb_000009", "lb_000021", "lb_000022", "lb_000023", "lb_000024", "lb_000025", "lb_000026", "lb_000027", "lb_000029", "lb_000030", "lb_000031", "lb_000032", "lb_000033", "lb_000034", "lb_000035", "lb_000036", "lb_000037", "lb_000038", "lb_000039", "lb_000040", "lb_000041", "lb_000043", "lb_000044", "lb_000045", "lb_000046", "lb_000047", "lb_000048", "lb_000049", "lb_000052", "lb_000053", "lb_000056", "lb_000057", "lb_000059", "lb_000060", "lb_000061", "lb_000062", "lb_000063", "lb_000064", "lb_000065", "lb_000066", "lb_000067", "lb_000068", "lb_000069", "lb_000070", "lb_000071", "lb_000072", "lb_000073", "lb_000074", "lb_000075", "lb_000076", "lb_000077", "lb_000078", "lb_000079", "lb_000080", "lb_000081", "lb_000082", "lb_000083", "lb_000084", "lb_000085", "lb_000086", "lb_000087", "lb_000088", "lb_000089", "lb_000090", "lb_000091", "lb_000092", "lb_000093", "lb_000094", "lb_000095", "lb_000096", "lb_000097", "lb_000098", "lb_000099", "lb_000100", "lb_000101", "lb_000102", "lb_000103", "lb_000104", "lb_000105", "lb_000106", "lb_000107", "lb_000108", "lb_000110", "lb_000111", "lb_000114", "lb_000115", "lb_000117", "lb_000119", "lb_000120", "lb_000121", "lb_000122", "lb_000123", "lb_000124", "lb_000125", "lb_000126", "lb_000127", "lb_000128", "lb_000129", "lb_000130", "lb_000131", "lb_000132", "lb_000133", "lb_000134", "lb_000135", "lb_000136", "lb_000137", "lb_000138", "lb_000139", "lb_000140", "lb_000141", "lb_000143", "lb_000144", "lb_000145", "lb_000146", "lb_000147", "lb_000148", "lb_000149", "lb_000150", "lb_000151", "lb_000152", "lb_000153", "lb_000154", "lb_000155", "lb_000156", "lb_000157", "lb_000158", "lb_000159", "lb_000160", "lb_000161", "lb_000162", "lb_000163", "lb_000164", "lb_000165", "lb_000166", "lb_000170", "lb_000171", "lb_000172", "lb_000174"],
+    "Mexico": ["lb_000008", "lb_000010", "lb_000011", "lb_000012", "lb_000013", "lb_000014", "lb_000015", "lb_000016", "lb_000017", "lb_000018", "lb_000019", "lb_000020", "lb_000028", "lb_000042", "lb_000050", "lb_000051", "lb_000054", "lb_000055", "lb_000058", "lb_000109", "lb_000113", "lb_000142", "lb_000167", "lb_000168", "lb_000169", "lb_000173"],
+    "Peru": ["lb_000112", "lb_000116", "lb_000118"]
+  },
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+</div>
+<div id="leader_admin" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="leader_admin">Province / State</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="leader_admin">{
+  "items": {
+    "value": ["Antioquia", "Bogota", "Jalisco", "Lima Province", "Nariño"],
+    "label": ["Antioquia", "Bogota", "Jalisco", "Lima Province", "Nariño"]
+  },
+  "map": {
+    "Antioquia": ["lb_000001", "lb_000002", "lb_000003", "lb_000004", "lb_000005", "lb_000006", "lb_000007", "lb_000009", "lb_000021", "lb_000022", "lb_000023", "lb_000024", "lb_000025", "lb_000026", "lb_000027", "lb_000029", "lb_000030", "lb_000031", "lb_000032", "lb_000033", "lb_000034", "lb_000035", "lb_000037", "lb_000038", "lb_000039", "lb_000040", "lb_000041", "lb_000043", "lb_000044", "lb_000045", "lb_000046", "lb_000047", "lb_000048", "lb_000049", "lb_000052", "lb_000053", "lb_000056", "lb_000057", "lb_000059", "lb_000060", "lb_000061", "lb_000062", "lb_000063", "lb_000064", "lb_000065", "lb_000066", "lb_000067", "lb_000068", "lb_000069", "lb_000070", "lb_000071", "lb_000072", "lb_000073", "lb_000074", "lb_000075", "lb_000076", "lb_000077", "lb_000078", "lb_000079", "lb_000080", "lb_000081", "lb_000082", "lb_000083", "lb_000084", "lb_000085", "lb_000086", "lb_000087", "lb_000088", "lb_000089", "lb_000090", "lb_000091", "lb_000092", "lb_000093", "lb_000094", "lb_000095", "lb_000096", "lb_000097", "lb_000098", "lb_000099", "lb_000100", "lb_000101", "lb_000102", "lb_000103", "lb_000104", "lb_000105", "lb_000106", "lb_000107", "lb_000108", "lb_000110", "lb_000111", "lb_000114", "lb_000115", "lb_000117", "lb_000119", "lb_000120", "lb_000121", "lb_000122", "lb_000123", "lb_000124", "lb_000125", "lb_000126", "lb_000127", "lb_000128", "lb_000129", "lb_000130", "lb_000132", "lb_000133", "lb_000135", "lb_000136", "lb_000137", "lb_000138", "lb_000139", "lb_000143", "lb_000145", "lb_000148", "lb_000152", "lb_000155", "lb_000156", "lb_000157", "lb_000158", "lb_000159", "lb_000160", "lb_000161", "lb_000162", "lb_000163", "lb_000164", "lb_000165", "lb_000166", "lb_000170", "lb_000171", "lb_000172"],
+    "Bogota": ["lb_000036", "lb_000131", "lb_000174"],
+    "Jalisco": ["lb_000008", "lb_000010", "lb_000011", "lb_000012", "lb_000013", "lb_000014", "lb_000015", "lb_000016", "lb_000017", "lb_000018", "lb_000019", "lb_000020", "lb_000028", "lb_000042", "lb_000050", "lb_000051", "lb_000054", "lb_000055", "lb_000058", "lb_000109", "lb_000113", "lb_000142", "lb_000167", "lb_000168", "lb_000169", "lb_000173"],
+    "Lima Province": ["lb_000112", "lb_000116", "lb_000118"],
+    "Nariño": ["lb_000134", "lb_000140", "lb_000141", "lb_000144", "lb_000146", "lb_000147", "lb_000149", "lb_000150", "lb_000151", "lb_000153", "lb_000154"]
+  },
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+</div>
+<div id="leader_observer" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="leader_observer">Observer</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="leader_observer">{
+  "items": {
+    "value": ["0826", "15122005", "acadian777", "ag8431630", "ainhoa14", "aleand1", "alerusa87", "alfajoreria", "anadojim", "analaguna28", "analu", "anaph", "anasofi", "anat", "anavalderrama", "andreaalzateva1212", "andrehg13", "angeliealtamar", "bgallardo2024", "bichofue", "cadelv", "carollacouture20", "cayoutdoor", "chechowildlife", "cristianpinilla", "cuervoh", "cynnnnn", "danielm", "danielmesa88", "drewbaxter", "EfranOctavio", "elenacock", "enias", "estefaniawo", "galanjuan", "galeestefa", "gjprice", "isabel092024", "isaguzman", "itsaurum", "jessikuaz02", "jhonnatangiraldo", "josesalazar", "juangmo", "julianazapata", "juliasaenz01 (you)", "julisernaq", "juls", "laurastewart", "lausoto", "leslyvt", "linceaudaz", "linimesa19", "lucasaliaga08", "luis78xx", "luzadrianita", "mafebp09", "manugg222", "mriangelbutterfly", "nana03", "nayepesa", "nic222", "nicolasgomezm", "pancholodi", "paopapillion", "pau25", "reyes16", "rodrigomvz", "rxjrc", "sammygapa", "sandra1", "santiago", "santiago05141", "saramirez", "saranatjim123", "simonar20", "sofia27s", "sofiapala", "valmoreno1", "vasquezvc", "veronica18", "yeison22"],
+    "label": ["0826", "15122005", "acadian777", "ag8431630", "ainhoa14", "aleand1", "alerusa87", "alfajoreria", "anadojim", "analaguna28", "analu", "anaph", "anasofi", "anat", "anavalderrama", "andreaalzateva1212", "andrehg13", "angeliealtamar", "bgallardo2024", "bichofue", "cadelv", "carollacouture20", "cayoutdoor", "chechowildlife", "cristianpinilla", "cuervoh", "cynnnnn", "danielm", "danielmesa88", "drewbaxter", "EfranOctavio", "elenacock", "enias", "estefaniawo", "galanjuan", "galeestefa", "gjprice", "isabel092024", "isaguzman", "itsaurum", "jessikuaz02", "jhonnatangiraldo", "josesalazar", "juangmo", "julianazapata", "juliasaenz01 (you)", "julisernaq", "juls", "laurastewart", "lausoto", "leslyvt", "linceaudaz", "linimesa19", "lucasaliaga08", "luis78xx", "luzadrianita", "mafebp09", "manugg222", "mriangelbutterfly", "nana03", "nayepesa", "nic222", "nicolasgomezm", "pancholodi", "paopapillion", "pau25", "reyes16", "rodrigomvz", "rxjrc", "sammygapa", "sandra1", "santiago", "santiago05141", "saramirez", "saranatjim123", "simonar20", "sofia27s", "sofiapala", "valmoreno1", "vasquezvc", "veronica18", "yeison22"]
+  },
+  "map": {
+    "0826": ["lb_000066"],
+    "15122005": ["lb_000067"],
+    "acadian777": ["lb_000141", "lb_000144", "lb_000146", "lb_000147", "lb_000153", "lb_000154"],
+    "ag8431630": ["lb_000061"],
+    "ainhoa14": ["lb_000068", "lb_000102"],
+    "aleand1": ["lb_000019", "lb_000058", "lb_000109", "lb_000113"],
+    "alerusa87": ["lb_000024", "lb_000025", "lb_000026"],
+    "alfajoreria": ["lb_000069", "lb_000106"],
+    "anadojim": ["lb_000142"],
+    "analaguna28": ["lb_000070"],
+    "analu": ["lb_000071"],
+    "anaph": ["lb_000029"],
+    "anasofi": ["lb_000126"],
+    "anat": ["lb_000032"],
+    "anavalderrama": ["lb_000033"],
+    "andreaalzateva1212": ["lb_000099"],
+    "andrehg13": ["lb_000072"],
+    "angeliealtamar": ["lb_000073"],
+    "bgallardo2024": ["lb_000134"],
+    "bichofue": ["lb_000031"],
+    "cadelv": ["lb_000161", "lb_000164"],
+    "carollacouture20": ["lb_000074"],
+    "cayoutdoor": ["lb_000028", "lb_000054", "lb_000055"],
+    "chechowildlife": ["lb_000137"],
+    "cristianpinilla": ["lb_000075"],
+    "cuervoh": ["lb_000063", "lb_000103"],
+    "cynnnnn": ["lb_000140"],
+    "danielm": ["lb_000076"],
+    "danielmesa88": ["lb_000135", "lb_000143"],
+    "drewbaxter": ["lb_000168", "lb_000169"],
+    "EfranOctavio": ["lb_000173"],
+    "elenacock": ["lb_000101"],
+    "enias": ["lb_000077"],
+    "estefaniawo": ["lb_000078"],
+    "galanjuan": ["lb_000079"],
+    "galeestefa": ["lb_000127"],
+    "gjprice": ["lb_000131"],
+    "isabel092024": ["lb_000080"],
+    "isaguzman": ["lb_000081"],
+    "itsaurum": ["lb_000082"],
+    "jessikuaz02": ["lb_000010"],
+    "jhonnatangiraldo": ["lb_000083"],
+    "josesalazar": ["lb_000162"],
+    "juangmo": ["lb_000172"],
+    "julianazapata": ["lb_000084"],
+    "juliasaenz01 (you)": ["lb_000001", "lb_000009", "lb_000013", "lb_000022", "lb_000023", "lb_000027", "lb_000038", "lb_000039", "lb_000040", "lb_000041", "lb_000044", "lb_000045", "lb_000046", "lb_000047", "lb_000048", "lb_000049", "lb_000052", "lb_000056", "lb_000059", "lb_000060", "lb_000108", "lb_000111", "lb_000114", "lb_000115", "lb_000118", "lb_000123", "lb_000124", "lb_000129", "lb_000130", "lb_000145", "lb_000148", "lb_000149", "lb_000150", "lb_000151", "lb_000152", "lb_000155", "lb_000157", "lb_000159", "lb_000163", "lb_000165", "lb_000166", "lb_000174"],
+    "julisernaq": ["lb_000085"],
+    "juls": ["lb_000034"],
+    "laurastewart": ["lb_000167"],
+    "lausoto": ["lb_000086"],
+    "leslyvt": ["lb_000030"],
+    "linceaudaz": ["lb_000007"],
+    "linimesa19": ["lb_000057"],
+    "lucasaliaga08": ["lb_000112"],
+    "luis78xx": ["lb_000087", "lb_000104"],
+    "luzadrianita": ["lb_000002", "lb_000003", "lb_000004", "lb_000005", "lb_000006"],
+    "mafebp09": ["lb_000088"],
+    "manugg222": ["lb_000035"],
+    "mriangelbutterfly": ["lb_000110", "lb_000160"],
+    "nana03": ["lb_000089"],
+    "nayepesa": ["lb_000021", "lb_000053", "lb_000128", "lb_000139"],
+    "nic222": ["lb_000090", "lb_000105"],
+    "nicolasgomezm": ["lb_000064"],
+    "pancholodi": ["lb_000008", "lb_000018"],
+    "paopapillion": ["lb_000011", "lb_000012", "lb_000017", "lb_000020", "lb_000042"],
+    "pau25": ["lb_000116"],
+    "reyes16": ["lb_000062"],
+    "rodrigomvz": ["lb_000014", "lb_000015", "lb_000016", "lb_000050", "lb_000051", "lb_000156", "lb_000158", "lb_000170", "lb_000171"],
+    "rxjrc": ["lb_000036"],
+    "sammygapa": ["lb_000091"],
+    "sandra1": ["lb_000037"],
+    "santiago": ["lb_000092"],
+    "santiago05141": ["lb_000093"],
+    "saramirez": ["lb_000065"],
+    "saranatjim123": ["lb_000094"],
+    "simonar20": ["lb_000095"],
+    "sofia27s": ["lb_000122"],
+    "sofiapala": ["lb_000096"],
+    "valmoreno1": ["lb_000097"],
+    "vasquezvc": ["lb_000100"],
+    "veronica18": ["lb_000098", "lb_000107"],
+    "yeison22": ["lb_000043", "lb_000117", "lb_000119", "lb_000120", "lb_000121", "lb_000125", "lb_000132", "lb_000133", "lb_000136", "lb_000138"]
+  },
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+</div>
+</div>
+</div>
+<div class="report-main-panel">
+<div class="table-widget-panel">
+<div id="leader_footer_lb_NA_187721" class="rank-footer"></div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-95b9da5061cd2a5b20a1" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-95b9da5061cd2a5b20a1">{"x":{"crosstalkOptions":{"key":["lb_000001","lb_000002","lb_000003","lb_000004","lb_000005","lb_000006","lb_000007","lb_000008","lb_000009","lb_000010","lb_000011","lb_000012","lb_000013","lb_000014","lb_000015","lb_000016","lb_000017","lb_000018","lb_000019","lb_000020","lb_000021","lb_000022","lb_000023","lb_000024","lb_000025","lb_000026","lb_000027","lb_000028","lb_000029","lb_000030","lb_000031","lb_000032","lb_000033","lb_000034","lb_000035","lb_000036","lb_000037","lb_000038","lb_000039","lb_000040","lb_000041","lb_000042","lb_000043","lb_000044","lb_000045","lb_000046","lb_000047","lb_000048","lb_000049","lb_000050","lb_000051","lb_000052","lb_000053","lb_000054","lb_000055","lb_000056","lb_000057","lb_000058","lb_000059","lb_000060","lb_000061","lb_000062","lb_000063","lb_000064","lb_000065","lb_000066","lb_000067","lb_000068","lb_000069","lb_000070","lb_000071","lb_000072","lb_000073","lb_000074","lb_000075","lb_000076","lb_000077","lb_000078","lb_000079","lb_000080","lb_000081","lb_000082","lb_000083","lb_000084","lb_000085","lb_000086","lb_000087","lb_000088","lb_000089","lb_000090","lb_000091","lb_000092","lb_000093","lb_000094","lb_000095","lb_000096","lb_000097","lb_000098","lb_000099","lb_000100","lb_000101","lb_000102","lb_000103","lb_000104","lb_000105","lb_000106","lb_000107","lb_000108","lb_000109","lb_000110","lb_000111","lb_000112","lb_000113","lb_000114","lb_000115","lb_000116","lb_000117","lb_000118","lb_000119","lb_000120","lb_000121","lb_000122","lb_000123","lb_000124","lb_000125","lb_000126","lb_000127","lb_000128","lb_000129","lb_000130","lb_000131","lb_000132","lb_000133","lb_000134","lb_000135","lb_000136","lb_000137","lb_000138","lb_000139","lb_000140","lb_000141","lb_000142","lb_000143","lb_000144","lb_000145","lb_000146","lb_000147","lb_000148","lb_000149","lb_000150","lb_000151","lb_000152","lb_000153","lb_000154","lb_000155","lb_000156","lb_000157","lb_000158","lb_000159","lb_000160","lb_000161","lb_000162","lb_000163","lb_000164","lb_000165","lb_000166","lb_000167","lb_000168","lb_000169","lb_000170","lb_000171","lb_000172","lb_000173","lb_000174"],"group":"user_leaderboard"},"filter":"none","vertical":false,"caption":"<caption>Leaderboard rows (reactive to filters)<\/caption>","data":[["lb_000001","lb_000002","lb_000003","lb_000004","lb_000005","lb_000006","lb_000007","lb_000008","lb_000009","lb_000010","lb_000011","lb_000012","lb_000013","lb_000014","lb_000015","lb_000016","lb_000017","lb_000018","lb_000019","lb_000020","lb_000021","lb_000022","lb_000023","lb_000024","lb_000025","lb_000026","lb_000027","lb_000028","lb_000029","lb_000030","lb_000031","lb_000032","lb_000033","lb_000034","lb_000035","lb_000036","lb_000037","lb_000038","lb_000039","lb_000040","lb_000041","lb_000042","lb_000043","lb_000044","lb_000045","lb_000046","lb_000047","lb_000048","lb_000049","lb_000050","lb_000051","lb_000052","lb_000053","lb_000054","lb_000055","lb_000056","lb_000057","lb_000058","lb_000059","lb_000060","lb_000061","lb_000062","lb_000063","lb_000064","lb_000065","lb_000066","lb_000067","lb_000068","lb_000069","lb_000070","lb_000071","lb_000072","lb_000073","lb_000074","lb_000075","lb_000076","lb_000077","lb_000078","lb_000079","lb_000080","lb_000081","lb_000082","lb_000083","lb_000084","lb_000085","lb_000086","lb_000087","lb_000088","lb_000089","lb_000090","lb_000091","lb_000092","lb_000093","lb_000094","lb_000095","lb_000096","lb_000097","lb_000098","lb_000099","lb_000100","lb_000101","lb_000102","lb_000103","lb_000104","lb_000105","lb_000106","lb_000107","lb_000108","lb_000109","lb_000110","lb_000111","lb_000112","lb_000113","lb_000114","lb_000115","lb_000116","lb_000117","lb_000118","lb_000119","lb_000120","lb_000121","lb_000122","lb_000123","lb_000124","lb_000125","lb_000126","lb_000127","lb_000128","lb_000129","lb_000130","lb_000131","lb_000132","lb_000133","lb_000134","lb_000135","lb_000136","lb_000137","lb_000138","lb_000139","lb_000140","lb_000141","lb_000142","lb_000143","lb_000144","lb_000145","lb_000146","lb_000147","lb_000148","lb_000149","lb_000150","lb_000151","lb_000152","lb_000153","lb_000154","lb_000155","lb_000156","lb_000157","lb_000158","lb_000159","lb_000160","lb_000161","lb_000162","lb_000163","lb_000164","lb_000165","lb_000166","lb_000167","lb_000168","lb_000169","lb_000170","lb_000171","lb_000172","lb_000173","lb_000174"],["2025-11-15","2025-11-11","2025-11-10","2025-11-08","2025-10-28","2025-10-12","2025-10-05","2025-10-04","2025-10-03","2025-10-03","2025-09-30","2025-09-28","2025-09-26","2025-09-25","2025-09-24","2025-09-23","2025-09-23","2025-09-16","2025-09-14","2025-09-12","2025-08-20","2025-08-05","2025-07-12","2025-07-05","2025-06-19","2025-06-16","2025-06-09","2025-06-04","2025-06-02","2025-06-01","2025-05-26","2025-05-26","2025-05-26","2025-05-26","2025-05-16","2025-04-25","2025-04-12","2025-04-02","2025-03-26","2025-03-18","2025-03-01","2025-02-14","2025-02-04","2025-02-03","2025-01-29","2025-01-27","2025-01-24","2025-01-22","2025-01-20","2025-01-17","2025-01-16","2025-01-11","2025-01-08","2024-12-14","2024-12-06","2024-12-02","2024-11-26","2024-11-24","2024-11-07","2024-11-05","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-31","2024-10-30","2024-10-29","2024-10-29","2024-10-29","2024-10-29","2024-10-29","2024-10-29","2024-10-27","2024-10-22","2024-10-22","2024-10-21","2024-10-17","2024-09-29","2024-09-28","2024-09-26","2024-09-22","2024-09-22","2024-09-20","2024-09-15","2024-09-14","2024-09-13","2024-09-10","2024-09-10","2024-09-09","2024-09-09","2024-08-29","2024-08-27","2024-08-22","2024-08-22","2024-08-18","2024-08-16","2024-08-12","2024-08-09","2024-08-05","2024-08-04","2024-08-02","2024-07-29","2024-07-29","2024-07-25","2024-07-18","2024-07-13","2024-07-13","2024-07-11","2024-07-07","2024-07-06","2024-07-06","2024-07-05","2024-07-03","2024-06-25","2024-06-23","2024-06-22","2024-06-10","2024-06-04","2024-06-02","2024-06-01","2024-05-28","2024-05-28","2024-05-27","2024-05-26","2024-05-25","2024-05-18","2024-05-15","2024-05-01","2024-04-27","2024-04-07","2024-04-05","2024-01-18","2023-11-21","2023-11-18","2023-07-29","2023-07-25","2023-06-30","2021-04-26","2021-03-28"],[2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2023,2023,2023,2023,2023,2021,2021],["Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Mexico","Colombia","Mexico","Mexico","Mexico","Mexico","Mexico","Mexico","Mexico","Mexico","Mexico","Mexico","Mexico","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Mexico","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Mexico","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Mexico","Mexico","Colombia","Colombia","Mexico","Mexico","Colombia","Colombia","Mexico","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Mexico","Colombia","Colombia","Peru","Mexico","Colombia","Colombia","Peru","Colombia","Peru","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Mexico","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Colombia","Mexico","Mexico","Mexico","Colombia","Colombia","Colombia","Mexico","Colombia"],["Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Jalisco","Antioquia","Jalisco","Jalisco","Jalisco","Jalisco","Jalisco","Jalisco","Jalisco","Jalisco","Jalisco","Jalisco","Jalisco","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Jalisco","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Bogota","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Jalisco","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Jalisco","Jalisco","Antioquia","Antioquia","Jalisco","Jalisco","Antioquia","Antioquia","Jalisco","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Jalisco","Antioquia","Antioquia","Lima Province","Jalisco","Antioquia","Antioquia","Lima Province","Antioquia","Lima Province","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Bogota","Antioquia","Antioquia","Nariño","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Nariño","Nariño","Jalisco","Antioquia","Nariño","Antioquia","Nariño","Nariño","Antioquia","Nariño","Nariño","Nariño","Antioquia","Nariño","Nariño","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Antioquia","Jalisco","Jalisco","Jalisco","Antioquia","Antioquia","Antioquia","Jalisco","Bogota"],["juliasaenz01 (you)","luzadrianita","luzadrianita","luzadrianita","luzadrianita","luzadrianita","linceaudaz","pancholodi","juliasaenz01 (you)","jessikuaz02","paopapillion","paopapillion","juliasaenz01 (you)","rodrigomvz","rodrigomvz","rodrigomvz","paopapillion","pancholodi","aleand1","paopapillion","nayepesa","juliasaenz01 (you)","juliasaenz01 (you)","alerusa87","alerusa87","alerusa87","juliasaenz01 (you)","cayoutdoor","anaph","leslyvt","bichofue","anat","anavalderrama","juls","manugg222","rxjrc","sandra1","juliasaenz01 (you)","juliasaenz01 (you)","juliasaenz01 (you)","juliasaenz01 (you)","paopapillion","yeison22","juliasaenz01 (you)","juliasaenz01 (you)","juliasaenz01 (you)","juliasaenz01 (you)","juliasaenz01 (you)","juliasaenz01 (you)","rodrigomvz","rodrigomvz","juliasaenz01 (you)","nayepesa","cayoutdoor","cayoutdoor","juliasaenz01 (you)","linimesa19","aleand1","juliasaenz01 (you)","juliasaenz01 (you)","ag8431630","reyes16","cuervoh","nicolasgomezm","saramirez","0826","15122005","ainhoa14","alfajoreria","analaguna28","analu","andrehg13","angeliealtamar","carollacouture20","cristianpinilla","danielm","enias","estefaniawo","galanjuan","isabel092024","isaguzman","itsaurum","jhonnatangiraldo","julianazapata","julisernaq","lausoto","luis78xx","mafebp09","nana03","nic222","sammygapa","santiago","santiago05141","saranatjim123","simonar20","sofiapala","valmoreno1","veronica18","andreaalzateva1212","vasquezvc","elenacock","ainhoa14","cuervoh","luis78xx","nic222","alfajoreria","veronica18","juliasaenz01 (you)","aleand1","mriangelbutterfly","juliasaenz01 (you)","lucasaliaga08","aleand1","juliasaenz01 (you)","juliasaenz01 (you)","pau25","yeison22","juliasaenz01 (you)","yeison22","yeison22","yeison22","sofia27s","juliasaenz01 (you)","juliasaenz01 (you)","yeison22","anasofi","galeestefa","nayepesa","juliasaenz01 (you)","juliasaenz01 (you)","gjprice","yeison22","yeison22","bgallardo2024","danielmesa88","yeison22","chechowildlife","yeison22","nayepesa","cynnnnn","acadian777","anadojim","danielmesa88","acadian777","juliasaenz01 (you)","acadian777","acadian777","juliasaenz01 (you)","juliasaenz01 (you)","juliasaenz01 (you)","juliasaenz01 (you)","juliasaenz01 (you)","acadian777","acadian777","juliasaenz01 (you)","rodrigomvz","juliasaenz01 (you)","rodrigomvz","juliasaenz01 (you)","mriangelbutterfly","cadelv","josesalazar","juliasaenz01 (you)","cadelv","juliasaenz01 (you)","juliasaenz01 (you)","laurastewart","drewbaxter","drewbaxter","rodrigomvz","rodrigomvz","juangmo","EfranOctavio","juliasaenz01 (you)"],[5,5,4,1,2,1,1,3,4,1,1,1,1,1,2,5,1,7,6,1,12,6,1,1,1,1,2,1,2,1,10,1,1,1,1,5,1,4,5,1,3,1,1,9,4,13,1,3,7,1,1,2,27,1,2,2,1,1,8,1,4,4,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,2,4,3,2,2,1,1,1,1,1,4,2,1,2,3,1,1,1,1,1,1,2,1,11,3,1,1,18,1,14,1,1,1,1,7,3,4,1,15,1,2,1,1,1,4,1,1,1,1,3,1,5,1,2,1,6,2,16,1,1,1,1,3,1,1,1,1,1,1,14,22,1,1,1],[5,5,4,1,2,1,1,3,4,1,1,1,1,1,2,4,1,7,6,1,12,6,1,1,1,1,2,1,2,1,5,1,1,1,1,5,1,4,5,1,3,1,1,7,4,13,1,3,6,1,1,2,23,1,2,2,1,1,8,1,1,2,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,2,2,2,2,2,2,1,1,2,4,3,2,2,1,1,1,1,1,4,2,1,2,3,1,1,1,1,1,1,2,1,10,3,1,1,16,1,7,1,1,1,1,7,3,4,1,13,1,2,1,1,1,3,1,1,1,1,2,1,4,1,2,1,5,2,16,1,1,1,1,3,1,1,1,1,1,1,12,22,1,1,1],[1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,2,1,1,1,2,1,2,1,1,1,1,1,1,3,3,1,2,1,1,2,2,2,2,1,2,2,2,2,1,1,2,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,1,2,1,1,1,4,3,2,2,1,1,1,1,1,1,2,1,2,1,1,1,1,1,1,1,1,1,2,1,1,1,2,1,3,1,1,1,1,1,2,1,1,2,1,2,1,1,1,4,1,1,1,1,2,1,2,1,1,1,3,2,1,1,1,1,1,3,1,1,1,1,1,1,1,3,1,1,1]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Rank<\/th>\n      <th>Date Observed<\/th>\n      <th>Year<\/th>\n      <th>Country<\/th>\n      <th>Province / State<\/th>\n      <th>Observer<\/th>\n      <th>Records<\/th>\n      <th>Species<\/th>\n      <th>Checklists<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":15,"scrollX":true,"autoWidth":false,"dom":"tip","order":[[6,"desc"],[7,"desc"],[8,"desc"],[1,"desc"]],"columnDefs":[{"targets":6,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatCurrency(data, \"\", 0, 3, \",\", \".\", true, null);\n  }"},{"targets":7,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatCurrency(data, \"\", 0, 3, \",\", \".\", true, null);\n  }"},{"targets":8,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatCurrency(data, \"\", 0, 3, \",\", \".\", true, null);\n  }"},{"targets":0,"orderable":false,"className":"leader-rank"},{"className":"dt-right","targets":[2,6,7,8]},{"name":"Rank","targets":0},{"name":"Date Observed","targets":1},{"name":"Year","targets":2},{"name":"Country","targets":3},{"name":"Province / State","targets":4},{"name":"Observer","targets":5},{"name":"Records","targets":6},{"name":"Species","targets":7},{"name":"Checklists","targets":8}],"rowCallback":"function(row, data) { if (String(data[5]) === \"juliasaenz01 (you)\") { $(row).addClass('leader-you'); } }","orderClasses":false,"lengthMenu":[10,15,25,50,100]},"callback":"function(table) {\nvar footerId = \"leader_footer_lb_NA_187721\";\nvar observerLabel = \"juliasaenz01 (you)\";\nfunction refreshRanks() {\n  table.column(0, {search:'applied', order:'applied'}).nodes().each(function(cell, i) {\n    cell.innerHTML = i + 1;\n  });\n  var rows = table.rows({search:'applied', order:'applied'}).data();\n  var rank = null;\n  for (var i = 0; i < rows.length; i++) {\n    if (String(rows[i][5]) === observerLabel) { rank = i + 1; break; }\n  }\n  var msg = 'Ranked rows after filters: ' + rows.length;\n  if (rank !== null) {\n    msg += ' | Your rank: #' + rank;\n  } else {\n    msg += ' | Your rank: not in current filter';\n  }\n  $('#' + footerId).text(msg);\n}\ntable.on('draw.dt order.dt search.dt', refreshRanks);\nrefreshRanks();\n}","selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":["options.columnDefs.0.render","options.columnDefs.1.render","options.columnDefs.2.render","options.rowCallback","callback"],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="submission-source" class="level2">
+<h2 class="anchored" data-anchor-id="submission-source">Submission Source</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This section shows how your butterfly records reached eButterfly over time, separating web and mobile submissions so you can see how your field workflow changed across seasons and trips.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-54e36f493d52f5158453" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-54e36f493d52f5158453">{"x":{"visdat":{"f2f11e06d9f2":["function () ","plotlyVisDat"]},"cur_data":"f2f11e06d9f2","attrs":{"f2f11e06d9f2":{"x":{},"y":{},"color":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter","mode":"lines","hovertemplate":"%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>","inherit":true}},"layout":{"height":820,"margin":{"b":72,"l":60,"t":166,"r":60},"title":"How You Submitted Records (Web vs Mobile)","xaxis":{"domain":[0,1],"automargin":true,"title":"Year","type":"date","tickformat":"%Y","dtick":"M12","rangeslider":{"visible":true}},"yaxis":{"domain":[0,1],"automargin":true,"title":"Records","separatethousands":true},"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}],"legend":{"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"data":[{"x":["2020-01-01","2021-01-01","2024-01-01","2025-01-01"],"y":[1,1,67,71],"type":"scatter","mode":"lines","hovertemplate":["%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>","%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>","%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>","%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>"],"name":"Mobile","marker":{"color":"rgba(102,194,165,1)","line":{"color":"rgba(102,194,165,1)"}},"textfont":{"color":"rgba(102,194,165,1)"},"error_y":{"color":"rgba(102,194,165,1)"},"error_x":{"color":"rgba(102,194,165,1)"},"line":{"color":"rgba(102,194,165,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-01-01"],"y":[6],"type":"scatter","mode":"lines","hovertemplate":"%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>","name":"Web","marker":{"color":"rgba(141,160,203,1)","line":{"color":"rgba(141,160,203,1)"}},"textfont":{"color":"rgba(141,160,203,1)"},"error_y":{"color":"rgba(141,160,203,1)"},"error_x":{"color":"rgba(141,160,203,1)"},"line":{"color":"rgba(141,160,203,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="table-widget-panel">
+<div class="table-filter-grid">
+<div id="user_tbl_NA_089531_Year" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_089531_Year">Year</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_089531_Year">{
+  "items": {
+    "value": ["2020", "2021", "2024", "2025"],
+    "label": ["2020", "2021", "2024", "2025"]
+  },
+  "map": {
+    "2020": ["row_000001"],
+    "2021": ["row_000002"],
+    "2024": ["row_000003", "row_000004"],
+    "2025": ["row_000005"]
+  },
+  "group": ["user_tbl_NA_089531"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_089531_Submit.Source" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_089531_Submit.Source">Submit Source</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_089531_Submit.Source">{
+  "items": {
+    "value": ["Mobile", "Web"],
+    "label": ["Mobile", "Web"]
+  },
+  "map": {
+    "Mobile": ["row_000001", "row_000002", "row_000003", "row_000005"],
+    "Web": ["row_000004"]
+  },
+  "group": ["user_tbl_NA_089531"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_089531_Records" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_089531_Records">Records</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_089531_Records">{
+  "items": {
+    "value": ["1", "6", "67", "71"],
+    "label": ["1", "6", "67", "71"]
+  },
+  "map": {
+    "1": ["row_000001", "row_000002"],
+    "6": ["row_000004"],
+    "67": ["row_000003"],
+    "71": ["row_000005"]
+  },
+  "group": ["user_tbl_NA_089531"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_089531_Checklists" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_089531_Checklists">Checklists</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_089531_Checklists">{
+  "items": {
+    "value": ["1", "19", "30", "6"],
+    "label": ["1", "19", "30", "6"]
+  },
+  "map": {
+    "1": ["row_000001", "row_000002"],
+    "19": ["row_000005"],
+    "30": ["row_000003"],
+    "6": ["row_000004"]
+  },
+  "group": ["user_tbl_NA_089531"]
+}</script>
+</div>
+</div>
+</div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-b717fa69d654b3eb8fd4" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-b717fa69d654b3eb8fd4">{"x":{"crosstalkOptions":{"key":["row_000001","row_000002","row_000003","row_000004","row_000005"],"group":"user_tbl_NA_089531"},"filter":"none","vertical":false,"caption":"<caption>Submission Source Details<\/caption>","data":[[2020,2021,2024,2024,2025],["Mobile","Mobile","Mobile","Web","Mobile"],["1","1","67","6","71"],["1","1","30","6","19"],["1","1","46","6","51"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Year<\/th>\n      <th>Submit Source<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n      <th>Species<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":8,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"className":"dt-right","targets":0},{"name":"Year","targets":0},{"name":"Submit Source","targets":1},{"name":"Records","targets":2},{"name":"Checklists","targets":3},{"name":"Species","targets":4}],"order":[],"orderClasses":false,"lengthMenu":[8,10,25,50,100]},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="top-species" class="level2">
+<h2 class="anchored" data-anchor-id="top-species">Top Species</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This chart and table highlight the species you reported most often in the target year, making it easy to spot the dominant butterflies in your season.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-770112e2fff77217368d" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-770112e2fff77217368d">{"x":{"data":[{"orientation":"h","width":[0.89999999999999858,0.89999999999999858,0.89999999999999858,0.89999999999999858,0.89999999999999858,0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.89999999999999947],"base":[0,0,0,0,0,0,0,0,0,0,0,0,0],"x":[5,3,3,3,3,2,2,2,2,2,2,2,2],"y":["Lamplight Actinote (<em>Altinote ozomene<\/em>)","Monarch (<em>Danaus plexippus<\/em>)","Montane Longwing (<em>Heliconius clysonymus<\/em>)","Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)","Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)","Adelpha corcyra (<em>Adelpha corcyra<\/em>)","Brazilian Lady (<em>Vanessa braziliensis<\/em>)","Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)","Lymanopoda labda (<em>Lymanopoda labda<\/em>)","Orange-barred Sulphur (<em>Phoebis philea<\/em>)","Orange-disked Actinote (<em>Altinote stratonice<\/em>)","Ryphea Leafwing (<em>Fountainea ryphea<\/em>)","White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)"],"text":["reorder(species_label, records): Lamplight Actinote (<em>Altinote ozomene<\/em>)<br />records: 5","reorder(species_label, records): Monarch (<em>Danaus plexippus<\/em>)<br />records: 3","reorder(species_label, records): Montane Longwing (<em>Heliconius clysonymus<\/em>)<br />records: 3","reorder(species_label, records): Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)<br />records: 3","reorder(species_label, records): Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)<br />records: 3","reorder(species_label, records): Adelpha corcyra (<em>Adelpha corcyra<\/em>)<br />records: 2","reorder(species_label, records): Brazilian Lady (<em>Vanessa braziliensis<\/em>)<br />records: 2","reorder(species_label, records): Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)<br />records: 2","reorder(species_label, records): Lymanopoda labda (<em>Lymanopoda labda<\/em>)<br />records: 2","reorder(species_label, records): Orange-barred Sulphur (<em>Phoebis philea<\/em>)<br />records: 2","reorder(species_label, records): Orange-disked Actinote (<em>Altinote stratonice<\/em>)<br />records: 2","reorder(species_label, records): Ryphea Leafwing (<em>Fountainea ryphea<\/em>)<br />records: 2","reorder(species_label, records): White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)<br />records: 2"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(201,149,24,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":166,"r":60,"b":72,"l":60},"plot_bgcolor":"rgba(235,235,235,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Top Species","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":true,"range":[-0.25,5.25],"tickmode":"auto","ticktext":["0","1","2","3","4","5"],"tickvals":[0,1,2,3,4,5],"categoryorder":"array","categoryarray":["0","1","2","3","4","5"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Records","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"category","autorange":true,"range":[0.40000000000000002,13.6],"tickmode":"auto","ticktext":["Adelpha corcyra (<em>Adelpha corcyra<\/em>)","Brazilian Lady (<em>Vanessa braziliensis<\/em>)","Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)","Lymanopoda labda (<em>Lymanopoda labda<\/em>)","Orange-barred Sulphur (<em>Phoebis philea<\/em>)","Orange-disked Actinote (<em>Altinote stratonice<\/em>)","Ryphea Leafwing (<em>Fountainea ryphea<\/em>)","White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)","Monarch (<em>Danaus plexippus<\/em>)","Montane Longwing (<em>Heliconius clysonymus<\/em>)","Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)","Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)","Lamplight Actinote (<em>Altinote ozomene<\/em>)"],"tickvals":[1,2,3,4,5,6,7,8,9,10,11,12,13],"categoryorder":"array","categoryarray":["Adelpha corcyra (<em>Adelpha corcyra<\/em>)","Brazilian Lady (<em>Vanessa braziliensis<\/em>)","Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)","Lymanopoda labda (<em>Lymanopoda labda<\/em>)","Orange-barred Sulphur (<em>Phoebis philea<\/em>)","Orange-disked Actinote (<em>Altinote stratonice<\/em>)","Ryphea Leafwing (<em>Fountainea ryphea<\/em>)","White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)","Monarch (<em>Danaus plexippus<\/em>)","Montane Longwing (<em>Heliconius clysonymus<\/em>)","Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)","Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)","Lamplight Actinote (<em>Altinote ozomene<\/em>)"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","barmode":"relative","height":920,"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}]},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"source":"A","attrs":{"f2f13497f858":{"x":{},"y":{},"type":"bar"}},"cur_data":"f2f13497f858","visdat":{"f2f13497f858":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="table-widget-panel">
+<div class="table-filter-grid">
+<div id="user_tbl_NA_593190_Species.Display" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_593190_Species.Display">Species Display</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_593190_Species.Display">{
+  "items": {
+    "value": ["Adelpha corcyra (<em>Adelpha corcyra<\/em>)", "Brazilian Lady (<em>Vanessa braziliensis<\/em>)", "Lamplight Actinote (<em>Altinote ozomene<\/em>)", "Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)", "Lymanopoda labda (<em>Lymanopoda labda<\/em>)", "Monarch (<em>Danaus plexippus<\/em>)", "Montane Longwing (<em>Heliconius clysonymus<\/em>)", "Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)", "Orange-barred Sulphur (<em>Phoebis philea<\/em>)", "Orange-disked Actinote (<em>Altinote stratonice<\/em>)", "Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)", "Ryphea Leafwing (<em>Fountainea ryphea<\/em>)", "White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)"],
+    "label": ["Adelpha corcyra (<em>Adelpha corcyra<\/em>)", "Brazilian Lady (<em>Vanessa braziliensis<\/em>)", "Lamplight Actinote (<em>Altinote ozomene<\/em>)", "Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)", "Lymanopoda labda (<em>Lymanopoda labda<\/em>)", "Monarch (<em>Danaus plexippus<\/em>)", "Montane Longwing (<em>Heliconius clysonymus<\/em>)", "Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)", "Orange-barred Sulphur (<em>Phoebis philea<\/em>)", "Orange-disked Actinote (<em>Altinote stratonice<\/em>)", "Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)", "Ryphea Leafwing (<em>Fountainea ryphea<\/em>)", "White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)"]
+  },
+  "map": {
+    "Adelpha corcyra (<em>Adelpha corcyra<\/em>)": ["row_000006"],
+    "Brazilian Lady (<em>Vanessa braziliensis<\/em>)": ["row_000007"],
+    "Lamplight Actinote (<em>Altinote ozomene<\/em>)": ["row_000001"],
+    "Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)": ["row_000008"],
+    "Lymanopoda labda (<em>Lymanopoda labda<\/em>)": ["row_000009"],
+    "Monarch (<em>Danaus plexippus<\/em>)": ["row_000002"],
+    "Montane Longwing (<em>Heliconius clysonymus<\/em>)": ["row_000003"],
+    "Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)": ["row_000004"],
+    "Orange-barred Sulphur (<em>Phoebis philea<\/em>)": ["row_000010"],
+    "Orange-disked Actinote (<em>Altinote stratonice<\/em>)": ["row_000011"],
+    "Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)": ["row_000005"],
+    "Ryphea Leafwing (<em>Fountainea ryphea<\/em>)": ["row_000012"],
+    "White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)": ["row_000013"]
+  },
+  "group": ["user_tbl_NA_593190"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_593190_Records" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_593190_Records">Records</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_593190_Records">{
+  "items": {
+    "value": ["2", "3", "5"],
+    "label": ["2", "3", "5"]
+  },
+  "map": {
+    "2": ["row_000006", "row_000007", "row_000008", "row_000009", "row_000010", "row_000011", "row_000012", "row_000013"],
+    "3": ["row_000002", "row_000003", "row_000004", "row_000005"],
+    "5": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_593190"]
+}</script>
+</div>
+</div>
+</div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-cac38fd1710542f177c6" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-cac38fd1710542f177c6">{"x":{"crosstalkOptions":{"key":["row_000001","row_000002","row_000003","row_000004","row_000005","row_000006","row_000007","row_000008","row_000009","row_000010","row_000011","row_000012","row_000013"],"group":"user_tbl_NA_593190"},"filter":"none","vertical":false,"caption":"<caption>Top Species List<\/caption>","data":[["juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01","juliasaenz01"],["5","3","3","3","3","2","2","2","2","2","2","2","2"],["Lamplight Actinote (<em>Altinote ozomene<\/em>)","Monarch (<em>Danaus plexippus<\/em>)","Montane Longwing (<em>Heliconius clysonymus<\/em>)","Morpho sulkowskyi (<em>Morpho sulkowskyi<\/em>)","Pedaliodes peucestas (<em>Pedaliodes peucestas<\/em>)","Adelpha corcyra (<em>Adelpha corcyra<\/em>)","Brazilian Lady (<em>Vanessa braziliensis<\/em>)","Lasiophila zapatoza (<em>Lasiophila zapatoza<\/em>)","Lymanopoda labda (<em>Lymanopoda labda<\/em>)","Orange-barred Sulphur (<em>Phoebis philea<\/em>)","Orange-disked Actinote (<em>Altinote stratonice<\/em>)","Ryphea Leafwing (<em>Fountainea ryphea<\/em>)","White-banded Mountain Satyr (<em>Lymanopoda albocincta<\/em>)"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Records<\/th>\n      <th>Species Display<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Records","targets":1},{"name":"Species Display","targets":2}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="top-places" class="level2">
+<h2 class="anchored" data-anchor-id="top-places">Top Places</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This section ranks the countries and provinces or states where you found butterflies most often in the target year, showing how concentrated or dispersed your butterflying effort was after geographic validation and override.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-ea51fc3c6f8d3b7b60a1" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-ea51fc3c6f8d3b7b60a1">{"x":{"data":[{"orientation":"h","width":[0.90000000000000013,0.89999999999999991],"base":[0,0],"x":[70,1],"y":["Colombia / Antioquia","Mexico / Jalisco"],"text":["reorder(paste(Country, `Province/State`, sep = \" / \"), records): Colombia / Antioquia<br />records: 70","reorder(paste(Country, `Province/State`, sep = \" / \"), records): Mexico / Jalisco<br />records:  1"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(123,178,12,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":166,"r":60,"b":72,"l":60},"plot_bgcolor":"rgba(235,235,235,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Top Locations","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":true,"range":[-3.5,73.5],"tickmode":"auto","ticktext":["0","20","40","60"],"tickvals":[0,20,40,60],"categoryorder":"array","categoryarray":["0","20","40","60"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Records","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"category","autorange":true,"range":[0.40000000000000002,2.6000000000000001],"tickmode":"auto","ticktext":["Mexico / Jalisco","Colombia / Antioquia"],"tickvals":[1,2],"categoryorder":"array","categoryarray":["Mexico / Jalisco","Colombia / Antioquia"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","barmode":"relative","height":920,"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}]},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"source":"A","attrs":{"f2f15c902e32":{"x":{},"y":{},"type":"bar"}},"cur_data":"f2f15c902e32","visdat":{"f2f15c902e32":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="table-widget-panel">
+<div class="table-filter-grid">
+<div id="user_tbl_NA_596108_Country" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_596108_Country">Country</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_596108_Country">{
+  "items": {
+    "value": ["Colombia", "Mexico"],
+    "label": ["Colombia", "Mexico"]
+  },
+  "map": {
+    "Colombia": ["row_000001"],
+    "Mexico": ["row_000002"]
+  },
+  "group": ["user_tbl_NA_596108"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_596108_Province...State" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_596108_Province...State">Province / State</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_596108_Province...State">{
+  "items": {
+    "value": ["Antioquia", "Jalisco"],
+    "label": ["Antioquia", "Jalisco"]
+  },
+  "map": {
+    "Antioquia": ["row_000001"],
+    "Jalisco": ["row_000002"]
+  },
+  "group": ["user_tbl_NA_596108"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_596108_Records" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_596108_Records">Records</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_596108_Records">{
+  "items": {
+    "value": ["1", "70"],
+    "label": ["1", "70"]
+  },
+  "map": {
+    "1": ["row_000002"],
+    "70": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_596108"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_596108_Species" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_596108_Species">Species</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_596108_Species">{
+  "items": {
+    "value": ["1", "50"],
+    "label": ["1", "50"]
+  },
+  "map": {
+    "1": ["row_000002"],
+    "50": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_596108"]
+}</script>
+</div>
+</div>
+</div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-b52b22d27a31102325a1" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-b52b22d27a31102325a1">{"x":{"crosstalkOptions":{"key":["row_000001","row_000002"],"group":"user_tbl_NA_596108"},"filter":"none","vertical":false,"caption":"<caption>Location Mix<\/caption>","data":[["juliasaenz01","juliasaenz01"],["Colombia","Mexico"],["Antioquia","Jalisco"],["70","1"],["50","1"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Country<\/th>\n      <th>Province / State<\/th>\n      <th>Records<\/th>\n      <th>Species<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Country","targets":1},{"name":"Province / State","targets":2},{"name":"Records","targets":3},{"name":"Species","targets":4}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="protocol-mix" class="level2">
+<h2 class="anchored" data-anchor-id="protocol-mix">Protocol Mix</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This table summarizes the survey protocols behind your records, which helps interpret whether your season leaned more toward structured checklists, incidental observations, or other workflows.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="table-widget-panel">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-10faa8216f37cecf8594" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-10faa8216f37cecf8594">{"x":{"crosstalkOptions":{"key":"row_000001","group":"user_tbl_NA_679552"},"filter":"none","vertical":false,"caption":"<caption>Protocol Mix<\/caption>","data":[["juliasaenz01"],["Incidental Observation(s)"],["71"],["19"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Sampling Protocol<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Sampling Protocol","targets":1},{"name":"Records","targets":2},{"name":"Checklists","targets":3}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

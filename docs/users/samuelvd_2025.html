@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>eButterfly User Report</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="user_report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="user_report_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="user_report_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="user_report_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="user_report_files/libs/quarto-html/popper.min.js"></script>
+<script src="user_report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="user_report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="user_report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="user_report_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="user_report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="user_report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="user_report_files/libs/bootstrap/bootstrap-82a8e0681529fff444bbc39736ff6b3a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="user_report_files/libs/strftime-0.9.2/strftime-min.js"></script>
+<link href="user_report_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="user_report_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<link href="user_report_files/libs/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="user_report_files/libs/datatables-binding-0.34.0/datatables.js"></script>
+<script src="user_report_files/libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<link href="user_report_files/libs/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="user_report_files/libs/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="user_report_files/libs/dt-core-1.13.6/js/jquery.dataTables.min.js"></script>
+<link href="user_report_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="user_report_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<script src="user_report_files/libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="user_report_files/libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="user_report_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="user_report_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<link href="user_report_files/libs/selectize-0.12.4/css/selectize.bootstrap3.css" rel="stylesheet">
+<script src="user_report_files/libs/selectize-0.12.4/js/selectize.min.js"></script>
+<script src="user_report_files/libs/ionrangeslider-javascript-2.3.1/js/ion.rangeSlider.min.js"></script>
+<link href="user_report_files/libs/ionrangeslider-css-2.3.1/css/ion.rangeSlider.css" rel="stylesheet">
+<link href="user_report_files/libs/leaflet-1.3.1/leaflet.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-1.3.1/leaflet.js"></script>
+<link href="user_report_files/libs/leafletfix-1.0.0/leafletfix.css" rel="stylesheet">
+<script src="user_report_files/libs/proj4-2.6.2/proj4.min.js"></script>
+<script src="user_report_files/libs/Proj4Leaflet-1.0.1/proj4leaflet.js"></script>
+<link href="user_report_files/libs/rstudio_leaflet-1.3.1/rstudio_leaflet.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-binding-2.2.3/leaflet.js"></script>
+<link href="user_report_files/libs/leaflet-easybutton-1.3.1/easy-button.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-easybutton-1.3.1/easy-button.js"></script>
+<script src="user_report_files/libs/leaflet-easybutton-1.3.1/EasyButton-binding.js"></script>
+<link href="user_report_files/libs/leaflet-locationfilter2-0.1.1/locationfilter.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-locationfilter2-0.1.1/locationfilter.js"></script>
+<script src="user_report_files/libs/leaflet-locationfilter2-0.1.1/locationfilter-bindings.js"></script>
+<link href="user_report_files/libs/ionicons-2.0.1/ionicons.min.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-providers-3.0.0/leaflet-providers.js"></script>
+<script src="user_report_files/libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script>
+<link href="user_report_files/libs/leaflet-markercluster-1.0.5/MarkerCluster.css" rel="stylesheet">
+<link href="user_report_files/libs/leaflet-markercluster-1.0.5/MarkerCluster.Default.css" rel="stylesheet">
+<script src="user_report_files/libs/leaflet-markercluster-1.0.5/leaflet.markercluster.js"></script>
+<script src="user_report_files/libs/leaflet-markercluster-1.0.5/leaflet.markercluster.freezable.js"></script>
+<script src="user_report_files/libs/leaflet-markercluster-1.0.5/leaflet.markercluster.layersupport.js"></script>
+
+
+<link rel="stylesheet" href="report_theme.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+</div>
+<main class="content column-page-left" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">eButterfly User Report</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="cell-output-display">
+<script>(function() {
+      var body = document.body;
+      var debounce = function(fn, wait) {
+        var timeoutId = null;
+        return function() {
+          var args = arguments;
+          var ctx = this;
+          clearTimeout(timeoutId);
+          timeoutId = setTimeout(function() { fn.apply(ctx, args); }, wait || 120);
+        };
+      };
+      var squareUpPlots = function() {
+        if (!window.Plotly || typeof window.Plotly.relayout !== 'function') {
+          return;
+        }
+        var plots = document.querySelectorAll('.js-plotly-plot');
+        plots.forEach(function(plot) {
+          var container = plot.closest('.plotly.html-widget') || plot;
+          var width = container.clientWidth || plot.clientWidth;
+          if (!width || width < 240) {
+            return;
+          }
+          var isGeo = !!(plot.layout && plot.layout.geo);
+          var target = Math.round(width * (isGeo ? 0.98 : 0.96));
+          var minHeight = isGeo ? 820 : 760;
+          var maxHeight = isGeo ? 2200 : 1700;
+          target = Math.max(minHeight, Math.min(maxHeight, target));
+          container.style.height = target + 'px';
+          container.style.minHeight = target + 'px';
+          plot.style.height = target + 'px';
+          var current = plot.layout && plot.layout.height ? Number(plot.layout.height) : NaN;
+          if (!isFinite(current) || Math.abs(current - target) > 16) {
+            window.Plotly.relayout(plot, {height: target});
+          }
+          if (window.Plotly.Plots && typeof window.Plotly.Plots.resize === 'function') {
+            window.Plotly.Plots.resize(plot);
+          }
+        });
+      };
+      var scheduleSquareUpPlots = debounce(squareUpPlots, 150);
+      var tagVisualCells = function() {
+        var cells = document.querySelectorAll('main.content section.level2 > .cell, main.content section.level2 > .cell-output-display');
+        cells.forEach(function(cell) {
+          cell.classList.remove('eb-cell-half', 'eb-cell-full');
+          var hasPlot = !!cell.querySelector('.plotly.html-widget, .leaflet.html-widget');
+          var hasFull = !!cell.querySelector('.dataTables_wrapper, table.dataTable, .table-widget-panel');
+          var section = cell.closest('section.level2');
+          var sectionPlotCount = section ? section.querySelectorAll('.plotly.html-widget, .leaflet.html-widget').length : 0;
+          if (hasFull && !hasPlot) {
+            cell.classList.add('eb-cell-full');
+          } else if (hasPlot && sectionPlotCount <= 1) {
+            cell.classList.add('eb-cell-full');
+          } else if (hasPlot) {
+            cell.classList.add('eb-cell-half');
+          }
+        });
+      };
+      var selectizeFromControl = function(control) {
+        if (!control) {
+          return null;
+        }
+        if (control.selectize) {
+          return control.selectize;
+        }
+        var select = control.querySelector('select');
+        if (select && select.selectize) {
+          return select.selectize;
+        }
+        var prev = control.previousElementSibling;
+        if (
+          prev &&
+          prev.tagName &&
+          prev.tagName.toLowerCase() === 'select' &&
+          prev.selectize
+        ) {
+          return prev.selectize;
+        }
+        var input = control.querySelector('.selectize-input input');
+        if (input && input.id) {
+          var maybeSelectId = input.id.replace(/-selectized$/, '');
+          if (maybeSelectId !== input.id) {
+            var selectById = document.getElementById(maybeSelectId);
+            if (selectById && selectById.selectize) {
+              return selectById.selectize;
+            }
+          }
+        }
+        var scope = control.closest('.crosstalk-input') || control.parentElement;
+        if (scope) {
+          var scopedSelect = scope.querySelector('select.selectized') || scope.querySelector('select');
+          if (scopedSelect && scopedSelect.selectize) {
+            return scopedSelect.selectize;
+          }
+        }
+        return null;
+      };
+      var syncSelectizeState = function() {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (selectize && selectize.isOpen) {
+            ctrl.classList.add('dropdown-active');
+          } else {
+            ctrl.classList.remove('dropdown-active');
+          }
+        });
+      };
+      var closeOtherSelectize = function(activeSelectize) {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (selectize && selectize !== activeSelectize) {
+            selectize.close();
+          }
+        });
+      };
+      var toggleSelectizeState = function(selectize) {
+        if (!selectize) {
+          return;
+        }
+        if (selectize.isOpen) {
+          selectize.close();
+          if (typeof selectize.blur === 'function') {
+            selectize.blur();
+          }
+        } else {
+          closeOtherSelectize(selectize);
+          selectize.focus();
+          selectize.open();
+        }
+        syncSelectizeState();
+      };
+      var ensureSelectizeToggleButton = function(ctrl, selectize) {
+        if (!ctrl || !selectize) {
+          return;
+        }
+        var inputWrap = ctrl.querySelector('.selectize-input');
+        if (!inputWrap) {
+          return;
+        }
+        var button = inputWrap.querySelector('.eb-selectize-toggle');
+        if (!button) {
+          button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'eb-selectize-toggle';
+          button.setAttribute('aria-label', 'Toggle options');
+          button.innerHTML = '▾';
+          inputWrap.appendChild(button);
+        }
+        if (!button.__ebToggleBound) {
+          var handler = function(ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (typeof ev.stopImmediatePropagation === 'function') {
+              ev.stopImmediatePropagation();
+            }
+            toggleSelectizeState(selectize);
+          };
+          button.addEventListener('click', handler, false);
+          button.__ebToggleBound = true;
+        }
+      };
+      var configureSelectizeControls = function() {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (!selectize || selectize.__ebConfigured) {
+            return;
+          }
+          if (selectize.settings) {
+            selectize.settings.closeAfterSelect = true;
+            selectize.settings.openOnFocus = true;
+          }
+          ensureSelectizeToggleButton(ctrl, selectize);
+          selectize.on('dropdown_open', function() {
+            closeOtherSelectize(selectize);
+            syncSelectizeState();
+          });
+          selectize.on('dropdown_close', syncSelectizeState);
+          selectize.on('item_add', function() {
+            window.setTimeout(function() {
+              selectize.close();
+              syncSelectizeState();
+            }, 0);
+          });
+          selectize.on('change', function() {
+            window.setTimeout(function() {
+              selectize.close();
+              syncSelectizeState();
+            }, 0);
+          });
+          selectize.on('blur', function() {
+            window.setTimeout(function() {
+              selectize.close();
+              syncSelectizeState();
+            }, 0);
+          });
+          selectize.__ebConfigured = true;
+        });
+        tagVisualCells();
+      };
+      var closeAllSelectize = function() {
+        var controls = document.querySelectorAll('.selectize-control');
+        controls.forEach(function(ctrl) {
+          var selectize = selectizeFromControl(ctrl);
+          if (selectize) {
+            selectize.close();
+            if (typeof selectize.blur === 'function') {
+              selectize.blur();
+            }
+          }
+        });
+        syncSelectizeState();
+      };
+      document.addEventListener('keydown', function(ev) {
+        if (ev.key === 'Escape') {
+          closeAllSelectize();
+        }
+      });
+      document.addEventListener('click', function(ev) {
+        if (!ev.target.closest('.selectize-control') && !ev.target.closest('.selectize-dropdown')) {
+          closeAllSelectize();
+        }
+      }, true);
+      document.addEventListener('click', syncSelectizeState, true);
+      document.addEventListener('change', function(ev) {
+        if (ev.target && ev.target.closest('.selectize-control, .selectize-dropdown, .crosstalk-input')) {
+          window.setTimeout(function() {
+            closeAllSelectize();
+          }, 0);
+        }
+      }, true);
+      var selectizeObserver = new MutationObserver(function() {
+        configureSelectizeControls();
+        syncSelectizeState();
+      });
+      if (document.body) {
+        selectizeObserver.observe(document.body, { childList: true, subtree: true });
+      }
+      body.classList.add('eb-booting');
+      configureSelectizeControls();
+      tagVisualCells();
+      window.addEventListener('resize', scheduleSquareUpPlots);
+      window.setTimeout(squareUpPlots, 240);
+      window.setTimeout(syncSelectizeState, 320);
+      window.setTimeout(configureSelectizeControls, 450);
+      window.setTimeout(tagVisualCells, 520);
+      window.setTimeout(function() {
+        closeAllSelectize();
+      }, 900);
+      window.setTimeout(function() {
+        body.classList.remove('eb-booting');
+        body.classList.add('eb-ready');
+      }, 980);
+    })();</script>
+</div>
+</div>
+<section id="observer" class="level2">
+<h2 class="anchored" data-anchor-id="observer">Observer</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="hero-card">
+<div class="hero-title">samuelvd</div>
+<div class="hero-subtitle">Personal performance summary for 2025</div>
+</div>
+</div>
+</div>
+</section>
+<section id="interactive-controls" class="level2">
+<h2 class="anchored" data-anchor-id="interactive-controls">Interactive Controls</h2>
+<ul>
+<li>Click legend labels to show/hide series.</li>
+<li>Drag to zoom and double-click to reset.</li>
+<li>Use <code>Linear Y</code> / <code>Log Y</code> buttons above each chart.</li>
+<li>Use the modebar draw tools to annotate and explore.</li>
+<li>Use the filter panels to customize maps and leaderboard tables.</li>
+</ul>
+</section>
+<section id="year-snapshot-2025" class="level2">
+<h2 class="anchored" data-anchor-id="year-snapshot-2025">Year Snapshot (2025)</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This summary combines your core activity counts for the target year with your standing against other observers, so you can quickly see how your effort and diversity compare with the wider community.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="table-widget-panel">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-bf0807e581d951fb4c3a" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-bf0807e581d951fb4c3a">{"x":{"crosstalkOptions":{"key":"row_000001","group":"user_tbl_NA_079145"},"filter":"none","vertical":false,"caption":"<caption>Performance Summary<\/caption>","data":[["samuelvd"],["5"],["5"],["5"],["5"],["2"],[382],[367],["48.2%"],["50.6%"],["68.4%"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n      <th>Species<\/th>\n      <th>Individuals<\/th>\n      <th>Photos<\/th>\n      <th>Records Rank<\/th>\n      <th>Species Rank<\/th>\n      <th>Records Percentile<\/th>\n      <th>Species Percentile<\/th>\n      <th>Checklists Percentile<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":5,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"className":"dt-right","targets":[6,7]},{"name":"Observer","targets":0},{"name":"Records","targets":1},{"name":"Checklists","targets":2},{"name":"Species","targets":3},{"name":"Individuals","targets":4},{"name":"Photos","targets":5},{"name":"Records Rank","targets":6},{"name":"Species Rank","targets":7},{"name":"Records Percentile","targets":8},{"name":"Species Percentile","targets":9},{"name":"Checklists Percentile","targets":10}],"order":[],"orderClasses":false,"lengthMenu":[5,10,25,50,100]},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="personal-trend-all-years" class="level2">
+<h2 class="anchored" data-anchor-id="personal-trend-all-years">Personal Trend (All Years)</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This chart tracks your yearly record volume across the full eButterfly period so you can see long-term growth, major jumps, and quieter years in context.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-f0c41d00739e055b1559" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-f0c41d00739e055b1559">{"x":{"visdat":{"11e054669d02d":["function () ","plotlyVisDat"]},"cur_data":"11e054669d02d","attrs":{"11e054669d02d":{"x":{},"y":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter","mode":"lines","line":{"color":"#5f8d09","width":2.2000000000000002},"marker":{"color":"#5f8d09","size":7},"hovertemplate":"%{x|%Y}<br>Records: %{y:,}<extra><\/extra>","inherit":true}},"layout":{"height":820,"margin":{"b":72,"l":60,"t":166,"r":60},"title":"Yearly Records","xaxis":{"domain":[0,1],"automargin":true,"title":"Year","type":"date","tickformat":"%Y","dtick":"M12","rangeslider":{"visible":true}},"yaxis":{"domain":[0,1],"automargin":true,"title":"Records","separatethousands":true},"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}],"legend":{"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"data":[{"x":["2024-01-01","2025-01-01"],"y":[79,5],"type":"scatter","mode":"lines+markers","line":{"color":"#5f8d09","width":2.2000000000000002},"marker":{"color":"#5f8d09","size":7,"line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{x|%Y}<br>Records: %{y:,}<extra><\/extra>","%{x|%Y}<br>Records: %{y:,}<extra><\/extra>"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="monthly-activity" class="level2">
+<h2 class="anchored" data-anchor-id="monthly-activity">Monthly Activity</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This plot compares your butterfly activity through the target year against the broader community baseline, showing when your flight season peaked earlier, later, or more intensely than the wider eButterfly network.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-81b2f575964232b23ad4" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-81b2f575964232b23ad4">{"x":{"visdat":{"11e0557ac71e6":["function () ","plotlyVisDat"]},"cur_data":"11e0557ac71e6","attrs":{"11e0557ac71e6":{"x":["May","Jul","Sep"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[3,1,1],"type":"bar","name":"samuelvd records","marker":{"color":"#7bb20c"},"hovertemplate":"%{x}<br>samuelvd records: %{y:,}<extra><\/extra>","inherit":true},"11e0557ac71e6.1":{"x":["May","Jul","Sep"],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"y":[4008.8571428571427,9933.2142857142862,4145.2142857142853],"type":"scatter","mode":"lines","name":"Community baseline","yaxis":"y2","line":{"color":"#24493b","width":2},"marker":{"color":"#24493b","size":7},"hovertemplate":"%{x}<br>Community baseline: %{y:,}<extra><\/extra>","inherit":true}},"layout":{"height":780,"margin":{"b":72,"l":60,"t":166,"r":60},"title":"Monthly Records vs Community Baseline","barmode":"group","yaxis":{"domain":[0,1],"automargin":true,"title":"samuelvd records","separatethousands":true},"yaxis2":{"title":"Baseline records","overlaying":"y","side":"right","separatethousands":true},"xaxis":{"domain":[0,1],"automargin":true,"categoryorder":"array","categoryarray":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"title":[],"type":"category"},"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear","yaxis2.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log","yaxis2.type":"log"}],"label":"Log Y"}]}],"legend":{"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"data":[{"x":["May","Jul","Sep"],"y":[3,1,1],"type":"bar","name":"samuelvd records","marker":{"color":"#7bb20c","line":{"color":"rgba(31,119,180,1)"}},"hovertemplate":["%{x}<br>samuelvd records: %{y:,}<extra><\/extra>","%{x}<br>samuelvd records: %{y:,}<extra><\/extra>","%{x}<br>samuelvd records: %{y:,}<extra><\/extra>"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["May","Jul","Sep"],"y":[4008.8571428571427,9933.2142857142862,4145.2142857142853],"type":"scatter","mode":"lines+markers","name":"Community baseline","yaxis":"y2","line":{"color":"#24493b","width":2},"marker":{"color":"#24493b","size":7,"line":{"color":"rgba(255,127,14,1)"}},"hovertemplate":["%{x}<br>Community baseline: %{y:,}<extra><\/extra>","%{x}<br>Community baseline: %{y:,}<extra><\/extra>","%{x}<br>Community baseline: %{y:,}<extra><\/extra>"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This table breaks the same seasonal activity down into exact monthly totals so you can inspect the numbers behind the chart.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="table-widget-panel">
+<div class="table-filter-grid">
+<div id="user_tbl_NA_507622_Month" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_507622_Month">Month</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_507622_Month">{
+  "items": {
+    "value": ["Jul", "May", "Sep"],
+    "label": ["Jul", "May", "Sep"]
+  },
+  "map": {
+    "Jul": ["row_000002"],
+    "May": ["row_000001"],
+    "Sep": ["row_000003"]
+  },
+  "group": ["user_tbl_NA_507622"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_507622_Records" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_507622_Records">Records</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_507622_Records">{
+  "items": {
+    "value": ["1", "3"],
+    "label": ["1", "3"]
+  },
+  "map": {
+    "1": ["row_000002", "row_000003"],
+    "3": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_507622"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_507622_Checklists" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_507622_Checklists">Checklists</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_507622_Checklists">{
+  "items": {
+    "value": ["1", "3"],
+    "label": ["1", "3"]
+  },
+  "map": {
+    "1": ["row_000002", "row_000003"],
+    "3": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_507622"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_507622_Species" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_507622_Species">Species</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_507622_Species">{
+  "items": {
+    "value": ["1", "3"],
+    "label": ["1", "3"]
+  },
+  "map": {
+    "1": ["row_000002", "row_000003"],
+    "3": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_507622"]
+}</script>
+</div>
+</div>
+</div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-7bdfec13379c576cdce7" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-7bdfec13379c576cdce7">{"x":{"crosstalkOptions":{"key":["row_000001","row_000002","row_000003"],"group":"user_tbl_NA_507622"},"filter":"none","vertical":false,"caption":"<caption>Monthly Breakdown<\/caption>","data":[["samuelvd","samuelvd","samuelvd"],["May","Jul","Sep"],["3","1","1"],["3","1","1"],["3","1","1"],["4,008.86","9,933.21","4,145.21"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Month<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n      <th>Species<\/th>\n      <th>Records Baseline<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":12,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Month","targets":1},{"name":"Records","targets":2},{"name":"Checklists","targets":3},{"name":"Species","targets":4},{"name":"Records Baseline","targets":5}],"order":[],"orderClasses":false,"lengthMenu":[10,12,25,50,100]},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="observation-map-explorer" class="level2">
+<h2 class="anchored" data-anchor-id="observation-map-explorer">Observation Map Explorer</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This explorer maps your georeferenced butterfly and skipper observations. Filter by date, geography, year, and species to see where your season unfolded, where particular taxa were encountered, and how your route shifted through the year.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="report-split">
+<div class="report-sidebar">
+<div class="filter-panel">
+<div class="form-group crosstalk-input crosstalk-input-slider js-range-slider" id="obs_map_date">
+<label class="control-label" for="obs_map_date">Date Range</label>
+<input data-skin="shiny" data-type="double" data-min="1717718400000" data-max="1757808000000" data-from="1717718400000" data-to="1757808000000" data-step="86400000" data-grid="true" data-grid-num="9.87234042553191" data-grid-snap="false" data-prettify-separator="," data-keyboard="true" data-keyboard-step="0.21551724137931" data-drag-interval="true" data-data-type="date" data-time-format="%F">
+<script type="application/json" data-for="obs_map_date">{
+  "values": ["2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-06-07", "2024-07-21", "2024-07-21", "2024-07-21", "2024-07-21", "2024-07-21", "2024-07-21", "2024-07-21", "2024-07-21", "2024-07-21", "2024-07-21", "2024-07-23", "2024-07-23", "2024-07-23", "2024-07-23", "2024-07-27", "2024-07-27", "2024-07-27", "2024-07-27", "2024-07-27", "2024-07-27", "2024-08-23", "2024-08-23", "2024-08-23", "2024-08-23", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-08-28", "2024-09-12", "2024-09-12", "2024-09-12", "2024-09-12", "2024-09-12", "2024-09-12", "2024-09-12", "2025-05-03", "2025-05-19", "2025-05-19", "2025-07-10", "2025-09-14"],
+  "keys": ["obs_000001", "obs_000002", "obs_000003", "obs_000004", "obs_000005", "obs_000006", "obs_000007", "obs_000008", "obs_000009", "obs_000010", "obs_000011", "obs_000012", "obs_000013", "obs_000014", "obs_000015", "obs_000016", "obs_000017", "obs_000018", "obs_000019", "obs_000020", "obs_000021", "obs_000022", "obs_000023", "obs_000024", "obs_000025", "obs_000026", "obs_000027", "obs_000028", "obs_000029", "obs_000030", "obs_000031", "obs_000032", "obs_000033", "obs_000034", "obs_000035", "obs_000036", "obs_000037", "obs_000038", "obs_000039", "obs_000040", "obs_000041", "obs_000042", "obs_000043", "obs_000044", "obs_000045", "obs_000046", "obs_000047", "obs_000048", "obs_000049", "obs_000050", "obs_000051", "obs_000052", "obs_000053", "obs_000054", "obs_000055", "obs_000056", "obs_000057", "obs_000058", "obs_000059", "obs_000060", "obs_000061", "obs_000062", "obs_000063", "obs_000064", "obs_000065", "obs_000066", "obs_000067", "obs_000068", "obs_000069", "obs_000070", "obs_000071", "obs_000072", "obs_000073", "obs_000074", "obs_000075", "obs_000076", "obs_000077", "obs_000078", "obs_000079", "obs_000080", "obs_000081", "obs_000082", "obs_000083", "obs_000084"],
+  "group": ["user_obs_map"]
+}</script>
+</div>
+<div id="obs_map_year" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_year">Year</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_year">{
+  "items": {
+    "value": ["2024", "2025"],
+    "label": ["2024", "2025"]
+  },
+  "map": {
+    "2024": ["obs_000001", "obs_000002", "obs_000003", "obs_000004", "obs_000005", "obs_000006", "obs_000007", "obs_000008", "obs_000009", "obs_000010", "obs_000011", "obs_000012", "obs_000013", "obs_000014", "obs_000015", "obs_000016", "obs_000017", "obs_000018", "obs_000019", "obs_000020", "obs_000021", "obs_000022", "obs_000023", "obs_000024", "obs_000025", "obs_000026", "obs_000027", "obs_000028", "obs_000029", "obs_000030", "obs_000031", "obs_000032", "obs_000033", "obs_000034", "obs_000035", "obs_000036", "obs_000037", "obs_000038", "obs_000039", "obs_000040", "obs_000041", "obs_000042", "obs_000043", "obs_000044", "obs_000045", "obs_000046", "obs_000047", "obs_000048", "obs_000049", "obs_000050", "obs_000051", "obs_000052", "obs_000053", "obs_000054", "obs_000055", "obs_000056", "obs_000057", "obs_000058", "obs_000059", "obs_000060", "obs_000061", "obs_000062", "obs_000063", "obs_000064", "obs_000065", "obs_000066", "obs_000067", "obs_000068", "obs_000069", "obs_000070", "obs_000071", "obs_000072", "obs_000073", "obs_000074", "obs_000075", "obs_000076", "obs_000077", "obs_000078", "obs_000079"],
+    "2025": ["obs_000080", "obs_000081", "obs_000082", "obs_000083", "obs_000084"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+<div id="obs_map_country" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_country">Country</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_country">{
+  "items": {
+    "value": ["Panama"],
+    "label": ["Panama"]
+  },
+  "map": {
+    "Panama": ["obs_000001", "obs_000002", "obs_000003", "obs_000004", "obs_000005", "obs_000006", "obs_000007", "obs_000008", "obs_000009", "obs_000010", "obs_000011", "obs_000012", "obs_000013", "obs_000014", "obs_000015", "obs_000016", "obs_000017", "obs_000018", "obs_000019", "obs_000020", "obs_000021", "obs_000022", "obs_000023", "obs_000024", "obs_000025", "obs_000026", "obs_000027", "obs_000028", "obs_000029", "obs_000030", "obs_000031", "obs_000032", "obs_000033", "obs_000034", "obs_000035", "obs_000036", "obs_000037", "obs_000038", "obs_000039", "obs_000040", "obs_000041", "obs_000042", "obs_000043", "obs_000044", "obs_000045", "obs_000046", "obs_000047", "obs_000048", "obs_000049", "obs_000050", "obs_000051", "obs_000052", "obs_000053", "obs_000054", "obs_000055", "obs_000056", "obs_000057", "obs_000058", "obs_000059", "obs_000060", "obs_000061", "obs_000062", "obs_000063", "obs_000064", "obs_000065", "obs_000066", "obs_000067", "obs_000068", "obs_000069", "obs_000070", "obs_000071", "obs_000072", "obs_000073", "obs_000074", "obs_000075", "obs_000076", "obs_000077", "obs_000078", "obs_000079", "obs_000080", "obs_000081", "obs_000082", "obs_000083", "obs_000084"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+<div id="obs_map_admin" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_admin">Province / State</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_admin">{
+  "items": {
+    "value": ["Coclé", "Panama"],
+    "label": ["Coclé", "Panama"]
+  },
+  "map": {
+    "Coclé": ["obs_000001", "obs_000002", "obs_000003", "obs_000004", "obs_000005", "obs_000006", "obs_000007", "obs_000008", "obs_000009", "obs_000010", "obs_000011", "obs_000012", "obs_000013", "obs_000014", "obs_000015", "obs_000016", "obs_000017", "obs_000018", "obs_000019", "obs_000020", "obs_000021", "obs_000022", "obs_000023", "obs_000024", "obs_000025", "obs_000026", "obs_000027", "obs_000073", "obs_000074", "obs_000075", "obs_000076", "obs_000077", "obs_000078", "obs_000079", "obs_000081", "obs_000082"],
+    "Panama": ["obs_000028", "obs_000029", "obs_000030", "obs_000031", "obs_000032", "obs_000033", "obs_000034", "obs_000035", "obs_000036", "obs_000037", "obs_000038", "obs_000039", "obs_000040", "obs_000041", "obs_000042", "obs_000043", "obs_000044", "obs_000045", "obs_000046", "obs_000047", "obs_000048", "obs_000049", "obs_000050", "obs_000051", "obs_000052", "obs_000053", "obs_000054", "obs_000055", "obs_000056", "obs_000057", "obs_000058", "obs_000059", "obs_000060", "obs_000061", "obs_000062", "obs_000063", "obs_000064", "obs_000065", "obs_000066", "obs_000067", "obs_000068", "obs_000069", "obs_000070", "obs_000071", "obs_000072", "obs_000080", "obs_000083", "obs_000084"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+<div id="obs_map_species" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="obs_map_species">Species</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="obs_map_species">{
+  "items": {
+    "value": ["Anchises Cattleheart (<em>Parides anchises<\/em>)", "Apricot Sulphur (<em>Phoebis argante<\/em>)", "Banded Peacock (<em>Anartia fatima<\/em>)", "Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)", "Blurry-striped Longtail (<em>Chioides catillus<\/em>)", "Brown Longtail (<em>Urbanus procne<\/em>)", "Cattleheart (<em>Parides eurimedes<\/em>)", "Confusa Tigerwing (<em>Methona confusa<\/em>)", "Crimson Patch (<em>Chlosyne janais<\/em>)", "Dimorphic Skipper (<em>Hyalothyrus neleus<\/em>)", "Doris Longwing (<em>Heliconius doris<\/em>)", "Dusky-blue Groundstreak (<em>Calycopis isobeon<\/em>)", "Eastern Tailed-Blue (<em>Cupido comyntas<\/em>)", "Erato Heliconian (<em>Heliconius erato<\/em>)", "Four-spot Sailor (<em>Dynamine postverta<\/em>)", "Fridericus Spreadwing (<em>Ouleus fridericus<\/em>)", "Ghost Yellow (<em>Abaeis albula<\/em>)", "Glassy-winged Skipper (<em>Xenophanes tryxus<\/em>)", "Glorious Blue-Skipper (<em>Paches loxus<\/em>)", "Gold-stained Satyr (<em>Cissia pseudoconfusa<\/em>)", "Golden-snouted Sootywing (<em>Staphylus vulgata<\/em>)", "Gray Cracker (<em>Hamadryas februa<\/em>)", "Great Southern White (<em>Ascia monuste<\/em>)", "Gulf Fritillary (<em>Dione vanillae<\/em>)", "Hecale Longwing (<em>Heliconius hecale<\/em>)", "Hermes Satyr (<em>Hermeuptychia hermes<\/em>)", "Hermeuptychia canthe (<em>Hermeuptychia canthe<\/em>)", "Hermodora Metalmark (<em>Detritivora hermodora<\/em>)", "Iphinassa Clearwing (<em>Ithomia iphianassa<\/em>)", "Julia (<em>Dryas iulia<\/em>)", "Long-tailed Metalmark (<em>Rhetus arcius<\/em>)", "Long-tailed Skipper (<em>Urbanus proteus<\/em>)", "Malachite (<em>Siproeta stelenes<\/em>)", "Malicious Skipper (<em>Synapte malitiosa<\/em>)", "Marius Hairstreak (<em>Rekoa marius<\/em>)", "Mazans Scallopwing (<em>Staphylus mazans<\/em>)", "Mexican Fritillary (<em>Euptoieta hegesia<\/em>)", "Mimosa Yellow (<em>Pyrisitia nise<\/em>)", "Mollina Satyr (<em>Euptychia mollina<\/em>)", "Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)", "Northern Tropical Buckeye (<em>Junonia zonalis<\/em>)", "Orange Banner (<em>Temenis laothoe<\/em>)", "Pale Mylon (<em>Mylon pelopidas<\/em>)", "Pale-banded Crescent (<em>Anthanassa tulcis<\/em>)", "Pasture Skipper (<em>Vehilius stictomenes<\/em>)", "Phoebis marcellina (<em>Phoebis marcellina<\/em>)", "Polydamas Swallowtail (<em>Battus polydamas<\/em>)", "Red Cracker (<em>Hamadryas amphinome<\/em>)", "Sara Longwing (<em>Heliconius sara<\/em>)", "Saturnus Skipper (<em>Callimormus saturnus<\/em>)", "Statira Sulphur (<em>Aphrissa statira<\/em>)", "Swamp Metalmark (<em>Calephelis muticum<\/em>)", "Tanna Longtail (<em>Urbanus tanna<\/em>)", "Teleus Longtail (<em>Urbanus teleus<\/em>)", "Thoas Swallowtail (<em>Papilio thoas<\/em>)", "Three-spotted Skipper (<em>Cymaenes tripunctus<\/em>)", "Trailside Skipper (<em>Anthoptus epictetus<\/em>)", "Veined White-Skipper (<em>Heliopetes arsalte<\/em>)", "Whirlabout (<em>Polites vibex<\/em>)", "White Peacock (<em>Anartia jatrophae<\/em>)", "White Satyr (<em>Pareuptychia ocirrhoe<\/em>)", "Zebra Longwing (<em>Heliconius charithonia<\/em>)"],
+    "label": ["Anchises Cattleheart (<em>Parides anchises<\/em>)", "Apricot Sulphur (<em>Phoebis argante<\/em>)", "Banded Peacock (<em>Anartia fatima<\/em>)", "Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)", "Blurry-striped Longtail (<em>Chioides catillus<\/em>)", "Brown Longtail (<em>Urbanus procne<\/em>)", "Cattleheart (<em>Parides eurimedes<\/em>)", "Confusa Tigerwing (<em>Methona confusa<\/em>)", "Crimson Patch (<em>Chlosyne janais<\/em>)", "Dimorphic Skipper (<em>Hyalothyrus neleus<\/em>)", "Doris Longwing (<em>Heliconius doris<\/em>)", "Dusky-blue Groundstreak (<em>Calycopis isobeon<\/em>)", "Eastern Tailed-Blue (<em>Cupido comyntas<\/em>)", "Erato Heliconian (<em>Heliconius erato<\/em>)", "Four-spot Sailor (<em>Dynamine postverta<\/em>)", "Fridericus Spreadwing (<em>Ouleus fridericus<\/em>)", "Ghost Yellow (<em>Abaeis albula<\/em>)", "Glassy-winged Skipper (<em>Xenophanes tryxus<\/em>)", "Glorious Blue-Skipper (<em>Paches loxus<\/em>)", "Gold-stained Satyr (<em>Cissia pseudoconfusa<\/em>)", "Golden-snouted Sootywing (<em>Staphylus vulgata<\/em>)", "Gray Cracker (<em>Hamadryas februa<\/em>)", "Great Southern White (<em>Ascia monuste<\/em>)", "Gulf Fritillary (<em>Dione vanillae<\/em>)", "Hecale Longwing (<em>Heliconius hecale<\/em>)", "Hermes Satyr (<em>Hermeuptychia hermes<\/em>)", "Hermeuptychia canthe (<em>Hermeuptychia canthe<\/em>)", "Hermodora Metalmark (<em>Detritivora hermodora<\/em>)", "Iphinassa Clearwing (<em>Ithomia iphianassa<\/em>)", "Julia (<em>Dryas iulia<\/em>)", "Long-tailed Metalmark (<em>Rhetus arcius<\/em>)", "Long-tailed Skipper (<em>Urbanus proteus<\/em>)", "Malachite (<em>Siproeta stelenes<\/em>)", "Malicious Skipper (<em>Synapte malitiosa<\/em>)", "Marius Hairstreak (<em>Rekoa marius<\/em>)", "Mazans Scallopwing (<em>Staphylus mazans<\/em>)", "Mexican Fritillary (<em>Euptoieta hegesia<\/em>)", "Mimosa Yellow (<em>Pyrisitia nise<\/em>)", "Mollina Satyr (<em>Euptychia mollina<\/em>)", "Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)", "Northern Tropical Buckeye (<em>Junonia zonalis<\/em>)", "Orange Banner (<em>Temenis laothoe<\/em>)", "Pale Mylon (<em>Mylon pelopidas<\/em>)", "Pale-banded Crescent (<em>Anthanassa tulcis<\/em>)", "Pasture Skipper (<em>Vehilius stictomenes<\/em>)", "Phoebis marcellina (<em>Phoebis marcellina<\/em>)", "Polydamas Swallowtail (<em>Battus polydamas<\/em>)", "Red Cracker (<em>Hamadryas amphinome<\/em>)", "Sara Longwing (<em>Heliconius sara<\/em>)", "Saturnus Skipper (<em>Callimormus saturnus<\/em>)", "Statira Sulphur (<em>Aphrissa statira<\/em>)", "Swamp Metalmark (<em>Calephelis muticum<\/em>)", "Tanna Longtail (<em>Urbanus tanna<\/em>)", "Teleus Longtail (<em>Urbanus teleus<\/em>)", "Thoas Swallowtail (<em>Papilio thoas<\/em>)", "Three-spotted Skipper (<em>Cymaenes tripunctus<\/em>)", "Trailside Skipper (<em>Anthoptus epictetus<\/em>)", "Veined White-Skipper (<em>Heliopetes arsalte<\/em>)", "Whirlabout (<em>Polites vibex<\/em>)", "White Peacock (<em>Anartia jatrophae<\/em>)", "White Satyr (<em>Pareuptychia ocirrhoe<\/em>)", "Zebra Longwing (<em>Heliconius charithonia<\/em>)"]
+  },
+  "map": {
+    "Anchises Cattleheart (<em>Parides anchises<\/em>)": ["obs_000052"],
+    "Apricot Sulphur (<em>Phoebis argante<\/em>)": ["obs_000038"],
+    "Banded Peacock (<em>Anartia fatima<\/em>)": ["obs_000001", "obs_000053", "obs_000073"],
+    "Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)": ["obs_000081"],
+    "Blurry-striped Longtail (<em>Chioides catillus<\/em>)": ["obs_000054", "obs_000083"],
+    "Brown Longtail (<em>Urbanus procne<\/em>)": ["obs_000002"],
+    "Cattleheart (<em>Parides eurimedes<\/em>)": ["obs_000039"],
+    "Confusa Tigerwing (<em>Methona confusa<\/em>)": ["obs_000074"],
+    "Crimson Patch (<em>Chlosyne janais<\/em>)": ["obs_000028"],
+    "Dimorphic Skipper (<em>Hyalothyrus neleus<\/em>)": ["obs_000003"],
+    "Doris Longwing (<em>Heliconius doris<\/em>)": ["obs_000004"],
+    "Dusky-blue Groundstreak (<em>Calycopis isobeon<\/em>)": ["obs_000005", "obs_000029", "obs_000055"],
+    "Eastern Tailed-Blue (<em>Cupido comyntas<\/em>)": ["obs_000048"],
+    "Erato Heliconian (<em>Heliconius erato<\/em>)": ["obs_000006", "obs_000042", "obs_000056"],
+    "Four-spot Sailor (<em>Dynamine postverta<\/em>)": ["obs_000057"],
+    "Fridericus Spreadwing (<em>Ouleus fridericus<\/em>)": ["obs_000049"],
+    "Ghost Yellow (<em>Abaeis albula<\/em>)": ["obs_000007", "obs_000075"],
+    "Glassy-winged Skipper (<em>Xenophanes tryxus<\/em>)": ["obs_000008"],
+    "Glorious Blue-Skipper (<em>Paches loxus<\/em>)": ["obs_000009"],
+    "Gold-stained Satyr (<em>Cissia pseudoconfusa<\/em>)": ["obs_000010"],
+    "Golden-snouted Sootywing (<em>Staphylus vulgata<\/em>)": ["obs_000011"],
+    "Gray Cracker (<em>Hamadryas februa<\/em>)": ["obs_000012", "obs_000058"],
+    "Great Southern White (<em>Ascia monuste<\/em>)": ["obs_000030", "obs_000059"],
+    "Gulf Fritillary (<em>Dione vanillae<\/em>)": ["obs_000080"],
+    "Hecale Longwing (<em>Heliconius hecale<\/em>)": ["obs_000040"],
+    "Hermes Satyr (<em>Hermeuptychia hermes<\/em>)": ["obs_000013"],
+    "Hermeuptychia canthe (<em>Hermeuptychia canthe<\/em>)": ["obs_000076"],
+    "Hermodora Metalmark (<em>Detritivora hermodora<\/em>)": ["obs_000014", "obs_000084"],
+    "Iphinassa Clearwing (<em>Ithomia iphianassa<\/em>)": ["obs_000077"],
+    "Julia (<em>Dryas iulia<\/em>)": ["obs_000031", "obs_000043", "obs_000060"],
+    "Long-tailed Metalmark (<em>Rhetus arcius<\/em>)": ["obs_000061"],
+    "Long-tailed Skipper (<em>Urbanus proteus<\/em>)": ["obs_000015", "obs_000032", "obs_000062"],
+    "Malachite (<em>Siproeta stelenes<\/em>)": ["obs_000016", "obs_000050"],
+    "Malicious Skipper (<em>Synapte malitiosa<\/em>)": ["obs_000063"],
+    "Marius Hairstreak (<em>Rekoa marius<\/em>)": ["obs_000017", "obs_000033"],
+    "Mazans Scallopwing (<em>Staphylus mazans<\/em>)": ["obs_000018", "obs_000034", "obs_000064"],
+    "Mexican Fritillary (<em>Euptoieta hegesia<\/em>)": ["obs_000065"],
+    "Mimosa Yellow (<em>Pyrisitia nise<\/em>)": ["obs_000019"],
+    "Mollina Satyr (<em>Euptychia mollina<\/em>)": ["obs_000078"],
+    "Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)": ["obs_000066", "obs_000082"],
+    "Northern Tropical Buckeye (<em>Junonia zonalis<\/em>)": ["obs_000020"],
+    "Orange Banner (<em>Temenis laothoe<\/em>)": ["obs_000044"],
+    "Pale Mylon (<em>Mylon pelopidas<\/em>)": ["obs_000067"],
+    "Pale-banded Crescent (<em>Anthanassa tulcis<\/em>)": ["obs_000068"],
+    "Pasture Skipper (<em>Vehilius stictomenes<\/em>)": ["obs_000035", "obs_000045"],
+    "Phoebis marcellina (<em>Phoebis marcellina<\/em>)": ["obs_000021"],
+    "Polydamas Swallowtail (<em>Battus polydamas<\/em>)": ["obs_000069"],
+    "Red Cracker (<em>Hamadryas amphinome<\/em>)": ["obs_000070"],
+    "Sara Longwing (<em>Heliconius sara<\/em>)": ["obs_000022"],
+    "Saturnus Skipper (<em>Callimormus saturnus<\/em>)": ["obs_000051"],
+    "Statira Sulphur (<em>Aphrissa statira<\/em>)": ["obs_000071"],
+    "Swamp Metalmark (<em>Calephelis muticum<\/em>)": ["obs_000023"],
+    "Tanna Longtail (<em>Urbanus tanna<\/em>)": ["obs_000072"],
+    "Teleus Longtail (<em>Urbanus teleus<\/em>)": ["obs_000024"],
+    "Thoas Swallowtail (<em>Papilio thoas<\/em>)": ["obs_000046"],
+    "Three-spotted Skipper (<em>Cymaenes tripunctus<\/em>)": ["obs_000041"],
+    "Trailside Skipper (<em>Anthoptus epictetus<\/em>)": ["obs_000025"],
+    "Veined White-Skipper (<em>Heliopetes arsalte<\/em>)": ["obs_000026"],
+    "Whirlabout (<em>Polites vibex<\/em>)": ["obs_000027", "obs_000047"],
+    "White Peacock (<em>Anartia jatrophae<\/em>)": ["obs_000036"],
+    "White Satyr (<em>Pareuptychia ocirrhoe<\/em>)": ["obs_000079"],
+    "Zebra Longwing (<em>Heliconius charithonia<\/em>)": ["obs_000037"]
+  },
+  "group": ["user_obs_map"]
+}</script>
+</div>
+</div>
+</div>
+</div>
+<div class="report-main-panel">
+<div id="htmlwidget-ce07ecb528ed90748966" style="width:100%;height:940px;" class="leaflet html-widget"></div>
+<script type="application/json" data-for="htmlwidget-ce07ecb528ed90748966">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}},"worldCopyJump":true,"zoomControl":true},"calls":[{"method":"addSelect","args":["user_obs_map"]},{"method":"addProviderTiles","args":["CartoDB.Positron",null,"Light",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addProviderTiles","args":["OpenTopoMap",null,"Terrain",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addProviderTiles","args":["Esri.WorldImagery",null,"Satellite",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addCircleMarkers","args":[[8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,8.6725033597736,9.0188283920288,9.0188283920288,9.0188283920288,9.0188283920288,9.0188283920288,9.0188283920288,9.0188283920288,9.0188283920288,9.0188283920288,9.0188283920288,9.0078639984131,9.0078639984131,9.0078639984131,9.0078639984131,9.018848419189499,9.018848419189499,9.018848419189499,9.018848419189499,9.018848419189499,9.018848419189499,9.018907546997101,9.018907546997101,9.018907546997101,9.018907546997101,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.7920331954956,8.671491622924799,8.671491622924799,8.671491622924799,8.671491622924799,8.671491622924799,8.671491622924799,8.671491622924799,9.019121170043899,8.664513587951699,8.664669990539601,9.018847465515099,9.0189371109009],[-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-80.20349098501499,-79.51881408691401,-79.51881408691401,-79.51881408691401,-79.51881408691401,-79.51881408691401,-79.51881408691401,-79.51881408691401,-79.51881408691401,-79.51881408691401,-79.51881408691401,-79.51170349121099,-79.51170349121099,-79.51170349121099,-79.51170349121099,-79.518905639648,-79.518905639648,-79.518905639648,-79.518905639648,-79.518905639648,-79.518905639648,-79.51880645752,-79.51880645752,-79.51880645752,-79.51880645752,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-79.55386352539099,-80.202354431152,-80.202354431152,-80.202354431152,-80.202354431152,-80.202354431152,-80.202354431152,-80.202354431152,-79.51895904541,-80.20125579834,-80.201179504395,-79.51880645752,-79.51879119873],6,null,"Observations",{"interactive":true,"className":"","stroke":true,"color":"#5f8d09","weight":1,"opacity":0.5,"fill":true,"fillColor":"#7bb20c","fillOpacity":0.72},{"showCoverageOnHover":false,"zoomToBoundsOnClick":true,"spiderfyOnMaxZoom":true,"removeOutsideVisibleBounds":true,"spiderLegPolylineOptions":{"weight":1.5,"color":"#222","opacity":0.5},"freezeAtZoom":false,"disableClusteringAtZoom":12,"maxClusterRadius":45},null,["<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Banded Peacock (<em>Anartia fatima<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Brown Longtail (<em>Urbanus procne<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Dimorphic Skipper (<em>Hyalothyrus neleus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Doris Longwing (<em>Heliconius doris<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Dusky-blue Groundstreak (<em>Calycopis isobeon<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Erato Heliconian (<em>Heliconius erato<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Ghost Yellow (<em>Abaeis albula<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Glassy-winged Skipper (<em>Xenophanes tryxus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Glorious Blue-Skipper (<em>Paches loxus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Gold-stained Satyr (<em>Cissia pseudoconfusa<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Golden-snouted Sootywing (<em>Staphylus vulgata<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Gray Cracker (<em>Hamadryas februa<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Hermes Satyr (<em>Hermeuptychia hermes<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Hermodora Metalmark (<em>Detritivora hermodora<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Long-tailed Skipper (<em>Urbanus proteus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Malachite (<em>Siproeta stelenes<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Marius Hairstreak (<em>Rekoa marius<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Mazans Scallopwing (<em>Staphylus mazans<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Mimosa Yellow (<em>Pyrisitia nise<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Northern Tropical Buckeye (<em>Junonia zonalis<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Phoebis marcellina (<em>Phoebis marcellina<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Sara Longwing (<em>Heliconius sara<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Swamp Metalmark (<em>Calephelis muticum<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Teleus Longtail (<em>Urbanus teleus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Trailside Skipper (<em>Anthoptus epictetus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Veined White-Skipper (<em>Heliopetes arsalte<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-06-07<br><strong>Species:<\/strong> Whirlabout (<em>Polites vibex<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 137948","<strong>Date:<\/strong> 2024-07-21<br><strong>Species:<\/strong> Crimson Patch (<em>Chlosyne janais<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137275","<strong>Date:<\/strong> 2024-07-21<br><strong>Species:<\/strong> Dusky-blue Groundstreak (<em>Calycopis isobeon<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137275","<strong>Date:<\/strong> 2024-07-21<br><strong>Species:<\/strong> Great Southern White (<em>Ascia monuste<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137275","<strong>Date:<\/strong> 2024-07-21<br><strong>Species:<\/strong> Julia (<em>Dryas iulia<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137275","<strong>Date:<\/strong> 2024-07-21<br><strong>Species:<\/strong> Long-tailed Skipper (<em>Urbanus proteus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137275","<strong>Date:<\/strong> 2024-07-21<br><strong>Species:<\/strong> Marius Hairstreak (<em>Rekoa marius<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137275","<strong>Date:<\/strong> 2024-07-21<br><strong>Species:<\/strong> Mazans Scallopwing (<em>Staphylus mazans<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137275","<strong>Date:<\/strong> 2024-07-21<br><strong>Species:<\/strong> Pasture Skipper (<em>Vehilius stictomenes<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137275","<strong>Date:<\/strong> 2024-07-21<br><strong>Species:<\/strong> White Peacock (<em>Anartia jatrophae<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137275","<strong>Date:<\/strong> 2024-07-21<br><strong>Species:<\/strong> Zebra Longwing (<em>Heliconius charithonia<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137275","<strong>Date:<\/strong> 2024-07-23<br><strong>Species:<\/strong> Apricot Sulphur (<em>Phoebis argante<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137505","<strong>Date:<\/strong> 2024-07-23<br><strong>Species:<\/strong> Cattleheart (<em>Parides eurimedes<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137505","<strong>Date:<\/strong> 2024-07-23<br><strong>Species:<\/strong> Hecale Longwing (<em>Heliconius hecale<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137505","<strong>Date:<\/strong> 2024-07-23<br><strong>Species:<\/strong> Three-spotted Skipper (<em>Cymaenes tripunctus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137505","<strong>Date:<\/strong> 2024-07-27<br><strong>Species:<\/strong> Erato Heliconian (<em>Heliconius erato<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137972","<strong>Date:<\/strong> 2024-07-27<br><strong>Species:<\/strong> Julia (<em>Dryas iulia<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137972","<strong>Date:<\/strong> 2024-07-27<br><strong>Species:<\/strong> Orange Banner (<em>Temenis laothoe<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137972","<strong>Date:<\/strong> 2024-07-27<br><strong>Species:<\/strong> Pasture Skipper (<em>Vehilius stictomenes<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137972","<strong>Date:<\/strong> 2024-07-27<br><strong>Species:<\/strong> Thoas Swallowtail (<em>Papilio thoas<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137972","<strong>Date:<\/strong> 2024-07-27<br><strong>Species:<\/strong> Whirlabout (<em>Polites vibex<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 137972","<strong>Date:<\/strong> 2024-08-23<br><strong>Species:<\/strong> Eastern Tailed-Blue (<em>Cupido comyntas<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 139756","<strong>Date:<\/strong> 2024-08-23<br><strong>Species:<\/strong> Fridericus Spreadwing (<em>Ouleus fridericus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 139756","<strong>Date:<\/strong> 2024-08-23<br><strong>Species:<\/strong> Malachite (<em>Siproeta stelenes<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 139756","<strong>Date:<\/strong> 2024-08-23<br><strong>Species:<\/strong> Saturnus Skipper (<em>Callimormus saturnus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 139756","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Anchises Cattleheart (<em>Parides anchises<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Banded Peacock (<em>Anartia fatima<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Blurry-striped Longtail (<em>Chioides catillus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Dusky-blue Groundstreak (<em>Calycopis isobeon<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Erato Heliconian (<em>Heliconius erato<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Four-spot Sailor (<em>Dynamine postverta<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Gray Cracker (<em>Hamadryas februa<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Great Southern White (<em>Ascia monuste<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Julia (<em>Dryas iulia<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Long-tailed Metalmark (<em>Rhetus arcius<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Long-tailed Skipper (<em>Urbanus proteus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Malicious Skipper (<em>Synapte malitiosa<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Mazans Scallopwing (<em>Staphylus mazans<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Mexican Fritillary (<em>Euptoieta hegesia<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Pale Mylon (<em>Mylon pelopidas<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Pale-banded Crescent (<em>Anthanassa tulcis<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Polydamas Swallowtail (<em>Battus polydamas<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Red Cracker (<em>Hamadryas amphinome<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Statira Sulphur (<em>Aphrissa statira<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-08-28<br><strong>Species:<\/strong> Tanna Longtail (<em>Urbanus tanna<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 140010","<strong>Date:<\/strong> 2024-09-12<br><strong>Species:<\/strong> Banded Peacock (<em>Anartia fatima<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 140887","<strong>Date:<\/strong> 2024-09-12<br><strong>Species:<\/strong> Confusa Tigerwing (<em>Methona confusa<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 140887","<strong>Date:<\/strong> 2024-09-12<br><strong>Species:<\/strong> Ghost Yellow (<em>Abaeis albula<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 140887","<strong>Date:<\/strong> 2024-09-12<br><strong>Species:<\/strong> Hermeuptychia canthe (<em>Hermeuptychia canthe<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 140887","<strong>Date:<\/strong> 2024-09-12<br><strong>Species:<\/strong> Iphinassa Clearwing (<em>Ithomia iphianassa<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 140887","<strong>Date:<\/strong> 2024-09-12<br><strong>Species:<\/strong> Mollina Satyr (<em>Euptychia mollina<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 140887","<strong>Date:<\/strong> 2024-09-12<br><strong>Species:<\/strong> White Satyr (<em>Pareuptychia ocirrhoe<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 140887","<strong>Date:<\/strong> 2025-05-03<br><strong>Species:<\/strong> Gulf Fritillary (<em>Dione vanillae<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 145156","<strong>Date:<\/strong> 2025-05-19<br><strong>Species:<\/strong> Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 145748","<strong>Date:<\/strong> 2025-05-19<br><strong>Species:<\/strong> Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Coclé<br><strong>Checklist:<\/strong> 145749","<strong>Date:<\/strong> 2025-07-10<br><strong>Species:<\/strong> Blurry-striped Longtail (<em>Chioides catillus<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 148098","<strong>Date:<\/strong> 2025-09-14<br><strong>Species:<\/strong> Hermodora Metalmark (<em>Detritivora hermodora<\/em>)<br><strong>Country:<\/strong> Panama<br><strong>Province / State:<\/strong> Panama<br><strong>Checklist:<\/strong> 151395"],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},{"ctKey":["obs_000001","obs_000002","obs_000003","obs_000004","obs_000005","obs_000006","obs_000007","obs_000008","obs_000009","obs_000010","obs_000011","obs_000012","obs_000013","obs_000014","obs_000015","obs_000016","obs_000017","obs_000018","obs_000019","obs_000020","obs_000021","obs_000022","obs_000023","obs_000024","obs_000025","obs_000026","obs_000027","obs_000028","obs_000029","obs_000030","obs_000031","obs_000032","obs_000033","obs_000034","obs_000035","obs_000036","obs_000037","obs_000038","obs_000039","obs_000040","obs_000041","obs_000042","obs_000043","obs_000044","obs_000045","obs_000046","obs_000047","obs_000048","obs_000049","obs_000050","obs_000051","obs_000052","obs_000053","obs_000054","obs_000055","obs_000056","obs_000057","obs_000058","obs_000059","obs_000060","obs_000061","obs_000062","obs_000063","obs_000064","obs_000065","obs_000066","obs_000067","obs_000068","obs_000069","obs_000070","obs_000071","obs_000072","obs_000073","obs_000074","obs_000075","obs_000076","obs_000077","obs_000078","obs_000079","obs_000080","obs_000081","obs_000082","obs_000083","obs_000084"],"ctGroup":"user_obs_map"}]},{"method":"addLayersControl","args":[["Light","Terrain","Satellite"],"Observations",{"collapsed":false,"autoZIndex":true,"position":"topright"}]},{"method":"addScaleBar","args":[{"maxWidth":100,"metric":true,"imperial":false,"updateWhenIdle":true,"position":"bottomleft"}]}],"limits":{"lat":[8.664513587951699,9.019121170043899],"lng":[-80.20349098501499,-79.51170349121099]}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="leaderboard-explorer" class="level2">
+<h2 class="anchored" data-anchor-id="leaderboard-explorer">Leaderboard Explorer</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This leaderboard compares your butterfly activity with other observers working in the same countries, provinces or states, and date windows. Your rows are marked with `(you)`, and the rank column renumbers automatically as the current filters change.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="report-split">
+<div class="report-sidebar">
+<div class="filter-panel">
+<div class="form-group crosstalk-input crosstalk-input-slider js-range-slider" id="leader_date">
+<label class="control-label" for="leader_date">Date Range</label>
+<input data-skin="shiny" data-type="double" data-min="1618963200000" data-max="1766880000000" data-from="1618963200000" data-to="1766880000000" data-step="86400000" data-grid="true" data-grid-num="9.95348837209302" data-grid-snap="false" data-prettify-separator="," data-keyboard="true" data-keyboard-step="0.058411214953271" data-drag-interval="true" data-data-type="date" data-time-format="%F">
+<script type="application/json" data-for="leader_date">{
+  "values": ["2021-04-21", "2021-06-05", "2021-11-24", "2021-11-25", "2021-12-01", "2021-12-02", "2021-12-03", "2021-12-04", "2021-12-05", "2021-12-07", "2021-12-09", "2021-12-12", "2022-08-12", "2022-08-13", "2022-08-13", "2022-08-14", "2022-08-15", "2022-08-19", "2022-08-20", "2022-08-21", "2022-08-22", "2022-08-22", "2022-08-23", "2022-08-24", "2022-08-24", "2022-08-25", "2023-01-23", "2023-01-24", "2023-01-25", "2023-01-26", "2023-01-27", "2023-01-28", "2023-01-28", "2023-01-29", "2023-02-01", "2023-02-02", "2023-02-03", "2023-02-04", "2023-02-05", "2023-02-10", "2023-03-26", "2023-05-06", "2023-07-23", "2023-07-29", "2023-08-13", "2023-09-23", "2023-11-09", "2023-11-10", "2023-11-11", "2023-11-12", "2023-11-13", "2023-11-14", "2023-11-14", "2023-11-15", "2023-11-30", "2023-12-04", "2023-12-05", "2023-12-05", "2023-12-05", "2023-12-06", "2023-12-06", "2023-12-07", "2023-12-07", "2023-12-07", "2023-12-08", "2023-12-08", "2023-12-08", "2023-12-08", "2023-12-08", "2023-12-08", "2023-12-09", "2023-12-09", "2023-12-09", "2023-12-10", "2023-12-10", "2023-12-10", "2023-12-11", "2023-12-11", "2023-12-11", "2023-12-12", "2023-12-12", "2023-12-12", "2024-01-25", "2024-02-14", "2024-03-17", "2024-04-30", "2024-05-16", "2024-05-19", "2024-05-19", "2024-05-19", "2024-05-19", "2024-05-19", "2024-05-19", "2024-05-19", "2024-05-20", "2024-05-20", "2024-05-21", "2024-05-21", "2024-05-22", "2024-05-23", "2024-05-23", "2024-05-23", "2024-05-25", "2024-05-25", "2024-05-25", "2024-05-26", "2024-05-27", "2024-05-29", "2024-05-30", "2024-05-31", "2024-05-31", "2024-06-01", "2024-06-04", "2024-06-04", "2024-06-07", "2024-06-07", "2024-06-08", "2024-06-09", "2024-06-10", "2024-06-12", "2024-06-13", "2024-06-18", "2024-06-21", "2024-06-27", "2024-06-28", "2024-06-29", "2024-06-29", "2024-07-04", "2024-07-06", "2024-07-12", "2024-07-14", "2024-07-19", "2024-07-19", "2024-07-20", "2024-07-20", "2024-07-21", "2024-07-22", "2024-07-22", "2024-07-23", "2024-07-23", "2024-07-25", "2024-07-26", "2024-07-26", "2024-07-27", "2024-07-28", "2024-07-30", "2024-07-31", "2024-08-02", "2024-08-03", "2024-08-04", "2024-08-04", "2024-08-04", "2024-08-05", "2024-08-05", "2024-08-06", "2024-08-09", "2024-08-09", "2024-08-09", "2024-08-11", "2024-08-11", "2024-08-12", "2024-08-12", "2024-08-13", "2024-08-13", "2024-08-13", "2024-08-14", "2024-08-14", "2024-08-15", "2024-08-15", "2024-08-15", "2024-08-15", "2024-08-15", "2024-08-15", "2024-08-16", "2024-08-17", "2024-08-18", "2024-08-18", "2024-08-23", "2024-08-24", "2024-08-25", "2024-08-25", "2024-08-26", "2024-08-28", "2024-08-28", "2024-08-29", "2024-08-30", "2024-09-06", "2024-09-10", "2024-09-10", "2024-09-11", "2024-09-11", "2024-09-12", "2024-09-12", "2024-09-12", "2024-09-13", "2024-09-14", "2024-09-14", "2024-09-15", "2024-09-19", "2024-09-21", "2024-09-22", "2024-09-23", "2024-09-24", "2024-09-25", "2024-09-26", "2024-09-29", "2024-10-03", "2024-10-03", "2024-10-04", "2024-10-06", "2024-10-07", "2024-10-11", "2024-10-12", "2024-10-12", "2024-10-13", "2024-10-15", "2024-10-16", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-17", "2024-10-18", "2024-10-19", "2024-10-21", "2024-10-23", "2024-10-26", "2024-10-29", "2024-10-29", "2024-10-30", "2024-10-30", "2024-10-30", "2024-10-30", "2024-11-01", "2024-11-01", "2024-11-05", "2024-11-05", "2024-11-08", "2024-11-09", "2024-11-10", "2024-11-11", "2024-11-12", "2024-11-16", "2024-12-11", "2024-12-25", "2024-12-26", "2025-01-08", "2025-01-13", "2025-01-19", "2025-01-26", "2025-02-01", "2025-02-02", "2025-02-05", "2025-02-07", "2025-02-07", "2025-02-07", "2025-02-08", "2025-02-09", "2025-02-09", "2025-02-10", "2025-02-10", "2025-02-15", "2025-02-16", "2025-02-18", "2025-02-21", "2025-02-22", "2025-02-23", "2025-02-24", "2025-02-26", "2025-02-28", "2025-03-01", "2025-03-01", "2025-03-02", "2025-03-04", "2025-03-04", "2025-03-04", "2025-03-05", "2025-03-08", "2025-03-12", "2025-03-16", "2025-03-16", "2025-03-25", "2025-03-27", "2025-03-27", "2025-03-31", "2025-04-01", "2025-04-03", "2025-04-05", "2025-04-06", "2025-04-06", "2025-04-07", "2025-04-08", "2025-04-09", "2025-04-10", "2025-04-11", "2025-04-12", "2025-04-14", "2025-04-18", "2025-04-24", "2025-04-29", "2025-05-01", "2025-05-03", "2025-05-10", "2025-05-11", "2025-05-12", "2025-05-16", "2025-05-17", "2025-05-19", "2025-05-19", "2025-05-19", "2025-05-20", "2025-05-21", "2025-05-22", "2025-05-22", "2025-05-23", "2025-06-15", "2025-06-15", "2025-06-21", "2025-06-21", "2025-06-21", "2025-06-21", "2025-06-21", "2025-06-22", "2025-06-22", "2025-06-24", "2025-06-24", "2025-06-28", "2025-06-28", "2025-07-01", "2025-07-03", "2025-07-05", "2025-07-09", "2025-07-10", "2025-07-12", "2025-07-13", "2025-07-15", "2025-07-22", "2025-07-27", "2025-08-01", "2025-08-03", "2025-08-06", "2025-08-07", "2025-08-09", "2025-08-11", "2025-08-13", "2025-08-14", "2025-08-15", "2025-08-17", "2025-08-17", "2025-08-18", "2025-08-24", "2025-09-11", "2025-09-14", "2025-09-19", "2025-09-22", "2025-09-24", "2025-09-24", "2025-09-26", "2025-09-27", "2025-09-27", "2025-09-28", "2025-09-30", "2025-10-05", "2025-10-10", "2025-10-13", "2025-10-15", "2025-10-17", "2025-10-18", "2025-10-18", "2025-10-19", "2025-10-19", "2025-10-21", "2025-10-21", "2025-10-22", "2025-10-22", "2025-10-23", "2025-10-24", "2025-10-26", "2025-10-28", "2025-11-01", "2025-11-02", "2025-11-02", "2025-11-02", "2025-11-08", "2025-11-08", "2025-11-08", "2025-11-09", "2025-11-09", "2025-11-12", "2025-11-12", "2025-11-12", "2025-11-13", "2025-11-13", "2025-11-14", "2025-11-15", "2025-11-15", "2025-11-17", "2025-11-17", "2025-11-20", "2025-11-20", "2025-11-20", "2025-11-20", "2025-11-20", "2025-11-20", "2025-11-20", "2025-11-20", "2025-11-20", "2025-11-20", "2025-11-21", "2025-11-21", "2025-11-23", "2025-11-24", "2025-11-25", "2025-11-26", "2025-11-26", "2025-11-26", "2025-11-27", "2025-11-28", "2025-11-29", "2025-11-29", "2025-12-05", "2025-12-07", "2025-12-11", "2025-12-11", "2025-12-14", "2025-12-17", "2025-12-19", "2025-12-21", "2025-12-25", "2025-12-26", "2025-12-28"],
+  "keys": ["lb_000463", "lb_000462", "lb_000461", "lb_000460", "lb_000459", "lb_000458", "lb_000457", "lb_000456", "lb_000455", "lb_000454", "lb_000453", "lb_000452", "lb_000451", "lb_000449", "lb_000450", "lb_000448", "lb_000447", "lb_000446", "lb_000445", "lb_000444", "lb_000442", "lb_000443", "lb_000441", "lb_000439", "lb_000440", "lb_000438", "lb_000437", "lb_000436", "lb_000435", "lb_000434", "lb_000433", "lb_000431", "lb_000432", "lb_000430", "lb_000429", "lb_000428", "lb_000427", "lb_000426", "lb_000425", "lb_000424", "lb_000423", "lb_000422", "lb_000421", "lb_000420", "lb_000419", "lb_000418", "lb_000417", "lb_000416", "lb_000415", "lb_000414", "lb_000413", "lb_000411", "lb_000412", "lb_000410", "lb_000409", "lb_000408", "lb_000405", "lb_000406", "lb_000407", "lb_000403", "lb_000404", "lb_000400", "lb_000401", "lb_000402", "lb_000394", "lb_000395", "lb_000396", "lb_000397", "lb_000398", "lb_000399", "lb_000391", "lb_000392", "lb_000393", "lb_000388", "lb_000389", "lb_000390", "lb_000385", "lb_000386", "lb_000387", "lb_000382", "lb_000383", "lb_000384", "lb_000381", "lb_000380", "lb_000379", "lb_000378", "lb_000377", "lb_000370", "lb_000371", "lb_000372", "lb_000373", "lb_000374", "lb_000375", "lb_000376", "lb_000368", "lb_000369", "lb_000366", "lb_000367", "lb_000365", "lb_000362", "lb_000363", "lb_000364", "lb_000359", "lb_000360", "lb_000361", "lb_000358", "lb_000357", "lb_000356", "lb_000355", "lb_000353", "lb_000354", "lb_000352", "lb_000350", "lb_000351", "lb_000348", "lb_000349", "lb_000347", "lb_000346", "lb_000345", "lb_000344", "lb_000343", "lb_000342", "lb_000341", "lb_000340", "lb_000339", "lb_000337", "lb_000338", "lb_000336", "lb_000335", "lb_000334", "lb_000333", "lb_000331", "lb_000332", "lb_000329", "lb_000330", "lb_000328", "lb_000326", "lb_000327", "lb_000324", "lb_000325", "lb_000323", "lb_000321", "lb_000322", "lb_000320", "lb_000319", "lb_000318", "lb_000317", "lb_000316", "lb_000315", "lb_000312", "lb_000313", "lb_000314", "lb_000310", "lb_000311", "lb_000309", "lb_000306", "lb_000307", "lb_000308", "lb_000304", "lb_000305", "lb_000302", "lb_000303", "lb_000299", "lb_000300", "lb_000301", "lb_000297", "lb_000298", "lb_000291", "lb_000292", "lb_000293", "lb_000294", "lb_000295", "lb_000296", "lb_000290", "lb_000289", "lb_000287", "lb_000288", "lb_000286", "lb_000285", "lb_000283", "lb_000284", "lb_000282", "lb_000280", "lb_000281", "lb_000279", "lb_000278", "lb_000277", "lb_000275", "lb_000276", "lb_000273", "lb_000274", "lb_000270", "lb_000271", "lb_000272", "lb_000269", "lb_000267", "lb_000268", "lb_000266", "lb_000265", "lb_000264", "lb_000263", "lb_000262", "lb_000261", "lb_000260", "lb_000259", "lb_000258", "lb_000256", "lb_000257", "lb_000255", "lb_000254", "lb_000253", "lb_000252", "lb_000250", "lb_000251", "lb_000249", "lb_000248", "lb_000247", "lb_000210", "lb_000211", "lb_000212", "lb_000213", "lb_000214", "lb_000215", "lb_000216", "lb_000217", "lb_000218", "lb_000219", "lb_000220", "lb_000221", "lb_000222", "lb_000223", "lb_000224", "lb_000225", "lb_000226", "lb_000227", "lb_000228", "lb_000229", "lb_000230", "lb_000231", "lb_000232", "lb_000233", "lb_000234", "lb_000235", "lb_000236", "lb_000237", "lb_000238", "lb_000239", "lb_000240", "lb_000241", "lb_000242", "lb_000243", "lb_000244", "lb_000245", "lb_000246", "lb_000209", "lb_000208", "lb_000207", "lb_000206", "lb_000205", "lb_000203", "lb_000204", "lb_000199", "lb_000200", "lb_000201", "lb_000202", "lb_000197", "lb_000198", "lb_000195", "lb_000196", "lb_000194", "lb_000193", "lb_000192", "lb_000191", "lb_000190", "lb_000189", "lb_000188", "lb_000187", "lb_000186", "lb_000185", "lb_000184", "lb_000183", "lb_000182", "lb_000181", "lb_000180", "lb_000179", "lb_000176", "lb_000177", "lb_000178", "lb_000175", "lb_000173", "lb_000174", "lb_000171", "lb_000172", "lb_000170", "lb_000169", "lb_000168", "lb_000167", "lb_000166", "lb_000165", "lb_000164", "lb_000163", "lb_000162", "lb_000160", "lb_000161", "lb_000159", "lb_000156", "lb_000157", "lb_000158", "lb_000155", "lb_000154", "lb_000153", "lb_000151", "lb_000152", "lb_000150", "lb_000148", "lb_000149", "lb_000147", "lb_000146", "lb_000145", "lb_000144", "lb_000142", "lb_000143", "lb_000141", "lb_000140", "lb_000139", "lb_000138", "lb_000137", "lb_000136", "lb_000135", "lb_000134", "lb_000133", "lb_000132", "lb_000131", "lb_000130", "lb_000129", "lb_000128", "lb_000127", "lb_000126", "lb_000125", "lb_000122", "lb_000123", "lb_000124", "lb_000121", "lb_000120", "lb_000118", "lb_000119", "lb_000117", "lb_000115", "lb_000116", "lb_000110", "lb_000111", "lb_000112", "lb_000113", "lb_000114", "lb_000108", "lb_000109", "lb_000106", "lb_000107", "lb_000104", "lb_000105", "lb_000103", "lb_000102", "lb_000101", "lb_000100", "lb_000099", "lb_000098", "lb_000097", "lb_000096", "lb_000095", "lb_000094", "lb_000093", "lb_000092", "lb_000091", "lb_000090", "lb_000089", "lb_000088", "lb_000087", "lb_000086", "lb_000085", "lb_000083", "lb_000084", "lb_000082", "lb_000081", "lb_000080", "lb_000079", "lb_000078", "lb_000077", "lb_000075", "lb_000076", "lb_000074", "lb_000072", "lb_000073", "lb_000071", "lb_000070", "lb_000069", "lb_000068", "lb_000067", "lb_000066", "lb_000065", "lb_000063", "lb_000064", "lb_000061", "lb_000062", "lb_000059", "lb_000060", "lb_000057", "lb_000058", "lb_000056", "lb_000055", "lb_000054", "lb_000053", "lb_000052", "lb_000049", "lb_000050", "lb_000051", "lb_000046", "lb_000047", "lb_000048", "lb_000044", "lb_000045", "lb_000041", "lb_000042", "lb_000043", "lb_000039", "lb_000040", "lb_000038", "lb_000036", "lb_000037", "lb_000034", "lb_000035", "lb_000024", "lb_000025", "lb_000026", "lb_000027", "lb_000028", "lb_000029", "lb_000030", "lb_000031", "lb_000032", "lb_000033", "lb_000022", "lb_000023", "lb_000021", "lb_000020", "lb_000019", "lb_000016", "lb_000017", "lb_000018", "lb_000015", "lb_000014", "lb_000012", "lb_000013", "lb_000011", "lb_000010", "lb_000008", "lb_000009", "lb_000007", "lb_000006", "lb_000005", "lb_000004", "lb_000003", "lb_000002", "lb_000001"],
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+<div id="leader_country" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="leader_country">Country</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="leader_country">{
+  "items": {
+    "value": ["Panama"],
+    "label": ["Panama"]
+  },
+  "map": {
+    "Panama": ["lb_000001", "lb_000002", "lb_000003", "lb_000004", "lb_000005", "lb_000006", "lb_000007", "lb_000008", "lb_000009", "lb_000010", "lb_000011", "lb_000012", "lb_000013", "lb_000014", "lb_000015", "lb_000016", "lb_000017", "lb_000018", "lb_000019", "lb_000020", "lb_000021", "lb_000022", "lb_000023", "lb_000024", "lb_000025", "lb_000026", "lb_000027", "lb_000028", "lb_000029", "lb_000030", "lb_000031", "lb_000032", "lb_000033", "lb_000034", "lb_000035", "lb_000036", "lb_000037", "lb_000038", "lb_000039", "lb_000040", "lb_000041", "lb_000042", "lb_000043", "lb_000044", "lb_000045", "lb_000046", "lb_000047", "lb_000048", "lb_000049", "lb_000050", "lb_000051", "lb_000052", "lb_000053", "lb_000054", "lb_000055", "lb_000056", "lb_000057", "lb_000058", "lb_000059", "lb_000060", "lb_000061", "lb_000062", "lb_000063", "lb_000064", "lb_000065", "lb_000066", "lb_000067", "lb_000068", "lb_000069", "lb_000070", "lb_000071", "lb_000072", "lb_000073", "lb_000074", "lb_000075", "lb_000076", "lb_000077", "lb_000078", "lb_000079", "lb_000080", "lb_000081", "lb_000082", "lb_000083", "lb_000084", "lb_000085", "lb_000086", "lb_000087", "lb_000088", "lb_000089", "lb_000090", "lb_000091", "lb_000092", "lb_000093", "lb_000094", "lb_000095", "lb_000096", "lb_000097", "lb_000098", "lb_000099", "lb_000100", "lb_000101", "lb_000102", "lb_000103", "lb_000104", "lb_000105", "lb_000106", "lb_000107", "lb_000108", "lb_000109", "lb_000110", "lb_000111", "lb_000112", "lb_000113", "lb_000114", "lb_000115", "lb_000116", "lb_000117", "lb_000118", "lb_000119", "lb_000120", "lb_000121", "lb_000122", "lb_000123", "lb_000124", "lb_000125", "lb_000126", "lb_000127", "lb_000128", "lb_000129", "lb_000130", "lb_000131", "lb_000132", "lb_000133", "lb_000134", "lb_000135", "lb_000136", "lb_000137", "lb_000138", "lb_000139", "lb_000140", "lb_000141", "lb_000142", "lb_000143", "lb_000144", "lb_000145", "lb_000146", "lb_000147", "lb_000148", "lb_000149", "lb_000150", "lb_000151", "lb_000152", "lb_000153", "lb_000154", "lb_000155", "lb_000156", "lb_000157", "lb_000158", "lb_000159", "lb_000160", "lb_000161", "lb_000162", "lb_000163", "lb_000164", "lb_000165", "lb_000166", "lb_000167", "lb_000168", "lb_000169", "lb_000170", "lb_000171", "lb_000172", "lb_000173", "lb_000174", "lb_000175", "lb_000176", "lb_000177", "lb_000178", "lb_000179", "lb_000180", "lb_000181", "lb_000182", "lb_000183", "lb_000184", "lb_000185", "lb_000186", "lb_000187", "lb_000188", "lb_000189", "lb_000190", "lb_000191", "lb_000192", "lb_000193", "lb_000194", "lb_000195", "lb_000196", "lb_000197", "lb_000198", "lb_000199", "lb_000200", "lb_000201", "lb_000202", "lb_000203", "lb_000204", "lb_000205", "lb_000206", "lb_000207", "lb_000208", "lb_000209", "lb_000210", "lb_000211", "lb_000212", "lb_000213", "lb_000214", "lb_000215", "lb_000216", "lb_000217", "lb_000218", "lb_000219", "lb_000220", "lb_000221", "lb_000222", "lb_000223", "lb_000224", "lb_000225", "lb_000226", "lb_000227", "lb_000228", "lb_000229", "lb_000230", "lb_000231", "lb_000232", "lb_000233", "lb_000234", "lb_000235", "lb_000236", "lb_000237", "lb_000238", "lb_000239", "lb_000240", "lb_000241", "lb_000242", "lb_000243", "lb_000244", "lb_000245", "lb_000246", "lb_000247", "lb_000248", "lb_000249", "lb_000250", "lb_000251", "lb_000252", "lb_000253", "lb_000254", "lb_000255", "lb_000256", "lb_000257", "lb_000258", "lb_000259", "lb_000260", "lb_000261", "lb_000262", "lb_000263", "lb_000264", "lb_000265", "lb_000266", "lb_000267", "lb_000268", "lb_000269", "lb_000270", "lb_000271", "lb_000272", "lb_000273", "lb_000274", "lb_000275", "lb_000276", "lb_000277", "lb_000278", "lb_000279", "lb_000280", "lb_000281", "lb_000282", "lb_000283", "lb_000284", "lb_000285", "lb_000286", "lb_000287", "lb_000288", "lb_000289", "lb_000290", "lb_000291", "lb_000292", "lb_000293", "lb_000294", "lb_000295", "lb_000296", "lb_000297", "lb_000298", "lb_000299", "lb_000300", "lb_000301", "lb_000302", "lb_000303", "lb_000304", "lb_000305", "lb_000306", "lb_000307", "lb_000308", "lb_000309", "lb_000310", "lb_000311", "lb_000312", "lb_000313", "lb_000314", "lb_000315", "lb_000316", "lb_000317", "lb_000318", "lb_000319", "lb_000320", "lb_000321", "lb_000322", "lb_000323", "lb_000324", "lb_000325", "lb_000326", "lb_000327", "lb_000328", "lb_000329", "lb_000330", "lb_000331", "lb_000332", "lb_000333", "lb_000334", "lb_000335", "lb_000336", "lb_000337", "lb_000338", "lb_000339", "lb_000340", "lb_000341", "lb_000342", "lb_000343", "lb_000344", "lb_000345", "lb_000346", "lb_000347", "lb_000348", "lb_000349", "lb_000350", "lb_000351", "lb_000352", "lb_000353", "lb_000354", "lb_000355", "lb_000356", "lb_000357", "lb_000358", "lb_000359", "lb_000360", "lb_000361", "lb_000362", "lb_000363", "lb_000364", "lb_000365", "lb_000366", "lb_000367", "lb_000368", "lb_000369", "lb_000370", "lb_000371", "lb_000372", "lb_000373", "lb_000374", "lb_000375", "lb_000376", "lb_000377", "lb_000378", "lb_000379", "lb_000380", "lb_000381", "lb_000382", "lb_000383", "lb_000384", "lb_000385", "lb_000386", "lb_000387", "lb_000388", "lb_000389", "lb_000390", "lb_000391", "lb_000392", "lb_000393", "lb_000394", "lb_000395", "lb_000396", "lb_000397", "lb_000398", "lb_000399", "lb_000400", "lb_000401", "lb_000402", "lb_000403", "lb_000404", "lb_000405", "lb_000406", "lb_000407", "lb_000408", "lb_000409", "lb_000410", "lb_000411", "lb_000412", "lb_000413", "lb_000414", "lb_000415", "lb_000416", "lb_000417", "lb_000418", "lb_000419", "lb_000420", "lb_000421", "lb_000422", "lb_000423", "lb_000424", "lb_000425", "lb_000426", "lb_000427", "lb_000428", "lb_000429", "lb_000430", "lb_000431", "lb_000432", "lb_000433", "lb_000434", "lb_000435", "lb_000436", "lb_000437", "lb_000438", "lb_000439", "lb_000440", "lb_000441", "lb_000442", "lb_000443", "lb_000444", "lb_000445", "lb_000446", "lb_000447", "lb_000448", "lb_000449", "lb_000450", "lb_000451", "lb_000452", "lb_000453", "lb_000454", "lb_000455", "lb_000456", "lb_000457", "lb_000458", "lb_000459", "lb_000460", "lb_000461", "lb_000462", "lb_000463"]
+  },
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+</div>
+<div id="leader_admin" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="leader_admin">Province / State</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="leader_admin">{
+  "items": {
+    "value": ["Coclé", "Panama"],
+    "label": ["Coclé", "Panama"]
+  },
+  "map": {
+    "Coclé": ["lb_000001", "lb_000020", "lb_000023", "lb_000031", "lb_000047", "lb_000049", "lb_000082", "lb_000084", "lb_000086", "lb_000087", "lb_000090", "lb_000091", "lb_000102", "lb_000103", "lb_000107", "lb_000116", "lb_000117", "lb_000120", "lb_000121", "lb_000122", "lb_000124", "lb_000127", "lb_000131", "lb_000141", "lb_000142", "lb_000143", "lb_000144", "lb_000152", "lb_000153", "lb_000154", "lb_000158", "lb_000159", "lb_000160", "lb_000164", "lb_000165", "lb_000167", "lb_000168", "lb_000169", "lb_000170", "lb_000171", "lb_000174", "lb_000175", "lb_000176", "lb_000177", "lb_000179", "lb_000180", "lb_000184", "lb_000185", "lb_000188", "lb_000189", "lb_000191", "lb_000194", "lb_000196", "lb_000206", "lb_000207", "lb_000208", "lb_000209", "lb_000247", "lb_000248", "lb_000249", "lb_000250", "lb_000251", "lb_000253", "lb_000254", "lb_000257", "lb_000259", "lb_000261", "lb_000262", "lb_000263", "lb_000264", "lb_000265", "lb_000266", "lb_000267", "lb_000269", "lb_000270", "lb_000271", "lb_000273", "lb_000287", "lb_000289", "lb_000290", "lb_000293", "lb_000294", "lb_000295", "lb_000297", "lb_000298", "lb_000299", "lb_000300", "lb_000348", "lb_000356", "lb_000375", "lb_000380", "lb_000382", "lb_000383", "lb_000384", "lb_000388", "lb_000389", "lb_000390", "lb_000391", "lb_000392", "lb_000393", "lb_000394", "lb_000395", "lb_000396", "lb_000438", "lb_000440", "lb_000441", "lb_000442", "lb_000456", "lb_000457", "lb_000458", "lb_000459"],
+    "Panama": ["lb_000002", "lb_000003", "lb_000004", "lb_000005", "lb_000006", "lb_000007", "lb_000008", "lb_000009", "lb_000010", "lb_000011", "lb_000012", "lb_000013", "lb_000014", "lb_000015", "lb_000016", "lb_000017", "lb_000018", "lb_000019", "lb_000021", "lb_000022", "lb_000024", "lb_000025", "lb_000026", "lb_000027", "lb_000028", "lb_000029", "lb_000030", "lb_000032", "lb_000033", "lb_000034", "lb_000035", "lb_000036", "lb_000037", "lb_000038", "lb_000039", "lb_000040", "lb_000041", "lb_000042", "lb_000043", "lb_000044", "lb_000045", "lb_000046", "lb_000048", "lb_000050", "lb_000051", "lb_000052", "lb_000053", "lb_000054", "lb_000055", "lb_000056", "lb_000057", "lb_000058", "lb_000059", "lb_000060", "lb_000061", "lb_000062", "lb_000063", "lb_000064", "lb_000065", "lb_000066", "lb_000067", "lb_000068", "lb_000069", "lb_000070", "lb_000071", "lb_000072", "lb_000073", "lb_000074", "lb_000075", "lb_000076", "lb_000077", "lb_000078", "lb_000079", "lb_000080", "lb_000081", "lb_000083", "lb_000085", "lb_000088", "lb_000089", "lb_000092", "lb_000093", "lb_000094", "lb_000095", "lb_000096", "lb_000097", "lb_000098", "lb_000099", "lb_000100", "lb_000101", "lb_000104", "lb_000105", "lb_000106", "lb_000108", "lb_000109", "lb_000110", "lb_000111", "lb_000112", "lb_000113", "lb_000114", "lb_000115", "lb_000118", "lb_000119", "lb_000123", "lb_000125", "lb_000126", "lb_000128", "lb_000129", "lb_000130", "lb_000132", "lb_000133", "lb_000134", "lb_000135", "lb_000136", "lb_000137", "lb_000138", "lb_000139", "lb_000140", "lb_000145", "lb_000146", "lb_000147", "lb_000148", "lb_000149", "lb_000150", "lb_000151", "lb_000155", "lb_000156", "lb_000157", "lb_000161", "lb_000162", "lb_000163", "lb_000166", "lb_000172", "lb_000173", "lb_000178", "lb_000181", "lb_000182", "lb_000183", "lb_000186", "lb_000187", "lb_000190", "lb_000192", "lb_000193", "lb_000195", "lb_000197", "lb_000198", "lb_000199", "lb_000200", "lb_000201", "lb_000202", "lb_000203", "lb_000204", "lb_000205", "lb_000210", "lb_000211", "lb_000212", "lb_000213", "lb_000214", "lb_000215", "lb_000216", "lb_000217", "lb_000218", "lb_000219", "lb_000220", "lb_000221", "lb_000222", "lb_000223", "lb_000224", "lb_000225", "lb_000226", "lb_000227", "lb_000228", "lb_000229", "lb_000230", "lb_000231", "lb_000232", "lb_000233", "lb_000234", "lb_000235", "lb_000236", "lb_000237", "lb_000238", "lb_000239", "lb_000240", "lb_000241", "lb_000242", "lb_000243", "lb_000244", "lb_000245", "lb_000246", "lb_000252", "lb_000255", "lb_000256", "lb_000258", "lb_000260", "lb_000268", "lb_000272", "lb_000274", "lb_000275", "lb_000276", "lb_000277", "lb_000278", "lb_000279", "lb_000280", "lb_000281", "lb_000282", "lb_000283", "lb_000284", "lb_000285", "lb_000286", "lb_000288", "lb_000291", "lb_000292", "lb_000296", "lb_000301", "lb_000302", "lb_000303", "lb_000304", "lb_000305", "lb_000306", "lb_000307", "lb_000308", "lb_000309", "lb_000310", "lb_000311", "lb_000312", "lb_000313", "lb_000314", "lb_000315", "lb_000316", "lb_000317", "lb_000318", "lb_000319", "lb_000320", "lb_000321", "lb_000322", "lb_000323", "lb_000324", "lb_000325", "lb_000326", "lb_000327", "lb_000328", "lb_000329", "lb_000330", "lb_000331", "lb_000332", "lb_000333", "lb_000334", "lb_000335", "lb_000336", "lb_000337", "lb_000338", "lb_000339", "lb_000340", "lb_000341", "lb_000342", "lb_000343", "lb_000344", "lb_000345", "lb_000346", "lb_000347", "lb_000349", "lb_000350", "lb_000351", "lb_000352", "lb_000353", "lb_000354", "lb_000355", "lb_000357", "lb_000358", "lb_000359", "lb_000360", "lb_000361", "lb_000362", "lb_000363", "lb_000364", "lb_000365", "lb_000366", "lb_000367", "lb_000368", "lb_000369", "lb_000370", "lb_000371", "lb_000372", "lb_000373", "lb_000374", "lb_000376", "lb_000377", "lb_000378", "lb_000379", "lb_000381", "lb_000385", "lb_000386", "lb_000387", "lb_000397", "lb_000398", "lb_000399", "lb_000400", "lb_000401", "lb_000402", "lb_000403", "lb_000404", "lb_000405", "lb_000406", "lb_000407", "lb_000408", "lb_000409", "lb_000410", "lb_000411", "lb_000412", "lb_000413", "lb_000414", "lb_000415", "lb_000416", "lb_000417", "lb_000418", "lb_000419", "lb_000420", "lb_000421", "lb_000422", "lb_000423", "lb_000424", "lb_000425", "lb_000426", "lb_000427", "lb_000428", "lb_000429", "lb_000430", "lb_000431", "lb_000432", "lb_000433", "lb_000434", "lb_000435", "lb_000436", "lb_000437", "lb_000439", "lb_000443", "lb_000444", "lb_000445", "lb_000446", "lb_000447", "lb_000448", "lb_000449", "lb_000450", "lb_000451", "lb_000452", "lb_000453", "lb_000454", "lb_000455", "lb_000460", "lb_000461", "lb_000462", "lb_000463"]
+  },
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+</div>
+<div id="leader_observer" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="leader_observer">Observer</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="leader_observer">{
+  "items": {
+    "value": ["1103", "aisveth1111", "alanyscast03", "ale2024", "alemejia", "Alexandra", "analucia2126", "anastacia", "angeliep", "anghie3", "ann31", "annmariee", "anthonybj", "aolmedo13", "arisita24", "ashergunn", "audrico12", "aurinda25", "barbaravau", "brader", "briittlaw", "Bubba2005", "carlatinoco", "carlosicaza", "cinnamon", "conker1190", "crestafijado", "cruz09", "crysty26", "cstandsforc", "daivid357", "daviddan31", "deboramelo", "defgyuu", "dereckm1109", "diegooiledup", "elvis90", "emarple", "erica", "eunjinwi", "fansilgar610", "fernand1t0", "francestoler", "gene", "geneeee", "geografo0787", "gesdominguez", "ghamra", "godsmonsx", "godzhira01", "grettelp28", "gualbertobecerra", "helemiqa", "hudutsuz11", "isabelcuadros", "ismarie", "itzelromero1989", "jackelinesnz", "jafe", "jbozz", "jiaxi", "juanpablo", "jungwanan", "Kath", "keving", "kole", "loren", "luck", "luis1490", "luisito2118", "mac0107", "macrophotopanama", "maelisa3008", "maila", "malan", "mantidfly", "mar3trex77", "maria1890", "marianne30", "marianto", "Max Larrive", "mayor", "mejia11", "mendozambada22", "mike246", "mikich", "minu", "mirella", "monarca", "mrdaag", "murillo25", "nahe07", "nataliabarahonaarias", "nike", "owlwhisperer", "panamaspirit", "peter_hall", "piplupfly", "pnmetropolitano2025", "prappas", "primavero", "rafish", "Ran22", "rasv2206", "rnjemiller", "rodrigomvz", "rodriguezdvd", "rutacolibripa", "ryan", "samuelvd (you)", "sandypmg", "silesc", "sirmorgue", "sofiamock10", "sofiamock12", "sofie", "sofienordtveit25", "solracarias", "sophschwarz", "stephania", "StevenFurino", "tatiana10", "thomasyanik", "tin0", "tropico28", "turismo", "Ulmo22", "valelen12", "vibranddin", "victoria18", "vvvivian", "ximenadelag5", "yesicabatista77", "yesitssyass15", "yolandaeleta"],
+    "label": ["1103", "aisveth1111", "alanyscast03", "ale2024", "alemejia", "Alexandra", "analucia2126", "anastacia", "angeliep", "anghie3", "ann31", "annmariee", "anthonybj", "aolmedo13", "arisita24", "ashergunn", "audrico12", "aurinda25", "barbaravau", "brader", "briittlaw", "Bubba2005", "carlatinoco", "carlosicaza", "cinnamon", "conker1190", "crestafijado", "cruz09", "crysty26", "cstandsforc", "daivid357", "daviddan31", "deboramelo", "defgyuu", "dereckm1109", "diegooiledup", "elvis90", "emarple", "erica", "eunjinwi", "fansilgar610", "fernand1t0", "francestoler", "gene", "geneeee", "geografo0787", "gesdominguez", "ghamra", "godsmonsx", "godzhira01", "grettelp28", "gualbertobecerra", "helemiqa", "hudutsuz11", "isabelcuadros", "ismarie", "itzelromero1989", "jackelinesnz", "jafe", "jbozz", "jiaxi", "juanpablo", "jungwanan", "Kath", "keving", "kole", "loren", "luck", "luis1490", "luisito2118", "mac0107", "macrophotopanama", "maelisa3008", "maila", "malan", "mantidfly", "mar3trex77", "maria1890", "marianne30", "marianto", "Max Larrive", "mayor", "mejia11", "mendozambada22", "mike246", "mikich", "minu", "mirella", "monarca", "mrdaag", "murillo25", "nahe07", "nataliabarahonaarias", "nike", "owlwhisperer", "panamaspirit", "peter_hall", "piplupfly", "pnmetropolitano2025", "prappas", "primavero", "rafish", "Ran22", "rasv2206", "rnjemiller", "rodrigomvz", "rodriguezdvd", "rutacolibripa", "ryan", "samuelvd (you)", "sandypmg", "silesc", "sirmorgue", "sofiamock10", "sofiamock12", "sofie", "sofienordtveit25", "solracarias", "sophschwarz", "stephania", "StevenFurino", "tatiana10", "thomasyanik", "tin0", "tropico28", "turismo", "Ulmo22", "valelen12", "vibranddin", "victoria18", "vvvivian", "ximenadelag5", "yesicabatista77", "yesitssyass15", "yolandaeleta"]
+  },
+  "map": {
+    "1103": ["lb_000228"],
+    "aisveth1111": ["lb_000151"],
+    "alanyscast03": ["lb_000225"],
+    "ale2024": ["lb_000240"],
+    "alemejia": ["lb_000241"],
+    "Alexandra": ["lb_000383", "lb_000386", "lb_000389", "lb_000393", "lb_000395", "lb_000399", "lb_000402", "lb_000407", "lb_000409"],
+    "analucia2126": ["lb_000336", "lb_000337"],
+    "anastacia": ["lb_000031"],
+    "angeliep": ["lb_000105"],
+    "anghie3": ["lb_000242"],
+    "ann31": ["lb_000423", "lb_000432"],
+    "annmariee": ["lb_000370"],
+    "anthonybj": ["lb_000347", "lb_000353", "lb_000357"],
+    "aolmedo13": ["lb_000237"],
+    "arisita24": ["lb_000238"],
+    "ashergunn": ["lb_000356", "lb_000420", "lb_000450", "lb_000462", "lb_000463"],
+    "audrico12": ["lb_000229"],
+    "aurinda25": ["lb_000145", "lb_000258", "lb_000330"],
+    "barbaravau": ["lb_000338"],
+    "brader": ["lb_000275"],
+    "briittlaw": ["lb_000219"],
+    "Bubba2005": ["lb_000425", "lb_000426", "lb_000427", "lb_000428", "lb_000429"],
+    "carlatinoco": ["lb_000367", "lb_000419"],
+    "carlosicaza": ["lb_000113"],
+    "cinnamon": ["lb_000027"],
+    "conker1190": ["lb_000375"],
+    "crestafijado": ["lb_000210"],
+    "cruz09": ["lb_000355", "lb_000366"],
+    "crysty26": ["lb_000260", "lb_000272"],
+    "cstandsforc": ["lb_000075"],
+    "daivid357": ["lb_000199"],
+    "daviddan31": ["lb_000243"],
+    "deboramelo": ["lb_000216"],
+    "defgyuu": ["lb_000217"],
+    "dereckm1109": ["lb_000220"],
+    "diegooiledup": ["lb_000230"],
+    "elvis90": ["lb_000066", "lb_000067", "lb_000106"],
+    "emarple": ["lb_000093"],
+    "erica": ["lb_000112"],
+    "eunjinwi": ["lb_000026"],
+    "fansilgar610": ["lb_000232"],
+    "fernand1t0": ["lb_000111"],
+    "francestoler": ["lb_000139"],
+    "gene": ["lb_000104"],
+    "geneeee": ["lb_000231"],
+    "geografo0787": ["lb_000064"],
+    "gesdominguez": ["lb_000152"],
+    "ghamra": ["lb_000252", "lb_000276"],
+    "godsmonsx": ["lb_000212"],
+    "godzhira01": ["lb_000033"],
+    "grettelp28": ["lb_000227"],
+    "gualbertobecerra": ["lb_000295"],
+    "helemiqa": ["lb_000326", "lb_000373"],
+    "hudutsuz11": ["lb_000226"],
+    "isabelcuadros": ["lb_000354"],
+    "ismarie": ["lb_000114"],
+    "itzelromero1989": ["lb_000059", "lb_000062", "lb_000065", "lb_000069", "lb_000070"],
+    "jackelinesnz": ["lb_000311", "lb_000323", "lb_000325"],
+    "jafe": ["lb_000233"],
+    "jbozz": ["lb_000223"],
+    "jiaxi": ["lb_000025"],
+    "juanpablo": ["lb_000197"],
+    "jungwanan": ["lb_000034", "lb_000039"],
+    "Kath": ["lb_000274", "lb_000339", "lb_000340", "lb_000342", "lb_000343", "lb_000346", "lb_000350", "lb_000365"],
+    "keving": ["lb_000021", "lb_000035", "lb_000041", "lb_000045", "lb_000049", "lb_000050", "lb_000072", "lb_000081", "lb_000083", "lb_000092", "lb_000095", "lb_000097", "lb_000115", "lb_000142", "lb_000144", "lb_000157", "lb_000173", "lb_000182", "lb_000183", "lb_000186", "lb_000187", "lb_000188", "lb_000363", "lb_000411", "lb_000422"],
+    "kole": ["lb_000218"],
+    "loren": ["lb_000058"],
+    "luck": ["lb_000043"],
+    "luis1490": ["lb_000103", "lb_000107", "lb_000116"],
+    "luisito2118": ["lb_000213"],
+    "mac0107": ["lb_000201", "lb_000203", "lb_000221"],
+    "macrophotopanama": ["lb_000077"],
+    "maelisa3008": ["lb_000101"],
+    "maila": ["lb_000076"],
+    "malan": ["lb_000378"],
+    "mantidfly": ["lb_000174", "lb_000177"],
+    "mar3trex77": ["lb_000222"],
+    "maria1890": ["lb_000002", "lb_000006", "lb_000012", "lb_000037", "lb_000046", "lb_000071", "lb_000078", "lb_000080", "lb_000094", "lb_000096", "lb_000098", "lb_000100", "lb_000108", "lb_000131", "lb_000133", "lb_000134", "lb_000135", "lb_000136", "lb_000137", "lb_000138", "lb_000140", "lb_000147", "lb_000149", "lb_000161", "lb_000181", "lb_000205", "lb_000251", "lb_000256", "lb_000284", "lb_000296", "lb_000308", "lb_000313", "lb_000327", "lb_000331", "lb_000333", "lb_000335", "lb_000341", "lb_000344", "lb_000345", "lb_000349", "lb_000364", "lb_000377"],
+    "marianne30": ["lb_000352", "lb_000372"],
+    "marianto": ["lb_000017"],
+    "Max Larrive": ["lb_000156", "lb_000381", "lb_000410", "lb_000412", "lb_000413", "lb_000414", "lb_000415", "lb_000416", "lb_000417", "lb_000430", "lb_000431", "lb_000433", "lb_000434", "lb_000435", "lb_000436", "lb_000437"],
+    "mayor": ["lb_000110"],
+    "mejia11": ["lb_000224"],
+    "mendozambada22": ["lb_000020", "lb_000047", "lb_000127"],
+    "mike246": ["lb_000016"],
+    "mikich": ["lb_000371"],
+    "minu": ["lb_000204", "lb_000244"],
+    "mirella": ["lb_000359"],
+    "monarca": ["lb_000214"],
+    "mrdaag": ["lb_000200"],
+    "murillo25": ["lb_000215"],
+    "nahe07": ["lb_000234"],
+    "nataliabarahonaarias": ["lb_000028"],
+    "nike": ["lb_000109"],
+    "owlwhisperer": ["lb_000309", "lb_000310", "lb_000314", "lb_000315", "lb_000319", "lb_000321", "lb_000332"],
+    "panamaspirit": ["lb_000301"],
+    "peter_hall": ["lb_000384", "lb_000385", "lb_000388", "lb_000391", "lb_000394", "lb_000397", "lb_000400", "lb_000404", "lb_000406", "lb_000453", "lb_000454", "lb_000455", "lb_000456", "lb_000457", "lb_000458", "lb_000459", "lb_000460", "lb_000461"],
+    "piplupfly": ["lb_000195"],
+    "pnmetropolitano2025": ["lb_000068"],
+    "prappas": ["lb_000117", "lb_000118", "lb_000120", "lb_000121", "lb_000122", "lb_000123", "lb_000125", "lb_000126", "lb_000128", "lb_000129", "lb_000382", "lb_000387", "lb_000390", "lb_000392", "lb_000396", "lb_000398", "lb_000401", "lb_000403", "lb_000405", "lb_000408", "lb_000438", "lb_000439", "lb_000440", "lb_000441", "lb_000442", "lb_000443", "lb_000444", "lb_000445", "lb_000446", "lb_000447", "lb_000448", "lb_000449", "lb_000451"],
+    "primavero": ["lb_000153"],
+    "rafish": ["lb_000376"],
+    "Ran22": ["lb_000452"],
+    "rasv2206": ["lb_000198", "lb_000235"],
+    "rnjemiller": ["lb_000148", "lb_000150"],
+    "rodrigomvz": ["lb_000360", "lb_000362", "lb_000368", "lb_000374"],
+    "rodriguezdvd": ["lb_000073"],
+    "rutacolibripa": ["lb_000001", "lb_000162", "lb_000163", "lb_000166", "lb_000172"],
+    "ryan": ["lb_000245"],
+    "samuelvd (you)": ["lb_000079", "lb_000099", "lb_000124", "lb_000130", "lb_000271", "lb_000280", "lb_000286", "lb_000320", "lb_000324", "lb_000328", "lb_000348"],
+    "sandypmg": ["lb_000334"],
+    "silesc": ["lb_000074"],
+    "sirmorgue": ["lb_000369", "lb_000380"],
+    "sofiamock10": ["lb_000029"],
+    "sofiamock12": ["lb_000022", "lb_000023"],
+    "sofie": ["lb_000351"],
+    "sofienordtveit25": ["lb_000030"],
+    "solracarias": ["lb_000268"],
+    "sophschwarz": ["lb_000024"],
+    "stephania": ["lb_000211"],
+    "StevenFurino": ["lb_000292", "lb_000293", "lb_000298", "lb_000299", "lb_000302", "lb_000304", "lb_000306", "lb_000312", "lb_000316", "lb_000317", "lb_000318"],
+    "tatiana10": ["lb_000236"],
+    "thomasyanik": ["lb_000379"],
+    "tin0": ["lb_000082", "lb_000084", "lb_000085", "lb_000086", "lb_000087", "lb_000088", "lb_000089", "lb_000090", "lb_000091", "lb_000102", "lb_000119", "lb_000141", "lb_000143", "lb_000146", "lb_000154", "lb_000155", "lb_000158", "lb_000159", "lb_000160", "lb_000164", "lb_000165", "lb_000167", "lb_000168", "lb_000169", "lb_000170", "lb_000171", "lb_000175", "lb_000176", "lb_000178", "lb_000179", "lb_000180", "lb_000184", "lb_000185", "lb_000189", "lb_000190", "lb_000191", "lb_000192", "lb_000193", "lb_000194", "lb_000196", "lb_000206", "lb_000207", "lb_000208", "lb_000209", "lb_000247", "lb_000248", "lb_000249", "lb_000250", "lb_000253", "lb_000254", "lb_000255", "lb_000257", "lb_000259", "lb_000261", "lb_000262", "lb_000263", "lb_000264", "lb_000265", "lb_000266", "lb_000267", "lb_000269", "lb_000270", "lb_000273", "lb_000278", "lb_000279", "lb_000281", "lb_000282", "lb_000283", "lb_000287", "lb_000288", "lb_000289", "lb_000290", "lb_000291", "lb_000294", "lb_000297", "lb_000300", "lb_000303", "lb_000305", "lb_000307"],
+    "tropico28": ["lb_000418"],
+    "turismo": ["lb_000277"],
+    "Ulmo22": ["lb_000285", "lb_000322", "lb_000329", "lb_000421"],
+    "valelen12": ["lb_000239"],
+    "vibranddin": ["lb_000358"],
+    "victoria18": ["lb_000202"],
+    "vvvivian": ["lb_000032"],
+    "ximenadelag5": ["lb_000361"],
+    "yesicabatista77": ["lb_000003", "lb_000004", "lb_000005", "lb_000007", "lb_000008", "lb_000010", "lb_000011", "lb_000013", "lb_000014", "lb_000015", "lb_000018", "lb_000019", "lb_000036", "lb_000038", "lb_000040", "lb_000042", "lb_000044", "lb_000048", "lb_000051", "lb_000052", "lb_000053", "lb_000054", "lb_000055", "lb_000056", "lb_000057", "lb_000060", "lb_000061", "lb_000063", "lb_000424"],
+    "yesitssyass15": ["lb_000246"],
+    "yolandaeleta": ["lb_000009", "lb_000132"]
+  },
+  "group": ["user_leaderboard"]
+}</script>
+</div>
+</div>
+</div>
+</div>
+<div class="report-main-panel">
+<div class="table-widget-panel">
+<div id="leader_footer_lb_NA_124122" class="rank-footer"></div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-d06005ad348ce8ee752c" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-d06005ad348ce8ee752c">{"x":{"crosstalkOptions":{"key":["lb_000001","lb_000002","lb_000003","lb_000004","lb_000005","lb_000006","lb_000007","lb_000008","lb_000009","lb_000010","lb_000011","lb_000012","lb_000013","lb_000014","lb_000015","lb_000016","lb_000017","lb_000018","lb_000019","lb_000020","lb_000021","lb_000022","lb_000023","lb_000024","lb_000025","lb_000026","lb_000027","lb_000028","lb_000029","lb_000030","lb_000031","lb_000032","lb_000033","lb_000034","lb_000035","lb_000036","lb_000037","lb_000038","lb_000039","lb_000040","lb_000041","lb_000042","lb_000043","lb_000044","lb_000045","lb_000046","lb_000047","lb_000048","lb_000049","lb_000050","lb_000051","lb_000052","lb_000053","lb_000054","lb_000055","lb_000056","lb_000057","lb_000058","lb_000059","lb_000060","lb_000061","lb_000062","lb_000063","lb_000064","lb_000065","lb_000066","lb_000067","lb_000068","lb_000069","lb_000070","lb_000071","lb_000072","lb_000073","lb_000074","lb_000075","lb_000076","lb_000077","lb_000078","lb_000079","lb_000080","lb_000081","lb_000082","lb_000083","lb_000084","lb_000085","lb_000086","lb_000087","lb_000088","lb_000089","lb_000090","lb_000091","lb_000092","lb_000093","lb_000094","lb_000095","lb_000096","lb_000097","lb_000098","lb_000099","lb_000100","lb_000101","lb_000102","lb_000103","lb_000104","lb_000105","lb_000106","lb_000107","lb_000108","lb_000109","lb_000110","lb_000111","lb_000112","lb_000113","lb_000114","lb_000115","lb_000116","lb_000117","lb_000118","lb_000119","lb_000120","lb_000121","lb_000122","lb_000123","lb_000124","lb_000125","lb_000126","lb_000127","lb_000128","lb_000129","lb_000130","lb_000131","lb_000132","lb_000133","lb_000134","lb_000135","lb_000136","lb_000137","lb_000138","lb_000139","lb_000140","lb_000141","lb_000142","lb_000143","lb_000144","lb_000145","lb_000146","lb_000147","lb_000148","lb_000149","lb_000150","lb_000151","lb_000152","lb_000153","lb_000154","lb_000155","lb_000156","lb_000157","lb_000158","lb_000159","lb_000160","lb_000161","lb_000162","lb_000163","lb_000164","lb_000165","lb_000166","lb_000167","lb_000168","lb_000169","lb_000170","lb_000171","lb_000172","lb_000173","lb_000174","lb_000175","lb_000176","lb_000177","lb_000178","lb_000179","lb_000180","lb_000181","lb_000182","lb_000183","lb_000184","lb_000185","lb_000186","lb_000187","lb_000188","lb_000189","lb_000190","lb_000191","lb_000192","lb_000193","lb_000194","lb_000195","lb_000196","lb_000197","lb_000198","lb_000199","lb_000200","lb_000201","lb_000202","lb_000203","lb_000204","lb_000205","lb_000206","lb_000207","lb_000208","lb_000209","lb_000210","lb_000211","lb_000212","lb_000213","lb_000214","lb_000215","lb_000216","lb_000217","lb_000218","lb_000219","lb_000220","lb_000221","lb_000222","lb_000223","lb_000224","lb_000225","lb_000226","lb_000227","lb_000228","lb_000229","lb_000230","lb_000231","lb_000232","lb_000233","lb_000234","lb_000235","lb_000236","lb_000237","lb_000238","lb_000239","lb_000240","lb_000241","lb_000242","lb_000243","lb_000244","lb_000245","lb_000246","lb_000247","lb_000248","lb_000249","lb_000250","lb_000251","lb_000252","lb_000253","lb_000254","lb_000255","lb_000256","lb_000257","lb_000258","lb_000259","lb_000260","lb_000261","lb_000262","lb_000263","lb_000264","lb_000265","lb_000266","lb_000267","lb_000268","lb_000269","lb_000270","lb_000271","lb_000272","lb_000273","lb_000274","lb_000275","lb_000276","lb_000277","lb_000278","lb_000279","lb_000280","lb_000281","lb_000282","lb_000283","lb_000284","lb_000285","lb_000286","lb_000287","lb_000288","lb_000289","lb_000290","lb_000291","lb_000292","lb_000293","lb_000294","lb_000295","lb_000296","lb_000297","lb_000298","lb_000299","lb_000300","lb_000301","lb_000302","lb_000303","lb_000304","lb_000305","lb_000306","lb_000307","lb_000308","lb_000309","lb_000310","lb_000311","lb_000312","lb_000313","lb_000314","lb_000315","lb_000316","lb_000317","lb_000318","lb_000319","lb_000320","lb_000321","lb_000322","lb_000323","lb_000324","lb_000325","lb_000326","lb_000327","lb_000328","lb_000329","lb_000330","lb_000331","lb_000332","lb_000333","lb_000334","lb_000335","lb_000336","lb_000337","lb_000338","lb_000339","lb_000340","lb_000341","lb_000342","lb_000343","lb_000344","lb_000345","lb_000346","lb_000347","lb_000348","lb_000349","lb_000350","lb_000351","lb_000352","lb_000353","lb_000354","lb_000355","lb_000356","lb_000357","lb_000358","lb_000359","lb_000360","lb_000361","lb_000362","lb_000363","lb_000364","lb_000365","lb_000366","lb_000367","lb_000368","lb_000369","lb_000370","lb_000371","lb_000372","lb_000373","lb_000374","lb_000375","lb_000376","lb_000377","lb_000378","lb_000379","lb_000380","lb_000381","lb_000382","lb_000383","lb_000384","lb_000385","lb_000386","lb_000387","lb_000388","lb_000389","lb_000390","lb_000391","lb_000392","lb_000393","lb_000394","lb_000395","lb_000396","lb_000397","lb_000398","lb_000399","lb_000400","lb_000401","lb_000402","lb_000403","lb_000404","lb_000405","lb_000406","lb_000407","lb_000408","lb_000409","lb_000410","lb_000411","lb_000412","lb_000413","lb_000414","lb_000415","lb_000416","lb_000417","lb_000418","lb_000419","lb_000420","lb_000421","lb_000422","lb_000423","lb_000424","lb_000425","lb_000426","lb_000427","lb_000428","lb_000429","lb_000430","lb_000431","lb_000432","lb_000433","lb_000434","lb_000435","lb_000436","lb_000437","lb_000438","lb_000439","lb_000440","lb_000441","lb_000442","lb_000443","lb_000444","lb_000445","lb_000446","lb_000447","lb_000448","lb_000449","lb_000450","lb_000451","lb_000452","lb_000453","lb_000454","lb_000455","lb_000456","lb_000457","lb_000458","lb_000459","lb_000460","lb_000461","lb_000462","lb_000463"],"group":"user_leaderboard"},"filter":"none","vertical":false,"caption":"<caption>Leaderboard rows (reactive to filters)<\/caption>","data":[["lb_000001","lb_000002","lb_000003","lb_000004","lb_000005","lb_000006","lb_000007","lb_000008","lb_000009","lb_000010","lb_000011","lb_000012","lb_000013","lb_000014","lb_000015","lb_000016","lb_000017","lb_000018","lb_000019","lb_000020","lb_000021","lb_000022","lb_000023","lb_000024","lb_000025","lb_000026","lb_000027","lb_000028","lb_000029","lb_000030","lb_000031","lb_000032","lb_000033","lb_000034","lb_000035","lb_000036","lb_000037","lb_000038","lb_000039","lb_000040","lb_000041","lb_000042","lb_000043","lb_000044","lb_000045","lb_000046","lb_000047","lb_000048","lb_000049","lb_000050","lb_000051","lb_000052","lb_000053","lb_000054","lb_000055","lb_000056","lb_000057","lb_000058","lb_000059","lb_000060","lb_000061","lb_000062","lb_000063","lb_000064","lb_000065","lb_000066","lb_000067","lb_000068","lb_000069","lb_000070","lb_000071","lb_000072","lb_000073","lb_000074","lb_000075","lb_000076","lb_000077","lb_000078","lb_000079","lb_000080","lb_000081","lb_000082","lb_000083","lb_000084","lb_000085","lb_000086","lb_000087","lb_000088","lb_000089","lb_000090","lb_000091","lb_000092","lb_000093","lb_000094","lb_000095","lb_000096","lb_000097","lb_000098","lb_000099","lb_000100","lb_000101","lb_000102","lb_000103","lb_000104","lb_000105","lb_000106","lb_000107","lb_000108","lb_000109","lb_000110","lb_000111","lb_000112","lb_000113","lb_000114","lb_000115","lb_000116","lb_000117","lb_000118","lb_000119","lb_000120","lb_000121","lb_000122","lb_000123","lb_000124","lb_000125","lb_000126","lb_000127","lb_000128","lb_000129","lb_000130","lb_000131","lb_000132","lb_000133","lb_000134","lb_000135","lb_000136","lb_000137","lb_000138","lb_000139","lb_000140","lb_000141","lb_000142","lb_000143","lb_000144","lb_000145","lb_000146","lb_000147","lb_000148","lb_000149","lb_000150","lb_000151","lb_000152","lb_000153","lb_000154","lb_000155","lb_000156","lb_000157","lb_000158","lb_000159","lb_000160","lb_000161","lb_000162","lb_000163","lb_000164","lb_000165","lb_000166","lb_000167","lb_000168","lb_000169","lb_000170","lb_000171","lb_000172","lb_000173","lb_000174","lb_000175","lb_000176","lb_000177","lb_000178","lb_000179","lb_000180","lb_000181","lb_000182","lb_000183","lb_000184","lb_000185","lb_000186","lb_000187","lb_000188","lb_000189","lb_000190","lb_000191","lb_000192","lb_000193","lb_000194","lb_000195","lb_000196","lb_000197","lb_000198","lb_000199","lb_000200","lb_000201","lb_000202","lb_000203","lb_000204","lb_000205","lb_000206","lb_000207","lb_000208","lb_000209","lb_000210","lb_000211","lb_000212","lb_000213","lb_000214","lb_000215","lb_000216","lb_000217","lb_000218","lb_000219","lb_000220","lb_000221","lb_000222","lb_000223","lb_000224","lb_000225","lb_000226","lb_000227","lb_000228","lb_000229","lb_000230","lb_000231","lb_000232","lb_000233","lb_000234","lb_000235","lb_000236","lb_000237","lb_000238","lb_000239","lb_000240","lb_000241","lb_000242","lb_000243","lb_000244","lb_000245","lb_000246","lb_000247","lb_000248","lb_000249","lb_000250","lb_000251","lb_000252","lb_000253","lb_000254","lb_000255","lb_000256","lb_000257","lb_000258","lb_000259","lb_000260","lb_000261","lb_000262","lb_000263","lb_000264","lb_000265","lb_000266","lb_000267","lb_000268","lb_000269","lb_000270","lb_000271","lb_000272","lb_000273","lb_000274","lb_000275","lb_000276","lb_000277","lb_000278","lb_000279","lb_000280","lb_000281","lb_000282","lb_000283","lb_000284","lb_000285","lb_000286","lb_000287","lb_000288","lb_000289","lb_000290","lb_000291","lb_000292","lb_000293","lb_000294","lb_000295","lb_000296","lb_000297","lb_000298","lb_000299","lb_000300","lb_000301","lb_000302","lb_000303","lb_000304","lb_000305","lb_000306","lb_000307","lb_000308","lb_000309","lb_000310","lb_000311","lb_000312","lb_000313","lb_000314","lb_000315","lb_000316","lb_000317","lb_000318","lb_000319","lb_000320","lb_000321","lb_000322","lb_000323","lb_000324","lb_000325","lb_000326","lb_000327","lb_000328","lb_000329","lb_000330","lb_000331","lb_000332","lb_000333","lb_000334","lb_000335","lb_000336","lb_000337","lb_000338","lb_000339","lb_000340","lb_000341","lb_000342","lb_000343","lb_000344","lb_000345","lb_000346","lb_000347","lb_000348","lb_000349","lb_000350","lb_000351","lb_000352","lb_000353","lb_000354","lb_000355","lb_000356","lb_000357","lb_000358","lb_000359","lb_000360","lb_000361","lb_000362","lb_000363","lb_000364","lb_000365","lb_000366","lb_000367","lb_000368","lb_000369","lb_000370","lb_000371","lb_000372","lb_000373","lb_000374","lb_000375","lb_000376","lb_000377","lb_000378","lb_000379","lb_000380","lb_000381","lb_000382","lb_000383","lb_000384","lb_000385","lb_000386","lb_000387","lb_000388","lb_000389","lb_000390","lb_000391","lb_000392","lb_000393","lb_000394","lb_000395","lb_000396","lb_000397","lb_000398","lb_000399","lb_000400","lb_000401","lb_000402","lb_000403","lb_000404","lb_000405","lb_000406","lb_000407","lb_000408","lb_000409","lb_000410","lb_000411","lb_000412","lb_000413","lb_000414","lb_000415","lb_000416","lb_000417","lb_000418","lb_000419","lb_000420","lb_000421","lb_000422","lb_000423","lb_000424","lb_000425","lb_000426","lb_000427","lb_000428","lb_000429","lb_000430","lb_000431","lb_000432","lb_000433","lb_000434","lb_000435","lb_000436","lb_000437","lb_000438","lb_000439","lb_000440","lb_000441","lb_000442","lb_000443","lb_000444","lb_000445","lb_000446","lb_000447","lb_000448","lb_000449","lb_000450","lb_000451","lb_000452","lb_000453","lb_000454","lb_000455","lb_000456","lb_000457","lb_000458","lb_000459","lb_000460","lb_000461","lb_000462","lb_000463"],["2025-12-28","2025-12-26","2025-12-25","2025-12-21","2025-12-19","2025-12-17","2025-12-14","2025-12-11","2025-12-11","2025-12-07","2025-12-05","2025-11-29","2025-11-29","2025-11-28","2025-11-27","2025-11-26","2025-11-26","2025-11-26","2025-11-25","2025-11-24","2025-11-23","2025-11-21","2025-11-21","2025-11-20","2025-11-20","2025-11-20","2025-11-20","2025-11-20","2025-11-20","2025-11-20","2025-11-20","2025-11-20","2025-11-20","2025-11-17","2025-11-17","2025-11-15","2025-11-15","2025-11-14","2025-11-13","2025-11-13","2025-11-12","2025-11-12","2025-11-12","2025-11-09","2025-11-09","2025-11-08","2025-11-08","2025-11-08","2025-11-02","2025-11-02","2025-11-02","2025-11-01","2025-10-28","2025-10-26","2025-10-24","2025-10-23","2025-10-22","2025-10-22","2025-10-21","2025-10-21","2025-10-19","2025-10-19","2025-10-18","2025-10-18","2025-10-17","2025-10-15","2025-10-13","2025-10-10","2025-10-05","2025-09-30","2025-09-28","2025-09-27","2025-09-27","2025-09-26","2025-09-24","2025-09-24","2025-09-22","2025-09-19","2025-09-14","2025-09-11","2025-08-24","2025-08-18","2025-08-17","2025-08-17","2025-08-15","2025-08-14","2025-08-13","2025-08-11","2025-08-09","2025-08-07","2025-08-06","2025-08-03","2025-08-01","2025-07-27","2025-07-22","2025-07-15","2025-07-13","2025-07-12","2025-07-10","2025-07-09","2025-07-05","2025-07-03","2025-07-01","2025-06-28","2025-06-28","2025-06-24","2025-06-24","2025-06-22","2025-06-22","2025-06-21","2025-06-21","2025-06-21","2025-06-21","2025-06-21","2025-06-15","2025-06-15","2025-05-23","2025-05-22","2025-05-22","2025-05-21","2025-05-20","2025-05-19","2025-05-19","2025-05-19","2025-05-17","2025-05-16","2025-05-12","2025-05-11","2025-05-10","2025-05-03","2025-05-01","2025-04-29","2025-04-24","2025-04-18","2025-04-14","2025-04-12","2025-04-11","2025-04-10","2025-04-09","2025-04-08","2025-04-07","2025-04-06","2025-04-06","2025-04-05","2025-04-03","2025-04-01","2025-03-31","2025-03-27","2025-03-27","2025-03-25","2025-03-16","2025-03-16","2025-03-12","2025-03-08","2025-03-05","2025-03-04","2025-03-04","2025-03-04","2025-03-02","2025-03-01","2025-03-01","2025-02-28","2025-02-26","2025-02-24","2025-02-23","2025-02-22","2025-02-21","2025-02-18","2025-02-16","2025-02-15","2025-02-10","2025-02-10","2025-02-09","2025-02-09","2025-02-08","2025-02-07","2025-02-07","2025-02-07","2025-02-05","2025-02-02","2025-02-01","2025-01-26","2025-01-19","2025-01-13","2025-01-08","2024-12-26","2024-12-25","2024-12-11","2024-11-16","2024-11-12","2024-11-11","2024-11-10","2024-11-09","2024-11-08","2024-11-05","2024-11-05","2024-11-01","2024-11-01","2024-10-30","2024-10-30","2024-10-30","2024-10-30","2024-10-29","2024-10-29","2024-10-26","2024-10-23","2024-10-21","2024-10-19","2024-10-18","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-17","2024-10-16","2024-10-15","2024-10-13","2024-10-12","2024-10-12","2024-10-11","2024-10-07","2024-10-06","2024-10-04","2024-10-03","2024-10-03","2024-09-29","2024-09-26","2024-09-25","2024-09-24","2024-09-23","2024-09-22","2024-09-21","2024-09-19","2024-09-15","2024-09-14","2024-09-14","2024-09-13","2024-09-12","2024-09-12","2024-09-12","2024-09-11","2024-09-11","2024-09-10","2024-09-10","2024-09-06","2024-08-30","2024-08-29","2024-08-28","2024-08-28","2024-08-26","2024-08-25","2024-08-25","2024-08-24","2024-08-23","2024-08-18","2024-08-18","2024-08-17","2024-08-16","2024-08-15","2024-08-15","2024-08-15","2024-08-15","2024-08-15","2024-08-15","2024-08-14","2024-08-14","2024-08-13","2024-08-13","2024-08-13","2024-08-12","2024-08-12","2024-08-11","2024-08-11","2024-08-09","2024-08-09","2024-08-09","2024-08-06","2024-08-05","2024-08-05","2024-08-04","2024-08-04","2024-08-04","2024-08-03","2024-08-02","2024-07-31","2024-07-30","2024-07-28","2024-07-27","2024-07-26","2024-07-26","2024-07-25","2024-07-23","2024-07-23","2024-07-22","2024-07-22","2024-07-21","2024-07-20","2024-07-20","2024-07-19","2024-07-19","2024-07-14","2024-07-12","2024-07-06","2024-07-04","2024-06-29","2024-06-29","2024-06-28","2024-06-27","2024-06-21","2024-06-18","2024-06-13","2024-06-12","2024-06-10","2024-06-09","2024-06-08","2024-06-07","2024-06-07","2024-06-04","2024-06-04","2024-06-01","2024-05-31","2024-05-31","2024-05-30","2024-05-29","2024-05-27","2024-05-26","2024-05-25","2024-05-25","2024-05-25","2024-05-23","2024-05-23","2024-05-23","2024-05-22","2024-05-21","2024-05-21","2024-05-20","2024-05-20","2024-05-19","2024-05-19","2024-05-19","2024-05-19","2024-05-19","2024-05-19","2024-05-19","2024-05-16","2024-04-30","2024-03-17","2024-02-14","2024-01-25","2023-12-12","2023-12-12","2023-12-12","2023-12-11","2023-12-11","2023-12-11","2023-12-10","2023-12-10","2023-12-10","2023-12-09","2023-12-09","2023-12-09","2023-12-08","2023-12-08","2023-12-08","2023-12-08","2023-12-08","2023-12-08","2023-12-07","2023-12-07","2023-12-07","2023-12-06","2023-12-06","2023-12-05","2023-12-05","2023-12-05","2023-12-04","2023-11-30","2023-11-15","2023-11-14","2023-11-14","2023-11-13","2023-11-12","2023-11-11","2023-11-10","2023-11-09","2023-09-23","2023-08-13","2023-07-29","2023-07-23","2023-05-06","2023-03-26","2023-02-10","2023-02-05","2023-02-04","2023-02-03","2023-02-02","2023-02-01","2023-01-29","2023-01-28","2023-01-28","2023-01-27","2023-01-26","2023-01-25","2023-01-24","2023-01-23","2022-08-25","2022-08-24","2022-08-24","2022-08-23","2022-08-22","2022-08-22","2022-08-21","2022-08-20","2022-08-19","2022-08-15","2022-08-14","2022-08-13","2022-08-13","2022-08-12","2021-12-12","2021-12-09","2021-12-07","2021-12-05","2021-12-04","2021-12-03","2021-12-02","2021-12-01","2021-11-25","2021-11-24","2021-06-05","2021-04-21"],[2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2025,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2024,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2023,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2022,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021,2021],["Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama"],["Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Panama","Panama","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Panama","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Panama","Coclé","Panama","Coclé","Coclé","Panama","Panama","Coclé","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Coclé","Panama","Panama","Panama","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Coclé","Panama","Panama","Coclé","Coclé","Coclé","Panama","Coclé","Panama","Panama","Coclé","Panama","Panama","Panama","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Coclé","Coclé","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Coclé","Coclé","Panama","Panama","Panama","Coclé","Coclé","Coclé","Panama","Panama","Panama","Coclé","Coclé","Panama","Coclé","Coclé","Coclé","Coclé","Coclé","Panama","Panama","Coclé","Coclé","Coclé","Coclé","Panama","Coclé","Coclé","Panama","Panama","Panama","Coclé","Coclé","Panama","Panama","Coclé","Coclé","Panama","Coclé","Panama","Panama","Coclé","Panama","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Coclé","Coclé","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Coclé","Coclé","Coclé","Coclé","Panama","Coclé","Coclé","Panama","Panama","Coclé","Panama","Coclé","Panama","Coclé","Coclé","Coclé","Coclé","Coclé","Coclé","Coclé","Panama","Coclé","Coclé","Coclé","Panama","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Panama","Coclé","Coclé","Panama","Panama","Coclé","Coclé","Coclé","Panama","Coclé","Coclé","Coclé","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Panama","Panama","Panama","Panama","Coclé","Panama","Coclé","Coclé","Coclé","Panama","Panama","Panama","Coclé","Coclé","Coclé","Coclé","Coclé","Coclé","Coclé","Coclé","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Panama","Coclé","Coclé","Coclé","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Panama","Coclé","Coclé","Coclé","Coclé","Panama","Panama","Panama","Panama"],["rutacolibripa","maria1890","yesicabatista77","yesicabatista77","yesicabatista77","maria1890","yesicabatista77","yesicabatista77","yolandaeleta","yesicabatista77","yesicabatista77","maria1890","yesicabatista77","yesicabatista77","yesicabatista77","mike246","marianto","yesicabatista77","yesicabatista77","mendozambada22","keving","sofiamock12","sofiamock12","sophschwarz","jiaxi","eunjinwi","cinnamon","nataliabarahonaarias","sofiamock10","sofienordtveit25","anastacia","vvvivian","godzhira01","jungwanan","keving","yesicabatista77","maria1890","yesicabatista77","jungwanan","yesicabatista77","keving","yesicabatista77","luck","yesicabatista77","keving","maria1890","mendozambada22","yesicabatista77","keving","keving","yesicabatista77","yesicabatista77","yesicabatista77","yesicabatista77","yesicabatista77","yesicabatista77","yesicabatista77","loren","itzelromero1989","yesicabatista77","yesicabatista77","itzelromero1989","yesicabatista77","geografo0787","itzelromero1989","elvis90","elvis90","pnmetropolitano2025","itzelromero1989","itzelromero1989","maria1890","keving","rodriguezdvd","silesc","cstandsforc","maila","macrophotopanama","maria1890","samuelvd (you)","maria1890","keving","tin0","keving","tin0","tin0","tin0","tin0","tin0","tin0","tin0","tin0","keving","emarple","maria1890","keving","maria1890","keving","maria1890","samuelvd (you)","maria1890","maelisa3008","tin0","luis1490","gene","angeliep","elvis90","luis1490","maria1890","nike","mayor","fernand1t0","erica","carlosicaza","ismarie","keving","luis1490","prappas","prappas","tin0","prappas","prappas","prappas","prappas","samuelvd (you)","prappas","prappas","mendozambada22","prappas","prappas","samuelvd (you)","maria1890","yolandaeleta","maria1890","maria1890","maria1890","maria1890","maria1890","maria1890","francestoler","maria1890","tin0","keving","tin0","keving","aurinda25","tin0","maria1890","rnjemiller","maria1890","rnjemiller","aisveth1111","gesdominguez","primavero","tin0","tin0","Max Larrive","keving","tin0","tin0","tin0","maria1890","rutacolibripa","rutacolibripa","tin0","tin0","rutacolibripa","tin0","tin0","tin0","tin0","tin0","rutacolibripa","keving","mantidfly","tin0","tin0","mantidfly","tin0","tin0","tin0","maria1890","keving","keving","tin0","tin0","keving","keving","keving","tin0","tin0","tin0","tin0","tin0","tin0","piplupfly","tin0","juanpablo","rasv2206","daivid357","mrdaag","mac0107","victoria18","mac0107","minu","maria1890","tin0","tin0","tin0","tin0","crestafijado","stephania","godsmonsx","luisito2118","monarca","murillo25","deboramelo","defgyuu","kole","briittlaw","dereckm1109","mac0107","mar3trex77","jbozz","mejia11","alanyscast03","hudutsuz11","grettelp28","1103","audrico12","diegooiledup","geneeee","fansilgar610","jafe","nahe07","rasv2206","tatiana10","aolmedo13","arisita24","valelen12","ale2024","alemejia","anghie3","daviddan31","minu","ryan","yesitssyass15","tin0","tin0","tin0","tin0","maria1890","ghamra","tin0","tin0","tin0","maria1890","tin0","aurinda25","tin0","crysty26","tin0","tin0","tin0","tin0","tin0","tin0","tin0","solracarias","tin0","tin0","samuelvd (you)","crysty26","tin0","Kath","brader","ghamra","turismo","tin0","tin0","samuelvd (you)","tin0","tin0","tin0","maria1890","Ulmo22","samuelvd (you)","tin0","tin0","tin0","tin0","tin0","StevenFurino","StevenFurino","tin0","gualbertobecerra","maria1890","tin0","StevenFurino","StevenFurino","tin0","panamaspirit","StevenFurino","tin0","StevenFurino","tin0","StevenFurino","tin0","maria1890","owlwhisperer","owlwhisperer","jackelinesnz","StevenFurino","maria1890","owlwhisperer","owlwhisperer","StevenFurino","StevenFurino","StevenFurino","owlwhisperer","samuelvd (you)","owlwhisperer","Ulmo22","jackelinesnz","samuelvd (you)","jackelinesnz","helemiqa","maria1890","samuelvd (you)","Ulmo22","aurinda25","maria1890","owlwhisperer","maria1890","sandypmg","maria1890","analucia2126","analucia2126","barbaravau","Kath","Kath","maria1890","Kath","Kath","maria1890","maria1890","Kath","anthonybj","samuelvd (you)","maria1890","Kath","sofie","marianne30","anthonybj","isabelcuadros","cruz09","ashergunn","anthonybj","vibranddin","mirella","rodrigomvz","ximenadelag5","rodrigomvz","keving","maria1890","Kath","cruz09","carlatinoco","rodrigomvz","sirmorgue","annmariee","mikich","marianne30","helemiqa","rodrigomvz","conker1190","rafish","maria1890","malan","thomasyanik","sirmorgue","Max Larrive","prappas","Alexandra","peter_hall","peter_hall","Alexandra","prappas","peter_hall","Alexandra","prappas","peter_hall","prappas","Alexandra","peter_hall","Alexandra","prappas","peter_hall","prappas","Alexandra","peter_hall","prappas","Alexandra","prappas","peter_hall","prappas","peter_hall","Alexandra","prappas","Alexandra","Max Larrive","keving","Max Larrive","Max Larrive","Max Larrive","Max Larrive","Max Larrive","Max Larrive","tropico28","carlatinoco","ashergunn","Ulmo22","keving","ann31","yesicabatista77","Bubba2005","Bubba2005","Bubba2005","Bubba2005","Bubba2005","Max Larrive","Max Larrive","ann31","Max Larrive","Max Larrive","Max Larrive","Max Larrive","Max Larrive","prappas","prappas","prappas","prappas","prappas","prappas","prappas","prappas","prappas","prappas","prappas","prappas","ashergunn","prappas","Ran22","peter_hall","peter_hall","peter_hall","peter_hall","peter_hall","peter_hall","peter_hall","peter_hall","peter_hall","ashergunn","ashergunn"],[2,1,15,2,2,3,2,4,1,8,2,2,1,1,3,7,2,1,2,1,17,3,2,12,10,8,7,6,6,4,2,2,1,1,1,3,2,3,7,1,2,2,1,4,2,3,2,1,1,1,1,1,1,2,2,1,2,1,3,2,2,1,5,1,1,1,1,11,1,1,1,6,6,1,1,1,1,7,1,1,23,1,28,1,6,3,3,2,1,1,1,33,3,7,1,1,28,2,1,3,1,2,4,2,1,1,1,1,1,9,3,2,1,1,11,1,19,14,1,12,27,18,3,2,31,20,1,16,18,1,2,1,2,5,2,1,1,1,1,2,3,5,2,1,6,2,2,6,1,7,2,1,1,1,2,15,1,1,2,6,3,1,1,2,2,1,2,5,3,7,5,2,15,4,4,2,1,1,4,2,7,19,1,2,4,1,1,27,2,2,2,2,2,2,1,1,2,1,15,6,2,1,1,1,4,1,3,8,3,20,16,15,14,13,13,10,10,10,9,9,9,8,7,7,6,6,5,4,4,4,4,3,3,3,3,3,2,2,2,1,1,1,1,1,1,1,1,1,3,3,2,1,15,3,2,3,2,10,4,1,30,51,3,7,28,23,8,1,13,12,7,1,21,1,1,1,1,52,25,21,1,16,37,2,8,4,64,8,10,11,95,45,4,4,1,1,100,83,44,44,2,44,44,94,88,25,25,6,1,5,1,49,4,2,3,47,51,4,7,6,8,5,1,4,2,4,2,10,12,1,2,2,1,1,1,1,1,1,1,1,3,3,2,3,4,1,2,27,3,2,1,1,2,1,1,1,1,1,3,3,1,9,5,1,1,2,1,1,1,11,10,5,3,2,1,1,1,1,4,2,2,25,10,8,51,35,24,64,39,33,50,40,39,25,20,20,14,9,8,59,57,17,11,5,27,26,9,1,4,20,35,34,17,6,19,15,23,1,1,1,9,12,9,1,1,5,2,10,3,52,10,10,22,18,28,6,7,44,17,1,49,9,8,28,6,18,2,18,7,1,8,5,21,45,25,41,26,68,6,8,1,1,1],[2,1,15,2,1,3,2,4,1,8,2,2,1,1,2,6,2,1,2,1,15,3,2,12,10,8,7,6,6,4,2,2,1,1,1,3,2,2,7,1,2,1,1,3,2,3,2,1,1,1,1,1,1,1,1,1,2,1,3,2,2,1,5,1,1,1,1,11,1,1,1,5,5,1,1,1,1,7,1,1,23,1,28,1,6,3,3,2,1,1,1,33,3,5,1,1,21,2,1,3,1,2,4,2,1,1,1,1,1,8,2,2,1,1,10,1,19,14,1,11,27,18,3,2,30,20,1,16,17,1,2,1,2,5,2,1,1,1,1,2,3,5,2,1,6,2,2,6,1,7,2,1,1,1,2,13,1,1,2,6,3,1,1,2,2,1,2,5,3,7,5,2,15,4,4,2,1,1,4,2,7,11,1,2,4,1,1,20,2,2,2,2,2,2,1,1,2,1,15,6,2,1,1,1,4,1,3,8,3,15,16,14,13,13,13,9,10,10,9,9,7,8,5,7,5,6,5,3,4,4,4,3,3,3,3,3,2,2,2,1,1,1,1,1,1,1,1,1,3,3,2,1,15,3,2,2,2,10,4,1,30,51,3,7,28,23,8,1,13,12,7,1,21,1,1,1,1,26,25,21,1,16,37,2,8,4,57,8,10,11,57,45,4,4,1,1,69,68,44,44,2,43,43,74,74,25,25,4,1,4,1,45,4,2,3,34,39,4,7,6,8,5,1,4,2,4,2,10,10,1,2,2,1,1,1,1,1,1,1,1,3,3,2,3,4,1,1,27,3,1,1,1,2,1,1,1,1,1,3,3,1,9,5,1,1,2,1,1,1,11,10,5,3,2,1,1,1,1,4,2,2,25,10,8,50,35,24,64,37,33,48,39,39,25,18,20,14,9,7,59,55,15,11,5,27,26,8,1,4,16,33,33,14,5,11,15,19,1,1,1,9,9,9,1,1,5,2,10,3,46,9,9,22,15,27,5,7,42,17,1,48,9,8,28,6,18,2,18,7,1,8,5,21,45,25,41,26,68,6,8,1,1,1],[2,1,3,1,1,1,1,1,1,1,1,1,1,1,3,4,2,1,2,1,2,3,2,1,1,1,1,1,1,4,2,2,1,1,1,3,1,3,1,1,1,2,1,4,1,1,2,1,1,1,1,1,1,1,2,1,2,1,3,2,2,1,5,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,2,1,1,2,1,1,1,1,1,1,1,1,1,1,3,1,1,1,1,1,1,1,1,2,3,1,1,2,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,2,2,1,2,1,1,1,2,1,1,6,1,1,2,1,1,7,1,1,1,1,1,1,1,1,2,1,1,1,2,1,1,1,1,1,1,2,1,20,1,15,2,1,1,1,10,1,1,9,9,8,7,1,6,6,5,4,1,4,4,3,3,3,3,3,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,2,1,1,1,1,1,2,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,2,2,1,1,1,2,1,1,2,2,1,1,1,1,1,4,3,1,1,1,1,1,3,3,1,1,2,1,5,1,2,1,1,3,3,2,1,5,1,7,1,1,1,2,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,2,1,1,1,1,2,1,1,2,1,1,2,1,1,1,1,1,2,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,2,3,2,2,1,1,1,1,1,1,1,2,3,2,2,1,1,1,1,1,1,3,1,1,2,2,2,2,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,3,3,2,2,3,1,1,3,1,1,3,1,3,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Rank<\/th>\n      <th>Date Observed<\/th>\n      <th>Year<\/th>\n      <th>Country<\/th>\n      <th>Province / State<\/th>\n      <th>Observer<\/th>\n      <th>Records<\/th>\n      <th>Species<\/th>\n      <th>Checklists<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":15,"scrollX":true,"autoWidth":false,"dom":"tip","order":[[6,"desc"],[7,"desc"],[8,"desc"],[1,"desc"]],"columnDefs":[{"targets":6,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatCurrency(data, \"\", 0, 3, \",\", \".\", true, null);\n  }"},{"targets":7,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatCurrency(data, \"\", 0, 3, \",\", \".\", true, null);\n  }"},{"targets":8,"render":"function(data, type, row, meta) {\n    return type !== 'display' ? data : DTWidget.formatCurrency(data, \"\", 0, 3, \",\", \".\", true, null);\n  }"},{"targets":0,"orderable":false,"className":"leader-rank"},{"className":"dt-right","targets":[2,6,7,8]},{"name":"Rank","targets":0},{"name":"Date Observed","targets":1},{"name":"Year","targets":2},{"name":"Country","targets":3},{"name":"Province / State","targets":4},{"name":"Observer","targets":5},{"name":"Records","targets":6},{"name":"Species","targets":7},{"name":"Checklists","targets":8}],"rowCallback":"function(row, data) { if (String(data[5]) === \"samuelvd (you)\") { $(row).addClass('leader-you'); } }","orderClasses":false,"lengthMenu":[10,15,25,50,100]},"callback":"function(table) {\nvar footerId = \"leader_footer_lb_NA_124122\";\nvar observerLabel = \"samuelvd (you)\";\nfunction refreshRanks() {\n  table.column(0, {search:'applied', order:'applied'}).nodes().each(function(cell, i) {\n    cell.innerHTML = i + 1;\n  });\n  var rows = table.rows({search:'applied', order:'applied'}).data();\n  var rank = null;\n  for (var i = 0; i < rows.length; i++) {\n    if (String(rows[i][5]) === observerLabel) { rank = i + 1; break; }\n  }\n  var msg = 'Ranked rows after filters: ' + rows.length;\n  if (rank !== null) {\n    msg += ' | Your rank: #' + rank;\n  } else {\n    msg += ' | Your rank: not in current filter';\n  }\n  $('#' + footerId).text(msg);\n}\ntable.on('draw.dt order.dt search.dt', refreshRanks);\nrefreshRanks();\n}","selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":["options.columnDefs.0.render","options.columnDefs.1.render","options.columnDefs.2.render","options.rowCallback","callback"],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="submission-source" class="level2">
+<h2 class="anchored" data-anchor-id="submission-source">Submission Source</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This section shows how your butterfly records reached eButterfly over time, separating web and mobile submissions so you can see how your field workflow changed across seasons and trips.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-f6a3431a3aedc2aeb099" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-f6a3431a3aedc2aeb099">{"x":{"visdat":{"11e0537eb7778":["function () ","plotlyVisDat"]},"cur_data":"11e0537eb7778","attrs":{"11e0537eb7778":{"x":{},"y":{},"color":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter","mode":"lines","hovertemplate":"%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>","inherit":true}},"layout":{"height":820,"margin":{"b":72,"l":60,"t":166,"r":60},"title":"How You Submitted Records (Web vs Mobile)","xaxis":{"domain":[0,1],"automargin":true,"title":"Year","type":"date","tickformat":"%Y","dtick":"M12","rangeslider":{"visible":true}},"yaxis":{"domain":[0,1],"automargin":true,"title":"Records","separatethousands":true},"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}],"legend":{"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"data":[{"x":["2024-01-01","2025-01-01"],"y":[52,5],"type":"scatter","mode":"lines","hovertemplate":["%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>","%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>"],"name":"Mobile","marker":{"color":"rgba(102,194,165,1)","line":{"color":"rgba(102,194,165,1)"}},"textfont":{"color":"rgba(102,194,165,1)"},"error_y":{"color":"rgba(102,194,165,1)"},"error_x":{"color":"rgba(102,194,165,1)"},"line":{"color":"rgba(102,194,165,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":["2024-01-01"],"y":[27],"type":"scatter","mode":"lines","hovertemplate":"%{x|%Y}<br>%{fullData.name}: %{y:,} records<extra><\/extra>","name":"Web","marker":{"color":"rgba(141,160,203,1)","line":{"color":"rgba(141,160,203,1)"}},"textfont":{"color":"rgba(141,160,203,1)"},"error_y":{"color":"rgba(141,160,203,1)"},"error_x":{"color":"rgba(141,160,203,1)"},"line":{"color":"rgba(141,160,203,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="table-widget-panel">
+<div class="table-filter-grid">
+<div id="user_tbl_NA_073724_Year" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_073724_Year">Year</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_073724_Year">{
+  "items": {
+    "value": ["2024", "2025"],
+    "label": ["2024", "2025"]
+  },
+  "map": {
+    "2024": ["row_000001", "row_000002"],
+    "2025": ["row_000003"]
+  },
+  "group": ["user_tbl_NA_073724"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_073724_Submit.Source" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_073724_Submit.Source">Submit Source</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_073724_Submit.Source">{
+  "items": {
+    "value": ["Mobile", "Web"],
+    "label": ["Mobile", "Web"]
+  },
+  "map": {
+    "Mobile": ["row_000001", "row_000003"],
+    "Web": ["row_000002"]
+  },
+  "group": ["user_tbl_NA_073724"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_073724_Records" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_073724_Records">Records</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_073724_Records">{
+  "items": {
+    "value": ["27", "5", "52"],
+    "label": ["27", "5", "52"]
+  },
+  "map": {
+    "27": ["row_000002"],
+    "5": ["row_000003"],
+    "52": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_073724"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_073724_Checklists" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_073724_Checklists">Checklists</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_073724_Checklists">{
+  "items": {
+    "value": ["1", "5", "6"],
+    "label": ["1", "5", "6"]
+  },
+  "map": {
+    "1": ["row_000002"],
+    "5": ["row_000003"],
+    "6": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_073724"]
+}</script>
+</div>
+</div>
+</div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-3d18207e9dc24557a12b" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-3d18207e9dc24557a12b">{"x":{"crosstalkOptions":{"key":["row_000001","row_000002","row_000003"],"group":"user_tbl_NA_073724"},"filter":"none","vertical":false,"caption":"<caption>Submission Source Details<\/caption>","data":[[2024,2024,2025],["Mobile","Web","Mobile"],["52","27","5"],["6","1","5"],["43","27","5"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Year<\/th>\n      <th>Submit Source<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n      <th>Species<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":8,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"className":"dt-right","targets":0},{"name":"Year","targets":0},{"name":"Submit Source","targets":1},{"name":"Records","targets":2},{"name":"Checklists","targets":3},{"name":"Species","targets":4}],"order":[],"orderClasses":false,"lengthMenu":[8,10,25,50,100]},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="top-species" class="level2">
+<h2 class="anchored" data-anchor-id="top-species">Top Species</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This chart and table highlight the species you reported most often in the target year, making it easy to spot the dominant butterflies in your season.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-2d98be3bed43a2611fd4" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-2d98be3bed43a2611fd4">{"x":{"data":[{"orientation":"h","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036,0.90000000000000036],"base":[0,0,0,0,0],"x":[1,1,1,1,1],"y":["Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)","Blurry-striped Longtail (<em>Chioides catillus<\/em>)","Gulf Fritillary (<em>Dione vanillae<\/em>)","Hermodora Metalmark (<em>Detritivora hermodora<\/em>)","Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)"],"text":["reorder(species_label, records): Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)<br />records: 1","reorder(species_label, records): Blurry-striped Longtail (<em>Chioides catillus<\/em>)<br />records: 1","reorder(species_label, records): Gulf Fritillary (<em>Dione vanillae<\/em>)<br />records: 1","reorder(species_label, records): Hermodora Metalmark (<em>Detritivora hermodora<\/em>)<br />records: 1","reorder(species_label, records): Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)<br />records: 1"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(201,149,24,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":166,"r":60,"b":72,"l":60},"plot_bgcolor":"rgba(235,235,235,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Top Species","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":true,"range":[-0.050000000000000003,1.05],"tickmode":"auto","ticktext":["0.00","0.25","0.50","0.75","1.00"],"tickvals":[0,0.25,0.5,0.75,1],"categoryorder":"array","categoryarray":["0.00","0.25","0.50","0.75","1.00"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Records","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"category","autorange":true,"range":[0.40000000000000002,5.5999999999999996],"tickmode":"auto","ticktext":["Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)","Blurry-striped Longtail (<em>Chioides catillus<\/em>)","Gulf Fritillary (<em>Dione vanillae<\/em>)","Hermodora Metalmark (<em>Detritivora hermodora<\/em>)","Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)"],"tickvals":[1,2,3,4,5],"categoryorder":"array","categoryarray":["Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)","Blurry-striped Longtail (<em>Chioides catillus<\/em>)","Gulf Fritillary (<em>Dione vanillae<\/em>)","Hermodora Metalmark (<em>Detritivora hermodora<\/em>)","Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","barmode":"relative","height":920,"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}]},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"source":"A","attrs":{"11e0513bc42b7":{"x":{},"y":{},"type":"bar"}},"cur_data":"11e0513bc42b7","visdat":{"11e0513bc42b7":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="table-widget-panel">
+<div class="table-filter-grid">
+<div id="user_tbl_NA_836155_Species.Display" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_836155_Species.Display">Species Display</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_836155_Species.Display">{
+  "items": {
+    "value": ["Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)", "Blurry-striped Longtail (<em>Chioides catillus<\/em>)", "Gulf Fritillary (<em>Dione vanillae<\/em>)", "Hermodora Metalmark (<em>Detritivora hermodora<\/em>)", "Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)"],
+    "label": ["Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)", "Blurry-striped Longtail (<em>Chioides catillus<\/em>)", "Gulf Fritillary (<em>Dione vanillae<\/em>)", "Hermodora Metalmark (<em>Detritivora hermodora<\/em>)", "Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)"]
+  },
+  "map": {
+    "Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)": ["row_000001"],
+    "Blurry-striped Longtail (<em>Chioides catillus<\/em>)": ["row_000002"],
+    "Gulf Fritillary (<em>Dione vanillae<\/em>)": ["row_000003"],
+    "Hermodora Metalmark (<em>Detritivora hermodora<\/em>)": ["row_000004"],
+    "Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)": ["row_000005"]
+  },
+  "group": ["user_tbl_NA_836155"]
+}</script>
+</div>
+</div>
+</div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-651d0d4b6585f1731602" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-651d0d4b6585f1731602">{"x":{"crosstalkOptions":{"key":["row_000001","row_000002","row_000003","row_000004","row_000005"],"group":"user_tbl_NA_836155"},"filter":"none","vertical":false,"caption":"<caption>Top Species List<\/caption>","data":[["samuelvd","samuelvd","samuelvd","samuelvd","samuelvd"],["1","1","1","1","1"],["Bluish Mimic-Swallowtail (<em>Mimoides pausanias<\/em>)","Blurry-striped Longtail (<em>Chioides catillus<\/em>)","Gulf Fritillary (<em>Dione vanillae<\/em>)","Hermodora Metalmark (<em>Detritivora hermodora<\/em>)","Morning Glory Pellicia (<em>Pellicia dimidiata<\/em>)"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Records<\/th>\n      <th>Species Display<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Records","targets":1},{"name":"Species Display","targets":2}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="top-places" class="level2">
+<h2 class="anchored" data-anchor-id="top-places">Top Places</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This section ranks the countries and provinces or states where you found butterflies most often in the target year, showing how concentrated or dispersed your butterflying effort was after geographic validation and override.</p>
+</div>
+</div>
+<div class="cell-output-display no-overflow-x">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-960b74dd7cdf492a0ab2" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-960b74dd7cdf492a0ab2">{"x":{"data":[{"orientation":"h","width":[0.90000000000000013,0.89999999999999991],"base":[0,0],"x":[3,2],"y":["Panama / Panama","Panama / Coclé"],"text":["reorder(paste(Country, `Province/State`, sep = \" / \"), records): Panama / Panama<br />records: 3","reorder(paste(Country, `Province/State`, sep = \" / \"), records): Panama / Coclé<br />records: 2"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(123,178,12,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":166,"r":60,"b":72,"l":60},"plot_bgcolor":"rgba(235,235,235,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Top Locations","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":true,"range":[-0.15000000000000002,3.1499999999999999],"tickmode":"auto","ticktext":["0","1","2","3"],"tickvals":[0,0.99999999999999989,2,3],"categoryorder":"array","categoryarray":["0","1","2","3"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Records","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"category","autorange":true,"range":[0.40000000000000002,2.6000000000000001],"tickmode":"auto","ticktext":["Panama / Coclé","Panama / Panama"],"tickvals":[1,2],"categoryorder":"array","categoryarray":["Panama / Coclé","Panama / Panama"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","barmode":"relative","height":920,"updatemenus":[{"type":"buttons","direction":"right","x":0.02,"y":1.24,"xanchor":"left","yanchor":"top","pad":{"t":0,"r":0,"b":4,"l":0},"buttons":[{"method":"relayout","args":[{"yaxis.type":"linear"}],"label":"Linear Y"},{"method":"relayout","args":[{"yaxis.type":"log"}],"label":"Log Y"}]}]},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["zoomInGeo","zoomOutGeo","resetGeo","drawline","drawopenpath","drawrect","eraseshape","hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":true,"displaylogo":false,"scrollZoom":true,"editable":true,"edits":{"annotationPosition":true,"annotationTail":true,"legendPosition":true,"titleText":true,"axisTitleText":false},"toImageButtonOptions":{"format":"png","filename":"ebutterfly_user_plot"}},"source":"A","attrs":{"11e054d55fbc":{"x":{},"y":{},"type":"bar"}},"cur_data":"11e054d55fbc","visdat":{"11e054d55fbc":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="table-widget-panel">
+<div class="table-filter-grid">
+<div id="user_tbl_NA_021445_Province...State" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_021445_Province...State">Province / State</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_021445_Province...State">{
+  "items": {
+    "value": ["Coclé", "Panama"],
+    "label": ["Coclé", "Panama"]
+  },
+  "map": {
+    "Coclé": ["row_000002"],
+    "Panama": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_021445"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_021445_Records" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_021445_Records">Records</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_021445_Records">{
+  "items": {
+    "value": ["2", "3"],
+    "label": ["2", "3"]
+  },
+  "map": {
+    "2": ["row_000002"],
+    "3": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_021445"]
+}</script>
+</div>
+</div>
+<div id="user_tbl_NA_021445_Species" class="form-group crosstalk-input-select crosstalk-input">
+<label class="control-label" for="user_tbl_NA_021445_Species">Species</label>
+<div>
+<select multiple=""></select>
+<script type="application/json" data-for="user_tbl_NA_021445_Species">{
+  "items": {
+    "value": ["2", "3"],
+    "label": ["2", "3"]
+  },
+  "map": {
+    "2": ["row_000002"],
+    "3": ["row_000001"]
+  },
+  "group": ["user_tbl_NA_021445"]
+}</script>
+</div>
+</div>
+</div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-5bf2e05b1b7b733ce3ea" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-5bf2e05b1b7b733ce3ea">{"x":{"crosstalkOptions":{"key":["row_000001","row_000002"],"group":"user_tbl_NA_021445"},"filter":"none","vertical":false,"caption":"<caption>Location Mix<\/caption>","data":[["samuelvd","samuelvd"],["Panama","Panama"],["Panama","Coclé"],["3","2"],["3","2"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Country<\/th>\n      <th>Province / State<\/th>\n      <th>Records<\/th>\n      <th>Species<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Country","targets":1},{"name":"Province / State","targets":2},{"name":"Records","targets":3},{"name":"Species","targets":4}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+<section id="protocol-mix" class="level2">
+<h2 class="anchored" data-anchor-id="protocol-mix">Protocol Mix</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="explanation-note">
+<div class="explanation-label">What this shows</div>
+<p>This table summarizes the survey protocols behind your records, which helps interpret whether your season leaned more toward structured checklists, incidental observations, or other workflows.</p>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="table-widget-panel">
+<div class="datatables html-widget html-fill-item" id="htmlwidget-bc9120aaa59f921839a4" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-bc9120aaa59f921839a4">{"x":{"crosstalkOptions":{"key":"row_000001","group":"user_tbl_NA_888577"},"filter":"none","vertical":false,"caption":"<caption>Protocol Mix<\/caption>","data":[["samuelvd"],["Incidental Observation(s)"],["5"],["5"]],"container":"<table class=\"display compact stripe hover nowrap\">\n  <thead>\n    <tr>\n      <th>Observer<\/th>\n      <th>Sampling Protocol<\/th>\n      <th>Records<\/th>\n      <th>Checklists<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":10,"scrollX":true,"autoWidth":false,"scrollCollapse":true,"dom":"tip","columnDefs":[{"name":"Observer","targets":0},{"name":"Sampling Protocol","targets":1},{"name":"Records","targets":2},{"name":"Checklists","targets":3}],"order":[],"orderClasses":false},"selection":{"mode":"multiple","selected":null,"target":"row","selectable":null}},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
